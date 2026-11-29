@@ -5080,7 +5080,6 @@
             <p id="planner-selection" class="planner-empty">할 일을 선택하세요.</p>
             <div class="planner-toolbar-actions">
               <span id="planner-save-status" role="status"></span>
-              <button type="button" id="planner-edit-done-toolbar" class="planner-button planner-primary">편집 완료</button>
             </div>
           </div>
         </div>
@@ -5215,7 +5214,7 @@
         <div class="space-y-1.5 pt-2.5 border-t border-slate-100">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <span class="inline-flex items-center gap-1.5 text-xs font-black text-slate-900"><span class="w-1.5 h-1.5 rounded-full bg-slate-400 inline-block shrink-0"></span>받은 선물 컬렉션</span>
-            <span class="text-[10px] font-semibold text-slate-400">영구 보관 · 재선물 불가</span>
+            <span class="text-[10px] font-semibold text-slate-400">눌러서 사용하거나 보낼 선물로 옮길 수 있어요</span>
           </div>
           <div id="profile-gifts-received" class="flex flex-wrap gap-1.5"></div>
         </div>
@@ -6018,7 +6017,7 @@
           <h3 id="gift-reveal-name" class="text-2xl font-black text-slate-950 tracking-tight"></h3>
         </div>
         <p id="gift-reveal-note" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-800"></p>
-        <p id="gift-reveal-footer" class="text-[11px] font-semibold text-slate-400">내 프로필 &gt; 받은 선물 컬렉션에 영구 보관되었어요 ✨</p>
+        <p id="gift-reveal-footer" class="text-[11px] font-semibold text-slate-400">내 프로필 &gt; 받은 선물 컬렉션에 보관되었어요 · 눌러서 사용할 수 있어요 ✨</p>
         <button id="btn-gift-open-done" type="button" class="w-full py-2.5 rounded-xl ed-btn-accent text-xs font-black">확인</button>
       </div>
     </div>
@@ -6271,6 +6270,7 @@
       })();
       const ADMIN_EMAIL = 'donghyun060324@gmail.com';
       const EXTRA_STUDY_QUOTES = [
+        '끝없이 높은 하늘로 한없이 넓은 바다로',
         '너, 너무 잘하려고 애쓰지 마라. 오늘의 일은 오늘의 일로 충분하다.',
         '고갤 들어라. 그대도 오늘 누군가에게 위로였다.',
         '심장을 바쳐라.',
@@ -8813,7 +8813,6 @@
           '가장 넓은 길은 언제나 내 마음속에',
           '저 넓은 세상에서 큰 꿈을 펼쳐라',
           '초록 물결이 톡톡 튀는 젊음처럼',
-          '끝없이 높은 하늘로 한없이 넓은 바다로',
           ...EXTRA_STUDY_QUOTES
         ];
         const meBanner = shared.members.find(m => m.id === prefs.currentUserId);
@@ -11822,16 +11821,17 @@
             : escapeHtml(String(m.name || '?').slice(0, 1));
           openModal(`${m.name} 상세 기록`, `
             <div class="space-y-3 text-xs">
-              <div class="flex items-center gap-3">
-                <div class="w-14 h-14 rounded-2xl border border-slate-200 bg-slate-100 text-slate-700 font-black text-lg flex items-center justify-center overflow-hidden shrink-0 shadow-xs">${detailAvatar}</div>
+              <button type="button" id="modal-detail-profile-card" class="w-full flex items-center gap-3 p-2 -mx-2 rounded-2xl text-left hover:bg-slate-50 active:scale-[0.99] transition cursor-pointer group" aria-label="${escapeHtml(m.name)} 프로필 사진 크게 보기" title="눌러서 프로필 사진 크게 보기">
+                <div class="w-14 h-14 rounded-2xl border border-slate-200 group-hover:border-indigo-300 bg-slate-100 text-slate-700 font-black text-lg flex items-center justify-center overflow-hidden shrink-0 shadow-xs transition">${detailAvatar}</div>
                 <div class="min-w-0 flex-1 space-y-1.5">
                   <div class="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
                     <span class="text-sm font-black text-slate-900 truncate">${escapeHtml(m.name)}</span>
                     ${m.equippedTitle ? `<span class="text-[11px] font-bold text-slate-500 truncate">${escapeHtml(m.equippedTitle)}</span>` : ''}
+                    <span class="text-[10px] font-semibold text-slate-400 group-hover:text-indigo-500 transition">사진 확대</span>
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5">${renderTierPill(m)} ${getMemberMode(m) === 'strict' ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black text-amber-300 border border-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.45)]" style="background:linear-gradient(90deg,#0f172a,#7f1d1d,#0f172a)"><span class="inline-flex animate-pulse"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span>울트라집중모드</span></span>' : '<span class="px-2 py-0.5 rounded bg-slate-100 font-bold">자율모드</span>'}</div>
                 </div>
-              </div>
+              </button>
               <div class="grid grid-cols-2 gap-2">
                 <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-slate-400">누적 공부 시간</div><div class="text-sm font-black text-slate-900 mt-0.5">${formatStudyMins(todayTotalMins)}</div></div>
                 <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-slate-400">오늘 최장 연속</div><div class="text-sm font-black text-slate-900 mt-0.5">${maxF}분</div></div>
@@ -11855,6 +11855,9 @@
             </div>
           `);
           modalCleanupFn = stopSongPreview;
+          document.getElementById('modal-detail-profile-card')?.addEventListener('click', () => {
+            openMemberPhoto(m);
+          });
           document.getElementById('modal-song-preview-btn')?.addEventListener('click', ev => {
             const btn = ev.currentTarget;
             if (btn.dataset.ytPreview) toggleYoutubePreview(btn.dataset.ytPreview, btn, document.getElementById('modal-song-yt-wrap'));
@@ -12133,7 +12136,6 @@
         showPlannerEditGuide();
         renderPlannerTab();
       });
-      document.getElementById('planner-edit-done-toolbar')?.addEventListener('click', finishPlannerEditing);
       document.getElementById('planner-edit-done-bottom')?.addEventListener('click', finishPlannerEditing);
 
       function plannerRangeChanges(start, end, taskId) {
@@ -15118,15 +15120,32 @@
       });
 
       document.getElementById('btn-edit-quote').addEventListener('click', () => {
+        const presetQuotes = [
+          '끝없이 높은 하늘로 한없이 넓은 바다로',
+          '포기하면 그 순간이 바로 시합 종료예요.',
+          '너, 너무 잘하려고 애쓰지 마라. 오늘의 일은 오늘의 일로 충분하다.'
+        ];
         openPlannerForm('✏️ 오늘의 명언 설정', `
           <form id="quote-edit-form" class="space-y-3">
             <input id="quote-edit-input" type="text" value="${escapeHtml(prefs.customQuote || '')}" placeholder="나만의 명언 입력 (비우면 매일 자동 변경)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <div class="space-y-1.5">
+              <p class="text-[11px] font-bold text-slate-500">추천 배너 명언 빠른 선택</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${presetQuotes.map(q => `<button type="button" data-quote-preset="${escapeHtml(q)}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200 text-[11px] font-bold text-slate-700 text-left transition">${escapeHtml(q)}</button>`).join('')}
+              </div>
+            </div>
             <div class="flex gap-2">
               <button id="quote-reset-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold whitespace-nowrap">기본 명언</button>
               <button type="submit" class="flex-1 py-2.5 rounded-xl bg-slate-950 text-white text-sm font-bold">저장</button>
             </div>
           </form>
         `);
+        document.querySelectorAll('#quote-edit-form [data-quote-preset]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const inp = document.getElementById('quote-edit-input');
+            if (inp) { inp.value = btn.dataset.quotePreset || ''; inp.focus(); }
+          });
+        });
         document.getElementById('quote-reset-btn').addEventListener('click', () => {
           prefs.customQuote = '';
           savePrefs(); closeModal(); renderLiveBanner();
@@ -19000,7 +19019,7 @@
           ? recEntries.map(([gid, cnt]) => {
               const g = GIFT_MAP[gid];
               if (!g) return '';
-              return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-900">${giftIconOf(g)} ${escapeHtml(g.name)} <strong class="font-mono text-[11px] text-slate-500">×${cnt}</strong></span>`;
+              return `<button type="button" data-use-received-gift="${escapeHtml(gid)}" title="눌러서 사용하기" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 border border-slate-200 text-xs font-bold text-slate-900 transition cursor-pointer active:scale-95">${giftIconOf(g)} ${escapeHtml(g.name)} <strong class="font-mono text-[11px] text-slate-500">×${cnt}</strong></button>`;
             }).join('')
           : '<span class="text-[11px] text-slate-400">아직 받은 선물이 없어요. 우편함에 선물 상자가 오면 두드려서 열어보세요!</span>';
 
@@ -19029,6 +19048,91 @@
           }).join('');
         }
       }
+
+      const GIFT_USE_MESSAGES = {
+        aplus: '🅰️ A+ 기운을 듬뿍 받았습니다! 이번 학기 올 A+ 가보자고!',
+        gradeL: '𝐋 전설의 L 기운 발동! 오늘 공부 레전드 찍자!',
+        poop: '💩 황금 똥 기운으로 오늘 대박 행운이 찾아옵니다!',
+        chamisul: '🍾 시원하게 한 잔(?) 들이키고 스트레스 날렸어요!',
+        clover: '🍀 네잎클로버의 행운이 오늘 하루 함께할 거예요!',
+        heart: '❤️ 따뜻한 마음을 꺼내어 마음속에 저장했어요!',
+        chicken: '🍗 바삭한 치킨으로 공부 에너지 100% 충전 완료!',
+        gradef: '📉 F는 미리 액땜 완료! 실제 성적은 고공행진할 거예요!',
+        duzzonku: '🍫 달콤쫀득 두쫀쿠로 당 충전 완료! 집중력 업!',
+        mycookie: '🍪 정성 가득 쿠키를 맛있게 먹었어요!',
+        cat: '🐱 귀여운 고양이가 책상 옆에서 응원해주고 있어요!',
+        scholarship: '💎 장학금 기운 획득! 오늘 공부가 성적으로 돌아올 거예요!',
+        endterm: '🎉 종강의 기쁨을 미리 체험했어요! 조금만 더 힘내자!',
+        bomb: '💣 공부 방해 요소를 시원하게 폭파해 버렸어요!',
+        ghost: '👻 으스스한 유령 덕분에 졸음이 확 달아났어요!',
+        snowball: '❄️ 시원한 눈덩이로 머리를 맑게 식혔어요!',
+        banana: '🍌 바나나로 든든하게 간식 타임! 다시 집중!',
+        brick: '🧱 오늘도 실력의 벽돌을 차곡차곡 쌓았어요!',
+        homework: '📝 밀린 과제 해결 버프 발동! 술술 풀릴 거예요!',
+        tissue: '🧻 땀과 눈물을 닦고 다시 파이팅!',
+        tangerine: '🍊 상큼한 귤 까먹으며 비타민 충전 완료!'
+      };
+
+      function openUseReceivedGiftModal(gid) {
+        const g = GIFT_MAP[gid];
+        const uid = getMySocialUid();
+        if (!g || !uid) return;
+        const bag = getMyGiftBag();
+        const cnt = Number(bag.received?.[gid] || 0);
+        if (cnt <= 0) {
+          showToast('보유 중인 받은 선물이 없어요.', 'info');
+          return;
+        }
+        const r = GIFT_RARITIES[g.rarity] || GIFT_RARITIES.common;
+        openModal(`${g.name} 사용하기`, `
+          <div class="space-y-4 text-center">
+            <div class="inline-flex flex-col items-center gap-1.5 px-6 py-4 rounded-2xl border gift-pill-badge ${r.cls}">
+              <span class="text-[10px] font-black opacity-80">${r.label}</span>
+              <span class="text-4xl leading-none">${giftIconOf(g)}</span>
+              <span class="text-sm font-black mt-0.5">${escapeHtml(g.name)}</span>
+              <span class="text-[11px] font-bold opacity-80">보유 수량: ${cnt}개</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">받은 선물을 지금 바로 사용하거나, 보낼 수 있는 선물함으로 옮겨 다른 스터디원에게 선물할 수 있어요.</p>
+            <div class="space-y-2">
+              <button type="button" id="btn-consume-received-gift" class="w-full py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-black transition">✨ 지금 바로 사용하기 (1개 소모)</button>
+              <button type="button" id="btn-move-received-gift" class="w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-black transition">🎁 보낼 선물함으로 옮기기 (1개)</button>
+            </div>
+          </div>
+        `);
+
+        document.getElementById('btn-consume-received-gift')?.addEventListener('click', async () => {
+          const curBag = getMyGiftBag();
+          const curCnt = Number(curBag.received?.[gid] || 0);
+          if (curCnt <= 0) { closeModal(); return; }
+          const nextCnt = curCnt - 1;
+          await giftWrite(`bags/${uid}/received/${gid}`, nextCnt > 0 ? nextCnt : null);
+          closeModal();
+          renderProfileGifts();
+          if (typeof triggerChallengeCelebration === 'function') {
+            triggerChallengeCelebration({ title: '', lp: 0 });
+          }
+          showToast(GIFT_USE_MESSAGES[gid] || `${g.emoji} ${g.name} 선물을 사용했어요! 오늘도 파이팅!`, 'success');
+        });
+
+        document.getElementById('btn-move-received-gift')?.addEventListener('click', async () => {
+          const curBag = getMyGiftBag();
+          const curRec = Number(curBag.received?.[gid] || 0);
+          if (curRec <= 0) { closeModal(); return; }
+          const nextRec = curRec - 1;
+          const nextInv = Number(curBag.inventory?.[gid] || 0) + 1;
+          await giftWrite(`bags/${uid}/received/${gid}`, nextRec > 0 ? nextRec : null);
+          await giftWrite(`bags/${uid}/inventory/${gid}`, nextInv);
+          closeModal();
+          renderProfileGifts();
+          showToast(`${g.name} 1개를 '보낼 수 있는 선물'로 옮겼어요!`, 'info');
+        });
+      }
+
+      document.getElementById('profile-gifts-received')?.addEventListener('click', e => {
+        const btn = e.target.closest('[data-use-received-gift]');
+        if (!btn) return;
+        openUseReceivedGiftModal(btn.dataset.useReceivedGift);
+      });
 
       function openGiftSendModal(targetUid, targetName) {
         if (!targetUid || targetUid === getMySocialUid()) return;
@@ -20237,7 +20341,7 @@
         }
         document.getElementById('gift-reveal-footer').textContent = sess.mode === 'gacha'
           ? '내 프로필 > 보낼 수 있는 선물에 들어갔어요! 친구에게 선물해 보세요 🎁'
-          : '내 프로필 > 받은 선물 컬렉션에 영구 보관되었어요 ✨';
+          : '내 프로필 > 받은 선물 컬렉션에 보관되었어요 · 눌러서 사용할 수 있어요 ✨';
         const burstColors = sess.mode === 'gacha' ? r.colors : ['#f59e0b', '#ec4899', '#6366f1', '#10b981', '#3b82f6'];
         spawnGiftBurst(burstColors, sess.mode === 'gacha' && g.rarity === 'legendary' ? 36 : 24);
       });
