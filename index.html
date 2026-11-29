@@ -380,15 +380,15 @@
     .member-photo-preview { display: grid; justify-items: center; gap: 10px; padding: 3px 0 2px; text-align: center; }
     .member-photo-preview [hidden] { display: none; }
     .member-photo-preview img, .member-photo-initial {
-      width: min(96px, 44vw);
+      width: min(176px, 60vw);
       height: auto;
       aspect-ratio: 1;
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 16px;
       background: var(--soft);
     }
     .member-photo-preview img { display: block; object-fit: cover; }
-    .member-photo-initial { display: grid; place-items: center; color: var(--ink); font-size: 2rem; font-weight: 900; }
+    .member-photo-initial { display: grid; place-items: center; color: var(--ink); font-size: 3.1rem; font-weight: 900; }
     .member-photo-note { margin: 0; color: var(--muted); font-size: .82rem; }
     .member-song-ticker {
       display: inline-flex; align-items: center; gap: 4px;
@@ -1536,6 +1536,123 @@
     #focus-overlay button {touch-action:manipulation}
     #focus-overlay button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
     #focus-panel-study:not(.hidden), #focus-panel-quotes:not(.hidden) { display: grid; align-content: center; padding-block: clamp(1rem, 5vh, 2rem); }
+    #focus-panel-schedule:not(.hidden) { display: flex; flex-direction: column; justify-content: center; padding-block: clamp(.75rem, 3vh, 1.5rem); }
+    .focus-ultra-banner {
+      width: min(100%, 30rem);
+      margin-inline: auto;
+      padding: .7rem .95rem;
+      border-radius: 14px;
+      border: 1px solid var(--focus-divider);
+      background: color-mix(in srgb, var(--focus-fg) 6%, transparent);
+      display: grid;
+      gap: .32rem;
+      text-align: left;
+    }
+    .focus-ultra-banner.hidden { display: none; }
+    .focus-ultra-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      flex-wrap: wrap;
+      font-size: .78rem;
+      line-height: 1.4;
+    }
+    .focus-ultra-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .16rem .52rem;
+      border-radius: 999px;
+      border: 1px solid var(--focus-divider);
+      background: color-mix(in srgb, var(--focus-fg) 10%, transparent);
+      color: var(--focus-fg);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+    .focus-ultra-meta {
+      color: var(--focus-subtle);
+      font-size: .74rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .focus-ultra-next {
+      color: var(--focus-fg);
+      font-size: .77rem;
+      font-weight: 600;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .focus-ultra-next strong { font-weight: 800; }
+    .focus-schedule-card {
+      width: min(100%, 34rem);
+      margin-inline: auto;
+      border: 1px solid var(--focus-divider);
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--focus-fg) 5%, transparent);
+      padding: .9rem 1rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+      max-height: min(64dvh, 30rem);
+    }
+    .focus-schedule-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .5rem;
+      flex-wrap: wrap;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid var(--focus-divider);
+    }
+    .focus-schedule-title { margin: 0; color: var(--focus-fg); font-size: .9rem; font-weight: 800; }
+    .focus-schedule-sub { margin: 0; color: var(--focus-subtle); font-size: .7rem; font-weight: 600; }
+    .focus-schedule-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: .32rem;
+      padding-right: .15rem;
+    }
+    .focus-schedule-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .6rem;
+      padding: .46rem .65rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      color: var(--focus-subtle);
+      font-size: .76rem;
+    }
+    .focus-schedule-item.is-study { color: var(--focus-fg); }
+    .focus-schedule-item.is-current {
+      border-color: var(--focus-fg);
+      background: color-mix(in srgb, var(--focus-fg) 14%, transparent);
+      color: var(--focus-fg);
+      font-weight: 700;
+    }
+    .focus-schedule-item.is-next {
+      border-color: var(--focus-divider);
+      background: color-mix(in srgb, var(--focus-fg) 8%, transparent);
+      color: var(--focus-fg);
+    }
+    .focus-schedule-left { display: flex; align-items: center; gap: .4rem; min-width: 0; flex-wrap: wrap; }
+    .focus-schedule-right { display: flex; align-items: center; gap: .45rem; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .focus-schedule-badge {
+      padding: .1rem .4rem;
+      border-radius: 999px;
+      border: 1px solid var(--focus-divider);
+      font-size: .64rem;
+      font-weight: 700;
+      color: var(--focus-fg);
+      white-space: nowrap;
+    }
+    .focus-schedule-time { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .72rem; color: var(--focus-subtle); }
+    .focus-schedule-item.is-current .focus-schedule-time,
+    .focus-schedule-item.is-next .focus-schedule-time { color: var(--focus-fg); }
     #focus-study-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(82px, 110px));
@@ -2089,6 +2206,28 @@
       font-size:.74rem;line-height:1.45;font-weight:700
     }
     #planner-save-status {color:var(--planner-actual);font-size:.72rem;font-weight:850}
+    .planner-toolbar-actions {display:flex;align-items:center;gap:.4rem;margin-inline-start:auto}
+    .planner-subject-pill {
+      display:inline-flex;align-items:center;gap:.26rem;
+      padding:.08rem .4rem;border-radius:999px;font-size:.66rem;font-weight:800;
+      background:color-mix(in srgb,var(--task-color,var(--primary)) 24%,var(--surface));
+      color:var(--ink);border:1px solid color-mix(in srgb,var(--task-color,var(--primary)) 46%,var(--line));
+      white-space:nowrap;flex-shrink:0
+    }
+    .planner-edit-footer-bar {
+      position:sticky;bottom:.75rem;z-index:20;
+      display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;
+      margin:.6rem var(--planner-inset) .75rem;
+      padding:.55rem .75rem;
+      border-radius:12px;
+      border:1px solid color-mix(in srgb,var(--primary) 38%,var(--line));
+      background:color-mix(in srgb,var(--surface) 94%,transparent);
+      backdrop-filter:blur(8px);
+      box-shadow:0 8px 24px rgba(15,23,42,.14);
+    }
+    .planner-edit-footer-bar.hidden {display:none}
+    .planner-edit-footer-info {font-size:.74rem;font-weight:750;color:var(--ink);display:inline-flex;align-items:center;gap:.35rem;min-width:0}
+    .planner-edit-footer-bar .planner-primary {padding:.42rem .95rem;font-size:.8rem;font-weight:850}
     .planner-class-list {display:flex;flex-wrap:wrap;gap:.3rem;width:100%;margin:0;padding:0;list-style:none}
     .planner-class-list li {border:1px solid var(--line);border-radius:7px;padding:.18rem .45rem;font-size:.68rem;color:var(--muted);overflow-wrap:anywhere}
     .planner-form {display:grid;gap:.8rem;color:var(--ink)}
@@ -3848,6 +3987,14 @@
         min-height: 34px;
         padding: 0.25rem 0.5rem;
       }
+      .focus-ultra-banner {
+        padding: 0.45rem 0.7rem;
+        gap: 0.18rem;
+      }
+      .focus-schedule-card {
+        max-height: 54dvh;
+        padding: 0.65rem 0.75rem;
+      }
       #uc-rooms-list,
       #uc-messages-list,
       #whisper-inbox-view {
@@ -4039,6 +4186,7 @@
           <div id="focus-timer-display">00:00:00</div>
           <p id="focus-today-total">공부 시간 누적 00:00:00</p>
           <p id="focus-rest-note"></p>
+          <div id="focus-ultra-banner" class="focus-ultra-banner hidden" aria-live="polite"></div>
         </div>
         <div class="focus-actions">
           <button id="focus-pause-btn" type="button">잠시 쉬기</button>
@@ -4046,6 +4194,15 @@
         </div>
         <div id="focus-promo-slot" class="focus-promo-slot hidden" aria-live="polite"></div>
         <button id="focus-min-btn" type="button" class="hidden">미니 타이머</button>
+      </section>
+      <section class="focus-screen hidden" id="focus-panel-schedule" aria-labelledby="focus-view-schedule">
+        <div class="focus-schedule-card">
+          <div class="focus-schedule-head">
+            <h3 class="focus-schedule-title">울트라집중 시간표</h3>
+            <p class="focus-schedule-sub">각 교시 시작 후 5분 내외까지 타이머 켜기 · 75% 이상 출석</p>
+          </div>
+          <div id="focus-schedule-list" class="focus-schedule-list scrollbar-thin"></div>
+        </div>
       </section>
       <section class="focus-screen hidden" id="focus-panel-study" aria-labelledby="focus-view-study">
         <div id="focus-study-grid"></div>
@@ -4056,6 +4213,7 @@
       </section>
       <nav class="focus-view-switch" id="focus-view-switch" aria-label="타이머 화면 전환">
         <button id="focus-view-timer" type="button" data-focus-view="timer" aria-pressed="true" aria-controls="focus-panel-timer">타이머</button>
+        <button id="focus-view-schedule" type="button" data-focus-view="schedule" aria-pressed="false" aria-controls="focus-panel-schedule" class="hidden">시간표</button>
         <button id="focus-view-study" type="button" data-focus-view="study" aria-pressed="false" aria-controls="focus-panel-study">스터디</button>
         <button id="focus-view-quotes" type="button" data-focus-view="quotes" aria-pressed="false" aria-controls="focus-panel-quotes">공부자극</button>
       </nav>
@@ -4520,7 +4678,7 @@
         <div id="schedule-list-card" class="lg:col-span-5 ed-card p-4 sm:p-5">
           <div class="study-card-heading flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
             <h3 class="font-black">학습시간표</h3>
-            <span class="text-[11px] text-slate-400 whitespace-nowrap">월~토 의무(1~8) · 일 선택</span>
+            <span class="text-[11px] text-slate-400 whitespace-nowrap">매일 의무(1~8) · 9~10 선택</span>
           </div>
           <div id="schedule-list-wrap" class="space-y-1 max-h-80 overflow-y-auto scrollbar-thin pr-1"></div>
         </div>
@@ -4910,8 +5068,11 @@
 
         <div id="planner-editor" class="planner-editor hidden">
           <div class="planner-toolbar">
-            <p id="planner-selection" class="planner-empty">과목 또는 할 일을 선택하세요.</p>
-            <span id="planner-save-status" role="status"></span>
+            <p id="planner-selection" class="planner-empty">할 일을 선택하세요.</p>
+            <div class="planner-toolbar-actions">
+              <span id="planner-save-status" role="status"></span>
+              <button type="button" id="planner-edit-done-toolbar" class="planner-button planner-primary">편집 완료</button>
+            </div>
           </div>
         </div>
 
@@ -4936,6 +5097,11 @@
               <div id="planner-hours"></div>
             </div>
           </section>
+        </div>
+
+        <div id="planner-edit-footer-bar" class="planner-edit-footer-bar hidden" role="region" aria-label="플래너 편집 완료">
+          <span id="planner-edit-footer-info" class="planner-edit-footer-info">편집 중 · 변경사항은 자동 저장돼요</span>
+          <button type="button" id="planner-edit-done-bottom" class="planner-button planner-primary">✓ 편집 완료</button>
         </div>
 
         <footer class="planner-sheet-footer">
@@ -5244,8 +5410,8 @@
               <div class="guide-item">
                 <h5 class="guide-item-title">울트라집중모드</h5>
                 <ul class="guide-bullets">
-                  <li>월~토 <strong>1~8교시 의무자습</strong>(08:00~22:00)과 <strong>9~10교시 선택자습</strong>(22:10~24:00)으로 운영돼요.</li>
-                  <li>각 교시 시간의 <strong>75% 이상</strong> 타이머를 유지하면 출석이 인정되며, 06:00~08:00에는 <strong>0교시 등원 출석</strong>도 가능해요.</li>
+                  <li>매일(월~일) <strong>1~8교시 의무자습</strong>(08:00~22:00)과 <strong>9~10교시 선택자습</strong>(22:10~24:00)으로 운영돼요.</li>
+                  <li>각 교시 시작 후 <strong>5분 내외</strong>(예: 1교시 08:05 내외)까지 타이머를 켜고 <strong>75% 이상</strong> 유지하면 정상 출석, 이후 시작해 75% 이상 채우면 지각으로 인정돼요. 06:00~08:00에는 <strong>0교시 등원 출석</strong>도 가능해요.</li>
                 </ul>
               </div>
             </div>
@@ -6083,6 +6249,17 @@
       const LOCAL_PREFS_KEY = storageScope + 'iluvstudy_prefs_v2';
       const LOCAL_DATA_KEY = storageScope + 'iluvstudy_data_v2';
       const FOCUS_STATE_KEY = storageScope + 'iluvstudy_focus_v1';
+      const AUTH_SESSION_ACTIVE_KEY = storageScope + 'iluvstudy_auth_session_uid_v1';
+      const ULTRA_START_GRACE_MINS = 5;
+      let explicitAuthAction = false;
+      let cachedAuthSessionUid = '';
+      try { cachedAuthSessionUid = sessionStorage.getItem(AUTH_SESSION_ACTIVE_KEY) || ''; } catch (e) { cachedAuthSessionUid = ''; }
+      const isReloadNavigation = (() => {
+        try {
+          const nav = performance.getEntriesByType?.('navigation')?.[0];
+          return nav ? nav.type === 'reload' : (performance.navigation?.type === 1);
+        } catch (e) { return false; }
+      })();
       const ADMIN_EMAIL = 'donghyun060324@gmail.com';
       const EXTRA_STUDY_QUOTES = [
         '너, 너무 잘하려고 애쓰지 마라. 오늘의 일은 오늘의 일로 충분하다.',
@@ -6094,6 +6271,13 @@
       ];
 
       function toMins(hhmm) { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; }
+      function minsToHHMM(totalMins) {
+        const clamped = Math.max(0, Math.min(24 * 60, Math.round(totalMins)));
+        return `${String(Math.floor(clamped / 60)).padStart(2, '0')}:${String(clamped % 60).padStart(2, '0')}`;
+      }
+      function formatGraceTime(hhmm, graceMins = ULTRA_START_GRACE_MINS) {
+        return minsToHHMM(toMins(hhmm) + graceMins);
+      }
       function escapeHtml(s) {
         return String(s == null ? '' : s)
           .replace(/&/g, '&amp;')
@@ -6462,6 +6646,7 @@
           studySubminuteMs: {},
           maxFocusLogs: {},
           periodStudySecs: {},
+          periodFirstStartMins: {},
           studyBlocks: {},
           studyRankTimes: {},
           studySlotMins: {},
@@ -6565,6 +6750,7 @@
             mergedCh = mergedCh.map(c => isBannerBgChallenge(c) ? { ...c, cat: 'special' } : (c.adminEdited ? c : ({ ...c, ...(movedToSpecialSet.has(c.id) ? { cat: 'special' } : {}), ...(descPatchMap[c.id] ? { desc: descPatchMap[c.id] } : {}) })));
             parsed.challenges = mergedCh;
             if (!parsed.periodStudySecs) parsed.periodStudySecs = {};
+          if (!parsed.periodFirstStartMins) parsed.periodFirstStartMins = {};
             parsed.reports = inboxRecords(parsed.reports);
             parsed.suggestions = inboxRecords(parsed.suggestions);
             parsed.encouragements = inboxRecords(parsed.encouragements);
@@ -6674,7 +6860,7 @@
       function snapshotSharedState(obj) {
         const snap = {};
         if (!obj) return snap;
-        const twoLevel = ['studyLogs', 'studySubminuteMs', 'maxFocusLogs', 'periodStudySecs', 'studyBlocks', 'studyRankTimes', 'motemote', 'records', 'manualExempt', 'respectSentByDate', 'respectLpRewardedByDay', 'periodLpRewarded', 'hourlyLpGiven', 'studySlotMins', 'directMessages', 'memberChats'];
+        const twoLevel = ['studyLogs', 'studySubminuteMs', 'maxFocusLogs', 'periodStudySecs', 'periodFirstStartMins', 'studyBlocks', 'studyRankTimes', 'motemote', 'records', 'manualExempt', 'respectSentByDate', 'respectLpRewardedByDay', 'periodLpRewarded', 'hourlyLpGiven', 'studySlotMins', 'directMessages', 'memberChats'];
         const oneLevel = ['classes', 'praises', 'promoHistory', 'customBadges', 'memberChallenges', 'challengeLpGranted', 'respectLpRewarded', 'lpHistory', 'reports', 'suggestions', 'encouragements', 'appNotices'];
         Object.keys(obj).forEach(k => {
           if (k === 'studyGroups' || k === 'community' || k === 'gifts') return;
@@ -7249,6 +7435,9 @@
           prefs.joinedMemberId = found.inStudy !== false ? found.id : null;
           prefs.lastJoinedMemberId = found.id;
           savePrefs();
+          explicitAuthAction = false;
+          cachedAuthSessionUid = user.uid;
+          try { sessionStorage.setItem(AUTH_SESSION_ACTIVE_KEY, user.uid); } catch (e) {}
           hideAuthOverlay();
           syncChallengeLpIncreases(found.id);
           // ch_join_study now unlocks on first 모임 · 톡 group join/create
@@ -7426,6 +7615,7 @@
               studySubminuteMs: v.studySubminuteMs || {},
               maxFocusLogs: v.maxFocusLogs || {},
               periodStudySecs: v.periodStudySecs || {},
+              periodFirstStartMins: v.periodFirstStartMins || {},
               studyBlocks: v.studyBlocks || {},
               studyRankTimes: v.studyRankTimes || {},
               suggestions: inboxRecords(v.suggestions),
@@ -7567,9 +7757,21 @@
               }
               currentAuthUser = user || null;
               if (user) {
-                if (!dbLoadedOnce) showAuthOverlay('loading');
+                const hasCachedMember = (shared.members || []).some(m => m.uid === user.uid);
+                const isSilentRefresh = !explicitAuthAction && (
+                  (cachedAuthSessionUid && cachedAuthSessionUid === user.uid) ||
+                  (isReloadNavigation && hasCachedMember)
+                );
+                if (isSilentRefresh) {
+                  welcomePlayedForSession = true;
+                  hideAuthOverlay();
+                } else if (!dbLoadedOnce) {
+                  showAuthOverlay('loading');
+                }
                 startProtectedSession(user);
               } else {
+                cachedAuthSessionUid = '';
+                try { sessionStorage.removeItem(AUTH_SESSION_ACTIVE_KEY); } catch (e) {}
                 updateCloudPill();
                 showAuthOverlay('login');
               }
@@ -7833,7 +8035,7 @@
           ['classes', 'manualExempt', 'customBadges', 'memberChallenges', 'challengeLpGranted', 'praises', 'directMessages', 'lpHistory', 'promoHistory', 'respectLpRewarded'].forEach(k => {
             if (shared[k]) delete shared[k][memberId];
           });
-          ['records', 'studyLogs', 'studySubminuteMs', 'maxFocusLogs', 'periodStudySecs', 'studyBlocks', 'studyRankTimes', 'studySlotMins', 'hourlyLpGiven', 'motemote', 'periodLpRewarded', 'respectSentByDate', 'respectLpRewardedByDay'].forEach(k => {
+          ['records', 'studyLogs', 'studySubminuteMs', 'maxFocusLogs', 'periodStudySecs', 'periodFirstStartMins', 'studyBlocks', 'studyRankTimes', 'studySlotMins', 'hourlyLpGiven', 'motemote', 'periodLpRewarded', 'respectSentByDate', 'respectLpRewardedByDay'].forEach(k => {
             if (shared[k]) Object.keys(shared[k]).forEach(d => { if (shared[k][d]) delete shared[k][d][memberId]; });
           });
           if (shared.photos) shared.photos = shared.photos.filter(p => p.memberId !== memberId);
@@ -7843,7 +8045,6 @@
       }
 
       function calcAttendanceRate(memberId, dateStr) {
-        if (new Date(dateStr + 'T12:00:00Z').getUTCDay() === 0) return null;
         let mand = 0, score = 0;
         for (const p of STUDY_PERIODS) {
           if (!p.mandatory) continue;
@@ -8469,8 +8670,6 @@
             const prog = getUltraPromoProgress(meHdr, promotionStudyDay(meHdr));
             if (prog.hasLateOrAwol) {
               descText = '지각 또는 이탈 기록이 있어 이번 완주 조건을 충족할 수 없어요. 포기하기를 누르면 자율모드로 전환돼요.';
-            } else if (prog.isSunday) {
-              descText = '일요일에는 의무자습이 없어 울트라집중모드 승급전 완주가 불가해요.';
             } else {
               descText = `미션: 의무 1~8교시 각 75% 이상 출석 · 지각 0회 완주 (${prog.doneCount}/${prog.requiredCount}교시 완료)${tierInfo.banked > 0 ? ` · 보관 +${tierInfo.banked} LP` : ''}`;
             }
@@ -8497,8 +8696,7 @@
         } else if (meHdr && tierInfo.inPromo && tierInfo.nextName) {
           document.body.setAttribute('data-promo', 'ready');
           const mission = getPromoMission(tierInfo.nextName);
-          const isSundayToday = new Date(studyDayKey() + 'T12:00:00Z').getUTCDay() === 0;
-          const needsTomorrow = mission.type === 'ultra' && (getMemberMode(meHdr) !== 'strict' || isSundayToday);
+          const needsTomorrow = mission.type === 'ultra' && getMemberMode(meHdr) !== 'strict';
           promoBar.classList.remove('hidden');
           promoBadge.textContent = !needsTomorrow && hasExtraPromotionAttempt(meHdr) ? '승급전 추가 기회 1회' : '승급전';
           promoBadge.className = 'px-2 py-0.5 rounded-md text-[11px] font-black bg-amber-400 text-slate-950';
@@ -8635,12 +8833,13 @@
         descEl.classList.remove('hidden');
         const nextStudy = STUDY_PERIODS.find(p => toMins(p.start) > now.totalMins);
         if (!phase) {
+          const p1Grace = formatGraceTime('08:00');
           badgeEl.textContent = now.totalMins < 480 ? '울트라집중 · 입실 대기' : '울트라집중 · 자습 종료';
           badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-600 text-white';
-          titleEl.textContent = now.totalMins < 480 ? '다음 출석: 1교시 (08:00 시작)' : '오늘 자습 종료';
+          titleEl.textContent = now.totalMins < 480 ? `다음 출석: 1교시 (08:00 시작 · ${p1Grace} 내외까지)` : '오늘 자습 종료';
           descEl.textContent = now.totalMins < 480
-            ? '⏰ 08:00에 [집중 시작하기]를 눌러 타이머를 켜세요! (06:00~08:00 사이 먼저 켜면 0교시 등원 출석도 인정돼요)'
-            : '오늘 일정이 끝났어요. 내일 08:00(1교시)에 다시 시작해 보세요!';
+            ? `⏰ ${p1Grace} 내외까지 [집중 시작하기]를 눌러 타이머를 켜세요! (06:00~08:00 사이 먼저 켜면 0교시 등원 출석도 인정돼요)`
+            : `오늘 일정이 끝났어요. 내일 1교시(${p1Grace} 내외)에 다시 시작해 보세요!`;
           return;
         }
         if (phase.type === 'break' && lastNotifiedPhaseId !== phase.id) {
@@ -8657,32 +8856,46 @@
           lastNotifiedPhaseId = phase.id;
         }
         if (phase.type === 'study') {
-          const isSunday = now.day === 0;
           const status = getMemberDayStatus(meBanner.id, day, phase.id);
           const credited = Number(shared.periodStudySecs?.[day]?.[meBanner.id]?.[phase.id]) || 0;
+          const firstStart = shared.periodFirstStartMins?.[day]?.[meBanner.id]?.[phase.id];
+          const graceEnd = formatGraceTime(phase.start);
+          const inGrace = firstStart != null
+            ? Math.floor(Number(firstStart)) <= phase.startMins + ULTRA_START_GRACE_MINS
+            : now.totalMins <= phase.startMins + ULTRA_START_GRACE_MINS;
           const reqSecs = requiredAttendanceSeconds(phase);
           const remMins = Math.max(1, Math.ceil((reqSecs - credited) / 60));
           const canAttend = (phase.endMins - now.totalMins) * 60 - (now.s || 0) + credited >= reqSecs;
+          const nextHint = nextStudy ? ` 다음 일정: ${nextStudy.label} (${formatGraceTime(nextStudy.start)} 내외까지 타이머 켜기)` : '';
           const badge = status === 'exempt' ? '수업 면제'
-            : status === 'present' || status === 'late' ? '출석 완료'
-            : isSunday ? '일요일 선택 자습' : canAttend ? '지금 타이머 켜기' : '출석 시간 경과';
+            : status === 'present' ? '출석 완료'
+            : status === 'late' ? '지각 출석'
+            : canAttend ? (inGrace ? `${graceEnd} 내외 시작` : '지각 출석 가능') : '출석 시간 경과';
           badgeEl.textContent = `울트라집중모드 · ${badge}`;
           titleEl.textContent = `${phase.label} (${phase.start} ~ ${phase.end})`;
           if (status === 'exempt') {
-            descEl.textContent = `🎓 수업 시간표에 따라 자동 면제돼요.${nextStudy ? ` 다음 타이머 시작: ${nextStudy.label} (${nextStudy.start})` : ''}`;
-          } else if (status === 'present' || status === 'late') {
-            descEl.textContent = `✅ 이번 교시 출석 완료!${nextStudy ? ` 다음 출석: ${nextStudy.label} (${nextStudy.start}에 타이머 켜기)` : ' 오늘 출석을 모두 마쳤어요.'}`;
+            descEl.textContent = `🎓 수업 시간표에 따라 자동 면제돼요.${nextHint}`;
+          } else if (status === 'present') {
+            descEl.textContent = `✅ 이번 교시 출석 완료!${nextHint || ' 오늘 출석을 모두 마쳤어요.'}`;
+          } else if (status === 'late') {
+            descEl.textContent = `🟡 이번 교시 지각 출석 처리됐어요 (${graceEnd} 이후 시작).${nextHint || ' 오늘 일정을 모두 마쳤어요.'}`;
           } else if (canAttend) {
-            descEl.textContent = `⏱️ 지금 [집중 시작하기]를 켜세요! ${phase.end}까지 ${remMins}분 더 채우면 출석 인정 (${attendanceDuration(phase)} 기준)`;
+            if (inGrace) {
+              descEl.textContent = firstStart != null
+                ? `⏱️ 정상 출석 진행 중! ${phase.end}까지 ${remMins}분 더 채우면 출석 인정 (${attendanceDuration(phase)} 기준)`
+                : `⏱️ ${graceEnd} 내외까지 [집중 시작하기]를 켜세요! ${phase.end}까지 ${remMins}분 채우면 정상 출석 인정 (${attendanceDuration(phase)} 기준)`;
+            } else {
+              descEl.textContent = `🟡 ${graceEnd} 시작 기준이 지나 지각으로 기록돼요. ${phase.end}까지 ${remMins}분 채우면 지각 출석 인정 (${attendanceDuration(phase)} 기준)`;
+            }
           } else {
-            descEl.textContent = `이번 교시 출석 기준 시간이 지났어요.${nextStudy ? ` 다음 출석: ${nextStudy.label} (${nextStudy.start}에 타이머 켜기)` : ''}`;
+            descEl.textContent = `이번 교시 출석 기준 시간이 지났어요.${nextHint}`;
           }
         } else {
           badgeEl.textContent = phase.type === 'break' ? '울트라집중 · 쉬는시간' : phase.type === 'meal' ? '울트라집중 · 식사시간' : '울트라집중 · 귀가시간';
           badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500 text-white';
           titleEl.textContent = `${phase.label} (${phase.start} ~ ${phase.end})`;
           descEl.textContent = nextStudy
-            ? `⏰ 다음 출석: ${nextStudy.label} (${nextStudy.start} ~ ${nextStudy.end}) · ${nextStudy.start}에 [집중 시작하기]를 눌러 타이머를 켜세요!`
+            ? `⏰ 다음 일정: ${nextStudy.label} (${nextStudy.start} ~ ${nextStudy.end}) · ${formatGraceTime(nextStudy.start)} 내외까지 [집중 시작하기]를 눌러 타이머를 켜세요!`
             : '8교시 의무자습 종료! 수고하셨습니다.';
         }
       }
@@ -8802,7 +9015,7 @@
           }
         }
         const attendanceRate = calcAttendanceRate(me.id, t);
-        document.getElementById('my-today-rate').textContent = attendanceRate == null ? '일요일 의무자습 없음' : `출석률 ${attendanceRate}%`;
+        document.getElementById('my-today-rate').textContent = attendanceRate == null ? '출석률 -' : `출석률 ${attendanceRate}%`;
         document.getElementById('my-period-chips').innerHTML = STUDY_PERIODS.map(p => {
           const st = getMemberDayStatus(me.id, t, p.id), m = getStatusMeta(st);
           return `<div class="rounded-lg border px-2 py-1.5 text-center ${m.cls}"><div class="text-[11px] font-bold">${p.label.replace('(심야)', '')}</div><div class="text-[10px]">${m.text}</div></div>`;
@@ -9508,12 +9721,6 @@
         const editable = canEdit && plannerEditing;
         const today = day === studyDayKey();
         const tasks = mm.tasks || [];
-        const subjects = new Map();
-        for (const task of tasks) {
-          const name = plannerSubjectName(task.subject);
-          if (!subjects.has(name)) subjects.set(name, { color: plannerColor(task.color), tasks: [] });
-          subjects.get(name).tasks.push(task);
-        }
         if (!tasks.some(task => task.id === plannerBrushId)) plannerBrushId = '';
 
         const goal = Number(mm.goalMinutes) || signupGoalMinutes(memberId);
@@ -9531,48 +9738,52 @@
         editToggle.setAttribute('aria-pressed', String(editable && plannerEditing));
         editToggle.textContent = plannerEditing ? '완료' : '편집';
         document.getElementById('planner-editor').classList.toggle('hidden', !editable || !plannerEditing);
+        const footerBar = document.getElementById('planner-edit-footer-bar');
+        if (footerBar) footerBar.classList.toggle('hidden', !editable || !plannerEditing);
         const selected = tasks.find(task => task.id === plannerBrushId);
         const selectionEl = document.getElementById('planner-selection');
         selectionEl.innerHTML = selected
           ? `<span class="planner-selection-pill"><i class="planner-dot" style="--task-color:${plannerColor(selected.color)}"></i><span>선택 중 · ${escapeHtml(selected.subject)} / ${escapeHtml(selected.title)}</span></span>`
-          : '과목 또는 할 일을 선택하세요.';
-
-
+          : '할 일을 선택하세요.';
+        const footerInfo = document.getElementById('planner-edit-footer-info');
+        if (footerInfo) {
+          footerInfo.innerHTML = selected
+            ? `<i class="planner-dot" style="--task-color:${plannerColor(selected.color)}"></i><span>선택 중 · ${escapeHtml(selected.subject)} / ${escapeHtml(selected.title)}</span>`
+            : '편집 중 · 할 일을 선택해 시간표를 칠한 뒤 완료를 눌러주세요';
+        }
 
         let listHtml = '';
-        for (const [name, subject] of subjects) {
-          const taskRows = subject.tasks.map(task => {
-            const id = escapeHtml(task.id);
-            const status = PLANNER_STATUS.find(([value]) => value === task.status)?.[1] || '미체크';
-            const marker = { V: '✓', '△': '△', X: '×' }[task.status] || '';
-            const taskLabel = `${escapeHtml(name)} ${escapeHtml(task.title)}`;
-            const statusBox = editable
-              ? ''
-              : (canEdit
-                ? `<button type="button" id="planner-status-${id}" data-planner-cycle="${id}" class="planner-task-status ${task.status === 'V' ? 'is-done' : ''}" title="${escapeHtml(status)}" aria-label="${taskLabel} 상태 (${escapeHtml(status)})">${marker}</button>`
-                : `<span class="planner-task-status ${task.status === 'V' ? 'is-done' : ''}" title="${escapeHtml(status)}" role="img" aria-label="${escapeHtml(status)}">${marker}</span>`);
-            const titleClass = `planner-task-title ${task.status === 'V' ? 'is-done' : ''}`;
-            const selectedTask = editable && plannerBrushId === task.id;
-            const title = editable
-              ? `<button type="button" id="planner-pick-${id}" class="${titleClass}" data-planner-pick-task="${id}" aria-pressed="${selectedTask}">${escapeHtml(task.title)}</button>
-                <button type="button" id="planner-edit-${id}" class="planner-task-edit" data-planner-edit-task="${id}" aria-label="${taskLabel} 수정"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 16 12-12 4 4-12 12H4v-4Zm10-10 4 4"/></svg></button>`
-              : `<span class="${titleClass}">${escapeHtml(task.title)}</span>`;
-            return `<div class="planner-task" ${selectedTask ? 'aria-current="true"' : ''}>
-              ${statusBox}
-              ${title}
-            </div>`;
-          }).join('');
-          const subjectSelected = editable && subject.tasks.some(task => task.id === plannerBrushId);
-          const selectedBadge = subjectSelected
+        for (const task of tasks) {
+          const name = plannerSubjectName(task.subject);
+          const taskColor = plannerColor(task.color);
+          const id = escapeHtml(task.id);
+          const status = PLANNER_STATUS.find(([value]) => value === task.status)?.[1] || '미체크';
+          const marker = { V: '✓', '△': '△', X: '×' }[task.status] || '';
+          const taskLabel = `${escapeHtml(name)} ${escapeHtml(task.title)}`;
+          const statusBox = editable
+            ? ''
+            : (canEdit
+              ? `<button type="button" id="planner-status-${id}" data-planner-cycle="${id}" class="planner-task-status ${task.status === 'V' ? 'is-done' : ''}" title="${escapeHtml(status)}" aria-label="${taskLabel} 상태 (${escapeHtml(status)})">${marker}</button>`
+              : `<span class="planner-task-status ${task.status === 'V' ? 'is-done' : ''}" title="${escapeHtml(status)}" role="img" aria-label="${escapeHtml(status)}">${marker}</span>`);
+          const titleClass = `planner-task-title ${task.status === 'V' ? 'is-done' : ''}`;
+          const selectedTask = editable && plannerBrushId === task.id;
+          const title = editable
+            ? `<button type="button" id="planner-pick-${id}" class="${titleClass}" data-planner-pick-task="${id}" aria-pressed="${selectedTask}">${escapeHtml(task.title)}</button>
+              <button type="button" id="planner-edit-${id}" class="planner-task-edit" data-planner-edit-task="${id}" aria-label="${taskLabel} 수정"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 16 12-12 4 4-12 12H4v-4Zm10-10 4 4"/></svg></button>`
+            : `<span class="${titleClass}">${escapeHtml(task.title)}</span>`;
+          const selectedBadge = selectedTask
             ? `<span class="planner-pick-badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.5 17 19 7.5"/></svg>선택됨</span>`
             : '';
-          const subjectLabel = `<i class="planner-dot" style="--task-color:${subject.color}"></i><span>${escapeHtml(name)}</span>${selectedBadge}`;
+          const subjectLabel = `<i class="planner-dot" style="--task-color:${taskColor}"></i><span>${escapeHtml(name)}</span>${selectedBadge}`;
           const heading = editable
-            ? `<button type="button" id="planner-pick-subject-${escapeHtml(subject.tasks[0].id)}" class="planner-subject-name planner-subject-pick" data-planner-pick-subject="${escapeHtml(name)}" aria-label="${escapeHtml(name)} 과목 선택" aria-pressed="${subjectSelected}">${subjectLabel}</button>`
+            ? `<button type="button" id="planner-pick-subject-${id}" class="planner-subject-name planner-subject-pick" data-planner-pick-task="${id}" aria-label="${taskLabel} 선택" aria-pressed="${selectedTask}">${subjectLabel}</button>`
             : `<strong class="planner-subject-name">${subjectLabel}</strong>`;
-          listHtml += `<section class="planner-subject-group" style="--task-color:${subject.color}"${subjectSelected ? ' data-selected="true"' : ''}>
-            <div class="planner-subject-head">${heading}${editable ? `<button type="button" data-planner-delete-subject="${escapeHtml(name)}" class="planner-button planner-danger planner-subject-delete" aria-label="${escapeHtml(name)} 과목 삭제">삭제</button>` : ''}</div>
-            ${taskRows}
+          listHtml += `<section class="planner-subject-group" style="--task-color:${taskColor}"${selectedTask ? ' data-selected="true"' : ''}>
+            <div class="planner-subject-head">${heading}${editable ? `<button type="button" data-planner-delete-task="${id}" class="planner-button planner-danger planner-subject-delete" aria-label="${taskLabel} 삭제">삭제</button>` : ''}</div>
+            <div class="planner-task" ${selectedTask ? 'aria-current="true"' : ''}>
+              ${statusBox}
+              ${title}
+            </div>
           </section>`;
         }
         setPlannerMarkup('planner-tasks-list', listHtml || `<p class="planner-empty">${privateRef && !plannerReady && !prefs.adminMode ?
@@ -9607,7 +9818,7 @@
             const courseTime = (index % 144) * 10;
             const course = courses.find(item => toMins(item.start) < courseTime + 10 && toMins(item.end) > courseTime);
             const label = [plannerTimeLabel(index), task ? `계획 ${task.subject} ${task.title}` : '빈 계획 칸', course?.name].filter(Boolean).join(' · ');
-            const planColor = task ? subjects.get(plannerSubjectName(task.subject)).color : '';
+            const planColor = task ? plannerColor(task.color) : '';
             cells += `<button type="button" id="planner-slot-${index}" data-planner-slot="${index}" class="planner-plan-cell ${task ? 'has-plan' : course ? 'has-class' : ''}"
               ${task ? `style="--task-color:${planColor}"` : ''} ${editable ? `tabindex="${index === PLANNER_DAY_START ? '0' : '-1'}"` : 'disabled'} aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}"></button>`;
           }
@@ -10619,14 +10830,14 @@
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
                 <p class="font-black text-slate-900">2. 교시 시간표 및 선택자습 안내</p>
                 <ul class="space-y-1 list-disc pl-4">
-                  <li><strong>의무자습 (월~토 1~8교시, 08:00~22:00)</strong>: 오전(1~3교시), 점심(12:20~13:30), 오후(4~6교시), 저녁(17:20~18:30), 저녁자습(7~8교시) 순으로 진행됩니다. (모든 요일 승급전 가능)</li>
+                  <li><strong>의무자습 (매일 1~8교시, 08:00~22:00)</strong>: 오전(1~3교시), 점심(12:20~13:30), 오후(4~6교시), 저녁(17:20~18:30), 저녁자습(7~8교시) 순으로 진행됩니다. (모든 요일 승급전 가능)</li>
                   <li><strong>선택자습 (9~10교시, 22:10~24:00)</strong>: 22:00 이후 연장 시 24:00까지 선택 학습이 가능합니다.</li>
                 </ul>
               </div>
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
                 <p class="font-black text-slate-900">3. 75% 타이머 출석 · 무단이탈 · 연속출석 규칙</p>
                 <ul class="space-y-1 list-disc pl-4">
-                  <li><strong>75% 타이머 출석 규칙</strong>: 한 교시 안에 스톱워치가 최소 <strong>75% 이상</strong> 작동해야 출석(+3 LP)으로 인정됩니다. (대학 수업 면제 +1 LP)</li>
+                  <li><strong>시작 후 5분 내외 · 75% 출석 규칙</strong>: 각 교시 시작 후 <strong>5분 내외</strong>(예: 1교시 08:05 내외)까지 스톱워치를 켜고 최소 <strong>75% 이상</strong> 작동해야 정상 출석(+3 LP)으로 인정됩니다. 5분 이후에 시작해 75% 이상 채우면 지각(+1 LP)으로 기록됩니다. (대학 수업 면제 +1 LP)</li>
                   <li><strong>미체크 / 무단이탈</strong>: 의무 교시 미달 시 미출석으로 기록됩니다. (LP 감점 없음) 단, 해당 일에 출석한 교시가 있다면 연속출석은 그대로 인정됩니다.</li>
                 </ul>
               </div>
@@ -10671,7 +10882,7 @@
       });
       function getUltraPromoProgress(me, day) {
         const isStrict = getMemberMode(me) === 'strict';
-        const isSunday = new Date(day + 'T12:00:00Z').getUTCDay() === 0;
+        const isSunday = false;
         const mandatoryPeriods = STUDY_PERIODS.filter(p => p.mandatory);
         let doneCount = 0;
         let exemptCount = 0;
@@ -10721,8 +10932,7 @@
           return;
         }
         const mission = getPromoMission(tierInfo.nextName);
-        const isSundayToday = new Date(requestDay + 'T12:00:00Z').getUTCDay() === 0;
-        const needsTomorrow = mission.type === 'ultra' && (getMemberMode(me) !== 'strict' || isSundayToday);
+        const needsTomorrow = mission.type === 'ultra' && getMemberMode(me) !== 'strict';
         const targetDay = needsTomorrow ? tmr : requestDay;
         const missionDay = targetDay;
         const targetTier = LOL_TIERS[tierInfo.idx + 1];
@@ -11887,17 +12097,28 @@
         guide.textContent = '과목을 고른 뒤 한 칸을 누르거나 여러 칸을 쓸어 보세요. 빈 칸에서 시작하면 채우고, 칠한 칸에서 시작하면 지워요.';
       }
 
+      function finishPlannerEditing() {
+        if (!plannerEditing) return;
+        cancelPlannerDrag();
+        plannerEditing = false;
+        hidePlannerEditGuide();
+        saveSharedData();
+        renderPlannerTab();
+      }
+
       document.getElementById('planner-edit-toggle').addEventListener('click', () => {
         if (!canEditPlanner(plannerContext())) return;
-        cancelPlannerDrag();
-        plannerEditing = !plannerEditing;
-        if (plannerEditing) showPlannerEditGuide();
-        else {
-          hidePlannerEditGuide();
-          saveSharedData();
+        if (plannerEditing) {
+          finishPlannerEditing();
+          return;
         }
+        cancelPlannerDrag();
+        plannerEditing = true;
+        showPlannerEditGuide();
         renderPlannerTab();
       });
+      document.getElementById('planner-edit-done-toolbar')?.addEventListener('click', finishPlannerEditing);
+      document.getElementById('planner-edit-done-bottom')?.addEventListener('click', finishPlannerEditing);
 
       function plannerRangeChanges(start, end, taskId) {
         const changes = new Map();
@@ -11939,8 +12160,9 @@
         if (!canModifyPlanner(context)) return;
         const task = (context.mm.tasks || []).find(item => item.id === taskId);
         if (taskId && !task) return;
-        let color = plannerColor(task?.color || PLANNER_COLORS[(context.mm.tasks || []).length % PLANNER_COLORS.length]);
-        let pickedColor = false;
+        const usedColors = new Set((context.mm.tasks || []).map(item => plannerColor(item.color)));
+        const firstUnusedColor = PLANNER_COLORS.find(c => !usedColors.has(c)) || PLANNER_COLORS[(context.mm.tasks || []).length % PLANNER_COLORS.length];
+        let color = plannerColor(task?.color || firstUnusedColor);
         const colors = [...new Set([...PLANNER_COLORS, color])];
         const colorNames = ['하늘색', '연한 남색', '연보라', '분홍색', '연한 빨강', '주황색', '노란색', '연두색', '민트색', '청록색', '보라색', '회색'];
         openPlannerForm(task ? '할 일 수정' : '할 일 추가', `
@@ -11966,7 +12188,6 @@
           const swatch = event.target.closest('[data-planner-color]');
           if (!swatch) return;
           color = swatch.dataset.plannerColor;
-          pickedColor = true;
           form.querySelectorAll('[data-planner-color]').forEach(button => {
             button.setAttribute('aria-pressed', String(button === swatch));
           });
@@ -11981,16 +12202,14 @@
             return;
           }
           const mm = plannerContext().mm;
-          const group = (mm.tasks || []).filter(item => plannerSubjectName(item.subject) === subject);
-          const subjectColor = !pickedColor && group.length ? plannerColor(group[0].color) : color;
-          if (pickedColor) group.forEach(item => { item.color = subjectColor; });
+          const taskColor = plannerColor(color);
           if (taskId) {
             const existing = (mm.tasks || []).find(item => item.id === taskId);
             if (!existing) { closeModal(); renderPlannerTab(); return; }
-            Object.assign(existing, { subject, title, color: subjectColor });
+            Object.assign(existing, { subject, title, color: taskColor });
           } else {
             const id = 't_' + (globalThis.crypto?.randomUUID?.() || `${Date.now()}_${Math.random().toString(36).slice(2)}`);
-            (mm.tasks ||= []).push({ id, subject, title, color: subjectColor, status: '' });
+            (mm.tasks ||= []).push({ id, subject, title, color: taskColor, status: '' });
             plannerBrushId = id;
             checkStarterChallenge(context.memberId);
           }
@@ -12090,6 +12309,25 @@
       document.getElementById('planner-tasks-list').addEventListener('click', async event => {
         const context = plannerContext();
         if (!canModifyPlanner(context)) return;
+        const removeTask = event.target.closest('[data-planner-delete-task]');
+        if (removeTask) {
+          const id = removeTask.dataset.plannerDeleteTask;
+          const target = (context.mm.tasks || []).find(task => task.id === id);
+          if (!target) return;
+          const hasTime = Object.values(context.mm.blocks || {}).includes(id);
+          const ok = await confirmModalAsync(
+            hasTime
+              ? `‘${target.subject} · ${target.title}’ 할 일과 연결된 시간표 칸을 모두 삭제할까요?`
+              : `‘${target.subject} · ${target.title}’ 할 일을 삭제할까요?`,
+            { title: '할 일 삭제', confirmLabel: '삭제', danger: true }
+          );
+          if (!ok || !canModifyPlanner(plannerContext())) return;
+          removePlannerTasks(plannerContext().mm, new Set([id]));
+          renderPlannerTab();
+          document.getElementById('planner-add-task').focus({preventScroll:true});
+          showToast('할 일을 삭제했어요.', 'success');
+          return;
+        }
         const remove = event.target.closest('[data-planner-delete-subject]');
         if (remove) {
           const name = remove.dataset.plannerDeleteSubject;
@@ -13848,13 +14086,169 @@
         if (focusedId) (document.getElementById(focusedId) || document.getElementById('focus-view-study')).focus({ preventScroll: true });
       }
 
+      let focusUltraBannerMarkup = '';
+      let focusScheduleMarkup = '';
+
+      function getActiveFocusView() {
+        const activeBtn = focusViewSwitch?.querySelector('[data-focus-view][aria-pressed="true"]');
+        return activeBtn ? activeBtn.dataset.focusView : 'timer';
+      }
+
+      function syncFocusModeControls() {
+        const me = shared.members.find(m => m.id === prefs.currentUserId);
+        const isStrict = !!me && getMemberMode(me) === 'strict';
+        const schedBtn = document.getElementById('focus-view-schedule');
+        if (schedBtn) schedBtn.classList.toggle('hidden', !isStrict);
+        if (!isStrict && getActiveFocusView() === 'schedule') {
+          setFocusView('timer');
+        }
+        return { me, isStrict };
+      }
+
+      function formatRemainingCountdown(targetMins, now) {
+        const diffSecs = Math.max(0, (targetMins - now.totalMins) * 60 - (now.s || 0));
+        const m = Math.floor(diffSecs / 60);
+        const s = diffSecs % 60;
+        if (m >= 60) {
+          const h = Math.floor(m / 60);
+          return `${h}시간 ${m % 60}분`;
+        }
+        return m > 0 ? `${m}분 ${String(s).padStart(2, '0')}초` : `${s}초`;
+      }
+
+      function renderFocusUltraBanner() {
+        const banner = document.getElementById('focus-ultra-banner');
+        if (!banner) return;
+        const { me, isStrict } = syncFocusModeControls();
+        if (!isStrict || !me) {
+          if (focusUltraBannerMarkup !== '') {
+            focusUltraBannerMarkup = '';
+            banner.innerHTML = '';
+          }
+          banner.classList.add('hidden');
+          return;
+        }
+        const now = getNowParts();
+        const day = studyDayKey();
+        const phase = getCurrentPhase(now.totalMins);
+        const nextItem = TIMELINE.find(t => toMins(t.start) > now.totalMins) || null;
+        const nextStudy = STUDY_PERIODS.find(p => toMins(p.start) > now.totalMins) || null;
+        let currentBadge = '';
+        let currentMeta = '';
+        let nextLine = '';
+
+        if (!phase) {
+          if (now.totalMins < 480) {
+            currentBadge = now.totalMins >= 360 ? '0교시 · 등원 자습' : '입실 대기';
+            currentMeta = `1교시까지 ${formatRemainingCountdown(480, now)}`;
+            nextLine = `다음 일정 · <strong>1교시</strong> (08:00~08:50) · <strong>${formatGraceTime('08:00')} 내외</strong>까지 타이머 켜기`;
+          } else {
+            currentBadge = '오늘 자습 종료';
+            currentMeta = '수고했어요';
+            nextLine = `다음 일정 · 내일 <strong>1교시</strong> (08:00~08:50 · ${formatGraceTime('08:00')} 내외 시작)`;
+          }
+        } else if (phase.type === 'study') {
+          const st = getMemberDayStatus(me.id, day, phase.id);
+          const graceEnd = formatGraceTime(phase.start);
+          const firstStart = shared.periodFirstStartMins?.[day]?.[me.id]?.[phase.id];
+          const credited = Number(shared.periodStudySecs?.[day]?.[me.id]?.[phase.id]) || 0;
+          const reqSecs = requiredAttendanceSeconds(phase);
+          const remAttendMins = Math.max(1, Math.ceil((reqSecs - credited) / 60));
+          const inGrace = firstStart != null
+            ? Math.floor(Number(firstStart)) <= phase.startMins + ULTRA_START_GRACE_MINS
+            : now.totalMins <= phase.startMins + ULTRA_START_GRACE_MINS;
+          const statusLabel = st === 'exempt' ? '수업 면제'
+            : st === 'present' ? '출석 완료'
+            : st === 'late' ? '지각 출석'
+            : firstStart != null ? `${inGrace ? '출석' : '지각'} 진행 중 · ${remAttendMins}분 남음`
+            : inGrace ? `${graceEnd} 내외 시작` : '지각 출석 가능';
+          currentBadge = `${phase.label} · ${statusLabel}`;
+          currentMeta = `${phase.start}~${phase.end} · 남은 ${formatRemainingCountdown(phase.endMins, now)}`;
+          if (nextItem) {
+            if (nextItem.type === 'study') {
+              nextLine = `다음 일정 · <strong>${escapeHtml(nextItem.label)}</strong> (${nextItem.start}~${nextItem.end}) · ${formatGraceTime(nextItem.start)} 내외 시작`;
+            } else {
+              nextLine = `다음 일정 · <strong>${escapeHtml(nextItem.label)}</strong> (${nextItem.start}~${nextItem.end} · ${nextItem.mins}분)`;
+            }
+          } else {
+            nextLine = '이번 교시가 오늘의 마지막 일정이에요.';
+          }
+        } else {
+          currentBadge = phase.label;
+          currentMeta = `${phase.start}~${phase.end} · 남은 ${formatRemainingCountdown(phase.endMins, now)}`;
+          if (nextStudy) {
+            nextLine = `다음 일정 · <strong>${escapeHtml(nextStudy.label)}</strong> (${nextStudy.start}~${nextStudy.end}) · <strong>${formatGraceTime(nextStudy.start)} 내외</strong>까지 타이머 켜기`;
+          } else {
+            nextLine = '오늘의 의무자습 일정이 모두 종료되었어요.';
+          }
+        }
+
+        const markup = `<div class="focus-ultra-row"><span class="focus-ultra-pill">${escapeHtml(currentBadge)}</span><span class="focus-ultra-meta">${escapeHtml(currentMeta)}</span></div><div class="focus-ultra-next">${nextLine}</div>`;
+        banner.classList.remove('hidden');
+        if (markup !== focusUltraBannerMarkup) {
+          focusUltraBannerMarkup = markup;
+          banner.innerHTML = markup;
+        }
+      }
+
+      function renderFocusSchedule() {
+        const panel = document.getElementById('focus-panel-schedule');
+        const list = document.getElementById('focus-schedule-list');
+        if (!panel || !list || !shown(document.getElementById('focus-overlay')) || !shown(panel)) return;
+        const { me, isStrict } = syncFocusModeControls();
+        if (!isStrict || !me) return;
+        const now = getNowParts();
+        const day = studyDayKey();
+        const phase = getCurrentPhase(now.totalMins);
+        const nextItem = TIMELINE.find(t => toMins(t.start) > now.totalMins) || null;
+        const rows = [
+          { id: 'p0', label: '0교시 (등원)', type: 'zero', start: '06:00', end: '08:00', mins: 120, mandatory: false },
+          ...TIMELINE
+        ];
+        const markup = rows.map(item => {
+          const isCurrent = item.id === 'p0'
+            ? (!phase && now.totalMins >= 360 && now.totalMins < 480)
+            : (phase && phase.id === item.id);
+          const isNext = !isCurrent && nextItem && nextItem.id === item.id;
+          const isStudy = item.type === 'study';
+          const badges = [];
+          if (isCurrent) badges.push('<span class="focus-schedule-badge">진행 중</span>');
+          else if (isNext) badges.push('<span class="focus-schedule-badge">다음 일정</span>');
+          if (isStudy) {
+            const st = getMemberDayStatus(me.id, day, item.id);
+            const stText = st === 'present' ? '출석' : st === 'late' ? '지각' : st === 'exempt' ? '수업 면제' : (item.mandatory === false ? '선택' : '');
+            if (stText) badges.push(`<span class="focus-schedule-badge">${stText}</span>`);
+          } else if (item.id === 'p0' && !isCurrent) {
+            badges.push('<span class="focus-schedule-badge">선택 등원</span>');
+          }
+          const badge = badges.join('');
+          const graceTag = isStudy ? `<span class="focus-schedule-time" style="opacity:.82">${formatGraceTime(item.start)} 내외</span>` : `<span class="focus-schedule-time" style="opacity:.7">${item.mins}분</span>`;
+          const cls = `focus-schedule-item${isStudy ? ' is-study' : ''}${isCurrent ? ' is-current' : ''}${isNext ? ' is-next' : ''}`;
+          return `<div class="${cls}"${isCurrent ? ' aria-current="time"' : ''}><div class="focus-schedule-left"><span>${escapeHtml(item.label)}</span>${badge}</div><div class="focus-schedule-right">${graceTag}<span class="focus-schedule-time">${item.start}~${item.end}</span></div></div>`;
+        }).join('');
+        if (markup !== focusScheduleMarkup) {
+          focusScheduleMarkup = markup;
+          list.innerHTML = markup;
+        }
+      }
+
       function setFocusView(view) {
+        const me = shared.members.find(m => m.id === prefs.currentUserId);
+        const isStrict = !!me && getMemberMode(me) === 'strict';
+        const targetView = (view === 'schedule' && !isStrict) ? 'timer' : view;
         for (const button of focusViewSwitch.querySelectorAll('[data-focus-view]')) {
-          const active = button.dataset.focusView === view;
+          const active = button.dataset.focusView === targetView;
           button.setAttribute('aria-pressed', String(active));
           document.getElementById(button.getAttribute('aria-controls')).classList.toggle('hidden', !active);
         }
         renderFocusStudy();
+        renderFocusSchedule();
+        if (targetView === 'schedule') {
+          requestAnimationFrame(() => {
+            const target = document.querySelector('#focus-schedule-list .is-current, #focus-schedule-list .is-next');
+            target?.scrollIntoView({ block: 'nearest' });
+          });
+        }
       }
       focusViewSwitch.addEventListener('click', e => {
         const button = e.target.closest('[data-focus-view]');
@@ -13991,6 +14385,8 @@
         document.getElementById('focus-min-btn').classList.toggle('hidden', !focusPaused);
         document.getElementById('focus-pause-btn').textContent = focusPaused ? '공부 다시 시작하기' : '잠시 쉬기';
         document.getElementById('focus-today-total').textContent = `공부 시간 누적 ${formatStopwatch(liveStudySeconds(prefs.currentUserId))}`;
+        renderFocusUltraBanner();
+        renderFocusSchedule();
         updateFocusPromoSlot();
       }
 
@@ -14021,8 +14417,7 @@
 
         if (canStart) {
           const mission = getPromoMission(tierInfo.nextName);
-          const isSundayToday = new Date(studyDayKey() + 'T12:00:00Z').getUTCDay() === 0;
-          const needsTomorrow = mission.type === 'ultra' && (getMemberMode(me) !== 'strict' || isSundayToday);
+          const needsTomorrow = mission.type === 'ultra' && getMemberMode(me) !== 'strict';
           const key = `start:${tierInfo.nextName}:${needsTomorrow ? 'tmr' : 'now'}`;
           if (lastFocusPromoSlotKey !== key) {
             lastFocusPromoSlotKey = key;
@@ -14126,7 +14521,7 @@
         let creditedStudyMinute = false;
         focusWriteBatch = true;
         try {
-          ['studyLogs', 'hourlyLpGiven', 'maxFocusLogs', 'studyBlocks', 'studySlotMins', 'periodStudySecs'].forEach(k => { shared[k] ||= {}; });
+          ['studyLogs', 'hourlyLpGiven', 'maxFocusLogs', 'studyBlocks', 'studySlotMins', 'periodStudySecs', 'periodFirstStartMins'].forEach(k => { shared[k] ||= {}; });
           const chunks = new Map();
           const simulated = prefs.simTime ? toMins(prefs.simTime) : null;
           focusTimeSlices(start, end, (d, a, b) => {
@@ -14138,29 +14533,48 @@
             if (phase?.type !== 'study') return;
             const changes = modeTransitions(member);
             const endpoints = changes.map(change => change.at).filter(at => a < at && at < b);
-            let strictMs = 0, left = a;
+            let strictMs = 0, firstStrictAt = null, left = a;
             for (const right of [...endpoints, b]) {
               const mode = !changes.length && modeBeforeChange && day < modeBeforeChange.date
                 ? modeBeforeChange.mode : studyModeAt(member, left, changes);
-              if (mode === 'strict') strictMs += right - left;
+              if (mode === 'strict') {
+                strictMs += right - left;
+                if (firstStrictAt === null) firstStrictAt = left;
+              }
               left = right;
             }
             if (!strictMs) return;
+            const firstLocal = firstStrictAt != null ? new Date(firstStrictAt + 9 * 3600000) : local;
+            const firstMins = simulated ?? (firstLocal.getUTCHours() * 60 + firstLocal.getUTCMinutes() + firstLocal.getUTCSeconds() / 60);
             const key = `${day}/${phase.id}`;
-            const chunk = chunks.get(key) || { day, phase, secs: 0 };
+            const chunk = chunks.get(key) || { day, phase, secs: 0, firstStartMins: firstMins };
             chunk.secs += strictMs / 1000;
+            if (firstMins < chunk.firstStartMins) chunk.firstStartMins = firstMins;
             chunks.set(key, chunk);
           });
-          for (const {day, phase, secs} of chunks.values()) {
+          for (const {day, phase, secs, firstStartMins} of chunks.values()) {
             const byPeriod = ((shared.periodStudySecs[day] ||= {})[member.id] ||= {});
+            const prevSecs = Number(byPeriod[phase.id]) || 0;
             // Combine fractional boundary slices before evaluating the eligibility threshold.
-            byPeriod[phase.id] = Math.round(((Number(byPeriod[phase.id]) || 0) + secs) * 1000) / 1000;
+            byPeriod[phase.id] = Math.round((prevSecs + secs) * 1000) / 1000;
+            const startByPeriod = ((shared.periodFirstStartMins[day] ||= {})[member.id] ||= {});
+            const prevStart = startByPeriod[phase.id];
+            if (firstStartMins != null) {
+              const effectiveStart = prevStart == null && prevSecs > 0
+                ? Math.max(phase.startMins, firstStartMins - prevSecs / 60)
+                : firstStartMins;
+              if (prevStart == null || effectiveStart < Number(prevStart)) {
+                startByPeriod[phase.id] = Math.round(effectiveStart * 100) / 100;
+              }
+            }
           }
           for (const {day, phase} of chunks.values()) {
             const secs = shared.periodStudySecs[day][member.id][phase.id];
             const status = getMemberDayStatus(member.id, day, phase.id);
             if (secs >= requiredAttendanceSeconds(phase) && (status === 'none' || status === 'awol')) {
-              setMemberDayStatus(member.id, day, phase.id, 'present', 'strict');
+              const recordedStart = shared.periodFirstStartMins?.[day]?.[member.id]?.[phase.id];
+              const isOnTime = recordedStart == null || Math.floor(Number(recordedStart)) <= phase.startMins + ULTRA_START_GRACE_MINS;
+              setMemberDayStatus(member.id, day, phase.id, isOnTime ? 'present' : 'late', 'strict');
               markedAttendance = true;
             }
           }
@@ -14287,7 +14701,10 @@
         const ov = document.getElementById('focus-overlay');
         ov.classList.remove('hidden');
         ov.classList.add('flex');
+        syncFocusModeControls();
+        renderFocusUltraBanner();
         renderFocusStudy();
+        renderFocusSchedule();
         refreshStudyDialogs();
         if (!focusPaused) requestFocusWakeLock();
         else releaseFocusWakeLock();
@@ -14754,10 +15171,12 @@
         const labelSpan = loginBtn.querySelector('span');
         googleLoginBusy = true;
         loginBtn.disabled = true;
+        explicitAuthAction = true;
         if (labelSpan) labelSpan.textContent = 'Google 로그인 중…';
         const provider = new firebase.auth.GoogleAuthProvider();
         provider.setCustomParameters({prompt:'select_account'});
         firebase.auth().signInWithPopup(provider).catch(err => {
+          explicitAuthAction = false;
           if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
             firebase.auth().signInWithRedirect(provider).catch(rErr => {
               showAuthOverlay('login', '로그인 오류: ' + (rErr?.message || '호스팅된 웹 주소(https://)에서 접속해 주세요.'));
@@ -14930,7 +15349,8 @@
           if (user !== currentAuthUser) return;
           if (pending() && !(await confirmModalAsync('서버에서 일부 기록의 저장을 아직 확인하지 못했어요. 지금 로그아웃할까요?', { title: '로그아웃 확인', confirmLabel: '로그아웃', danger: true }))) return;
           if (typeof stopSongPreview === 'function') stopSongPreview();
-          try { sessionStorage.removeItem(APP_NOTICE_SEEN_SESSION_KEY); } catch {}
+          cachedAuthSessionUid = '';
+          try { sessionStorage.removeItem(AUTH_SESSION_ACTIVE_KEY); sessionStorage.removeItem(APP_NOTICE_SEEN_SESSION_KEY); } catch {}
           closeSimpleModal('app-notice-popup');
           await firebase.auth().signOut();
           showToast('로그아웃되었습니다.', 'info');
@@ -15148,7 +15568,7 @@
             ['classes', 'manualExempt', 'customBadges', 'memberChallenges', 'challengeLpGranted', 'praises', 'directMessages', 'lpHistory', 'promoHistory', 'respectLpRewarded'].forEach(k => {
               if (updated[k]) delete updated[k][mid];
             });
-            ['records', 'studyLogs', 'studySubminuteMs', 'maxFocusLogs', 'periodStudySecs', 'studyBlocks', 'studyRankTimes', 'studySlotMins', 'hourlyLpGiven', 'motemote', 'periodLpRewarded', 'respectSentByDate', 'respectLpRewardedByDay'].forEach(k => {
+            ['records', 'studyLogs', 'studySubminuteMs', 'maxFocusLogs', 'periodStudySecs', 'periodFirstStartMins', 'studyBlocks', 'studyRankTimes', 'studySlotMins', 'hourlyLpGiven', 'motemote', 'periodLpRewarded', 'respectSentByDate', 'respectLpRewardedByDay'].forEach(k => {
               if (updated[k]) {
                 Object.keys(updated[k]).forEach(d => {
                   if (updated[k][d]) delete updated[k][d][mid];
@@ -15425,8 +15845,10 @@
           btn.disabled = true;
           btn.textContent = '로그인 중…';
           try {
+            explicitAuthAction = true;
             await firebase.auth().signInWithEmailAndPassword(idToAuthEmail(id), toAuthPassword(pw));
           } catch (err) {
+            explicitAuthAction = false;
             showLoginErr(friendlyAuthError(err));
           } finally {
             btn.disabled = false;
@@ -15451,8 +15873,10 @@
           btn.disabled = true;
           btn.textContent = '아이디 생성 중…';
           try {
+            explicitAuthAction = true;
             await firebase.auth().createUserWithEmailAndPassword(idToAuthEmail(id), toAuthPassword(pw));
           } catch (err) {
+            explicitAuthAction = false;
             showLoginErr(friendlyAuthError(err));
           } finally {
             btn.disabled = false;
