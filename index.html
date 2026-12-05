@@ -4109,6 +4109,16 @@
       box-shadow:0 1px 2px rgba(120,152,185,.35);
       will-change:transform, opacity;
     }
+    .xmas-deer-emote {
+      position:absolute; pointer-events:none; z-index:6;
+      font-size:11px; font-weight:900; line-height:1;
+      color:#fffdf5; text-shadow:0 1px 4px rgba(15,23,42,.55);
+      will-change:transform, opacity;
+    }
+    .xmas-deer-emote.is-heart { color:#fb7185; font-size:12px; }
+    .xmas-deer-emote.is-shock { color:#fde047; font-size:13px; }
+    .xmas-deer-emote.is-zzz { color:rgba(226,240,255,.88); font-size:10px; font-style:italic; }
+    .xmas-deer-emote.is-spark { color:#ffe58f; font-size:11px; }
     .xmas-fly-spark {
       position:absolute; pointer-events:none; z-index:4; border-radius:50%;
       background:radial-gradient(circle, #fffdf0 0%, #ffe699 55%, rgba(255,220,120,0) 100%);
@@ -4541,6 +4551,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
   #xmas-opening .xo-badge,#xmas-opening .xo-logo,#xmas-opening .xo-divider,#xmas-opening .xo-title,#xmas-opening .xo-sub,#xmas-opening .xo-village{animation:none !important;opacity:1;transform:none}
 }
 </style>
+<style id="pw-mask-style">.pw-masked{-webkit-text-security:disc;text-security:disc}</style>
 </head>
 <body data-theme="white" class="bg-white text-slate-950 min-h-screen antialiased">
   <a class="skip-link" href="#study-main">본문으로 건너뛰기</a>
@@ -4789,7 +4800,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           </div>
           <div>
             <label for="auth-login-pw" class="block text-[11px] font-bold text-slate-600 mb-1">비밀번호</label>
-            <div class="relative"><input id="auth-login-pw" type="password" autocomplete="current-password" maxlength="40" placeholder="비밀번호 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900 pr-10" /><button type="button" data-pw-toggle="auth-login-pw" aria-label="비밀번호 표시" title="비밀번호 표시" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 transition cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+            <div class="relative"><input id="auth-login-pw" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="비밀번호 입력" class="pw-masked w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900 pr-10" /><button type="button" data-pw-toggle="auth-login-pw" aria-label="비밀번호 표시" title="비밀번호 표시" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 transition cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
           </div>
           <button id="btn-id-login" type="submit" class="w-full py-3 px-4 rounded-xl ed-btn-accent font-black text-sm">로그인</button>
         </form>
@@ -4812,11 +4823,11 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             </div>
             <div>
               <label for="auth-signup-pw" class="block text-[11px] font-bold text-slate-600 mb-1">비밀번호 <span class="text-slate-400 font-normal">(한글·띄어쓰기 제외)</span></label>
-              <div class="relative"><input id="auth-signup-pw" type="password" autocomplete="new-password" maxlength="40" placeholder="비밀번호 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900 pr-10" /><button type="button" data-pw-toggle="auth-signup-pw" aria-label="비밀번호 표시" title="비밀번호 표시" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 transition cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              <div class="relative"><input id="auth-signup-pw" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="비밀번호 입력" class="pw-masked w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900 pr-10" /><button type="button" data-pw-toggle="auth-signup-pw" aria-label="비밀번호 표시" title="비밀번호 표시" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 transition cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             </div>
             <div>
               <label for="auth-signup-pw2" class="block text-[11px] font-bold text-slate-600 mb-1">비밀번호 확인</label>
-              <div class="relative"><input id="auth-signup-pw2" type="password" autocomplete="new-password" maxlength="40" placeholder="비밀번호 한 번 더 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900 pr-10" /><button type="button" data-pw-toggle="auth-signup-pw2" aria-label="비밀번호 표시" title="비밀번호 표시" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 transition cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              <div class="relative"><input id="auth-signup-pw2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="비밀번호 한 번 더 입력" class="pw-masked w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900 pr-10" /><button type="button" data-pw-toggle="auth-signup-pw2" aria-label="비밀번호 표시" title="비밀번호 표시" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 transition cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             </div>
             <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900 leading-relaxed space-y-0.5">
               <p class="font-black inline-flex items-center gap-1.5"><svg class="comm-svg-ic-sm shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>100% 익명 · 서버 측 보안 아키텍처</span></p>
@@ -4874,11 +4885,11 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             </div>
             <div>
               <label for="migrate-pw-input" class="block text-[11px] font-bold text-slate-700 mb-1">새 비밀번호 <span class="text-slate-400 font-normal">(한글·띄어쓰기 제외)</span></label>
-              <div class="relative"><input id="migrate-pw-input" type="password" autocomplete="new-password" maxlength="40" placeholder="새 비밀번호 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 pr-10" /><button type="button" data-pw-toggle="migrate-pw-input" aria-label="비밀번호 표시" title="비밀번호 표시" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 transition cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              <div class="relative"><input id="migrate-pw-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="새 비밀번호 입력" class="pw-masked w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 pr-10" /><button type="button" data-pw-toggle="migrate-pw-input" aria-label="비밀번호 표시" title="비밀번호 표시" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 transition cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             </div>
             <div>
               <label for="migrate-pw2-input" class="block text-[11px] font-bold text-slate-700 mb-1">비밀번호 확인</label>
-              <div class="relative"><input id="migrate-pw2-input" type="password" autocomplete="new-password" maxlength="40" placeholder="비밀번호 한 번 더 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 pr-10" /><button type="button" data-pw-toggle="migrate-pw2-input" aria-label="비밀번호 표시" title="비밀번호 표시" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 transition cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              <div class="relative"><input id="migrate-pw2-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="비밀번호 한 번 더 입력" class="pw-masked w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 pr-10" /><button type="button" data-pw-toggle="migrate-pw2-input" aria-label="비밀번호 표시" title="비밀번호 표시" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 transition cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             </div>
           </div>
           <button id="btn-migrate-submit" type="submit" class="w-full py-3 px-4 rounded-xl ed-btn-accent font-black text-sm">아이디 설정하고 기존 기록 이어서 쓰기</button>
@@ -4922,7 +4933,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           <div class="space-y-2.5">
             <div>
               <label for="onboard-nickname-input" class="block text-xs font-bold text-slate-700 mb-1">활동할 별명 <span class="text-slate-400 font-normal">(스터디원에게 표시됨)</span></label>
-              <input id="onboard-nickname-input" type="text" autocomplete="off" aria-describedby="onboard-nickname-help" maxlength="16" placeholder="예: 열공하는 스터디원" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
+              <input id="onboard-nickname-input" type="text" autocomplete="off" aria-describedby="onboard-nickname-help" maxlength="16" placeholder="예: 뽀로로" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold" />
               <p id="onboard-nickname-help" class="mt-1 text-[11px] text-slate-600">별명은 <strong>라운지</strong>와 <strong>스터디 모임</strong>에서만 표시되며, <strong>커뮤니티 · 익명 모임</strong>에서는 완전히 숨겨져요. 가입 후 내 프로필에서 언제든 바꿀 수 있어요.</p>
             </div>
           </div>
@@ -11283,7 +11294,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           const active = btn.dataset.setSignupMode === curSMode;
           btn.className = `py-2 px-3 rounded-xl border text-xs font-bold text-left transition ${active ? 'bg-slate-950 text-white border-slate-950 ring-2 ring-indigo-400' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'}`;
         });
-        const reqs = (shared.joinRequests || []).filter(r => r.status === 'pending');
+        const reqs = (shared.joinRequests || []).filter(r => r.status === 'pending').sort((a, b) => String(b.requestedAt || '').localeCompare(String(a.requestedAt || '')));
         const reqWrap = document.getElementById('admin-join-requests-wrap');
         const reqList = document.getElementById('admin-join-requests-list');
         if (reqWrap && reqList) {
@@ -11340,6 +11351,18 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
               });
             }
           });
+          const surveySortKey = item => {
+            const sv = item.survey || {};
+            const ts = Number(sv.submittedAt || 0);
+            if (Number.isFinite(ts) && ts > 0) return ts;
+            const ag = String(sv.agreedAt || '').trim();
+            if (ag) {
+              const parsed = Date.parse(ag.replace(' ', 'T') + ':00+09:00');
+              if (Number.isFinite(parsed)) return parsed;
+            }
+            return 0;
+          };
+          obRows.sort((a, b) => surveySortKey(b) - surveySortKey(a));
           const seenSurveys = new Set(prefs.adminSeenSurveys || []);
           obListEl.innerHTML = obRows.length
             ? obRows.map(item => {
@@ -16671,7 +16694,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             signupForm.reset();
             ['auth-signup-pw', 'auth-signup-pw2'].forEach(pid => {
               const el = document.getElementById(pid);
-              if (el) el.type = 'password';
+              if (el) el.classList.add('pw-masked');
             });
           } catch (err) {
             explicitAuthAction = false;
@@ -16690,8 +16713,8 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           btn.addEventListener('click', () => {
             const target = document.getElementById(btn.dataset.pwToggle);
             if (!target) return;
-            const reveal = target.type === 'password';
-            target.type = reveal ? 'text' : 'password';
+            const reveal = target.classList.contains('pw-masked');
+            target.classList.toggle('pw-masked', !reveal);
             btn.innerHTML = reveal ? EYE_OFF : EYE_OPEN;
             btn.setAttribute('aria-pressed', String(reveal));
             btn.setAttribute('aria-label', reveal ? '비밀번호 숨기기' : '비밀번호 표시');
@@ -20500,7 +20523,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           d.startX = d.x; d.startY = d.y;
           d.targetX = tx; d.targetY = ty;
           d.reservedX = tx; d.reservedY = ty;
-          d.dir = tx >= d.x ? 1 : -1;
+          if (Math.abs(tx - d.x) > 3) d.dir = tx >= d.x ? 1 : -1;
           const dist = Math.hypot(tx - d.x, ty - d.y);
           d.moveElapsed = 0;
           d.arcH = 0;
@@ -20638,6 +20661,163 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           }
         }
 
+        function spawnDeerEmote(d, kind) {
+          if (reduced.matches || d.state === 'offscreen') return;
+          const el = document.createElement('span');
+          el.className = 'xmas-deer-emote is-' + kind;
+          const sym = { heart: '♥', shock: '!', zzz: 'z', spark: '✦' }[kind] || '✦';
+          el.textContent = sym;
+          const ex = d.x + d.W * (d.dir > 0 ? 0.72 : 0.28);
+          const ey = d.y - 4;
+          el.style.left = ex.toFixed(1) + 'px';
+          el.style.top = ey.toFixed(1) + 'px';
+          banner.appendChild(el);
+          const driftX = (Math.random() - 0.5) * 14;
+          const dur = kind === 'zzz' ? 1350 : (kind === 'shock' ? 680 : 980);
+          const anim = el.animate([
+            { transform: 'translate(0, 4px) scale(0.5)', opacity: 0 },
+            { transform: `translate(${(driftX * 0.4).toFixed(1)}px, -8px) scale(1.15)`, opacity: 1, offset: 0.28 },
+            { transform: `translate(${driftX.toFixed(1)}px, -22px) scale(0.85)`, opacity: 0 }
+          ], { duration: dur, easing: 'ease-out', fill: 'forwards' });
+          anim.onfinish = () => el.remove();
+        }
+
+        function spawnHoofPuff(d) {
+          if (reduced.matches || d.state === 'offscreen') return;
+          const sp = document.createElement('span');
+          sp.className = 'xmas-fly-spark';
+          sp.style.width = '3.5px'; sp.style.height = '3.5px';
+          sp.style.background = 'radial-gradient(circle,#fff 0%,rgba(226,240,255,.75) 60%,transparent 100%)';
+          sp.style.left = (d.x + d.W * (d.dir > 0 ? 0.2 : 0.8)).toFixed(1) + 'px';
+          sp.style.top = (d.y + d.H * 0.88).toFixed(1) + 'px';
+          banner.appendChild(sp);
+          const a = sp.animate([
+            { transform: 'translate(0,0) scale(1)', opacity: 0.85 },
+            { transform: `translate(${(-d.dir * 12).toFixed(1)}px, -6px) scale(0.3)`, opacity: 0 }
+          ], { duration: 420, easing: 'ease-out', fill: 'forwards' });
+          a.onfinish = () => sp.remove();
+        }
+
+        // Interaction 3: Playful Antler/Forehead Sparring (bow -> gentle tap -> sparkle bounce -> happy hop!)
+        function triggerPlayfulSpar(actor, now) {
+          const partner = actor.isBuddy ? rudolph : buddy;
+          const br = banner.getBoundingClientRect();
+          const obstacles = getObstacles(br);
+          if (actor.state === 'offscreen' || partner.state === 'offscreen') return false;
+          if (partner.state === 'run' || partner.state === 'jump' || partner.state === 'fly' || partner.onAirPerch) return false;
+          const spot = findFriendSpotBeside(partner, actor, br, obstacles);
+          if (!spot) return false;
+
+          lastDuoAt = now;
+          partner.pendingJump = null;
+          partner.holdUntil = Math.max(partner.holdUntil, now + 5600);
+          moveToPerch(actor, spot.x, spot.y, 60, spot.ignoreSel || '', () => {
+            actor.perchIgnoreSel = spot.ignoreSel || '';
+            actor.dir = partner.x >= actor.x ? 1 : -1;
+            partner.dir = -actor.dir;
+            setDeerPos(actor); setDeerPos(partner);
+            actor.state = 'windup'; actor.stateTime = 0; actor.holdUntil = performance.now() + 420;
+            partner.state = 'windup'; partner.stateTime = 0; partner.holdUntil = performance.now() + 420;
+            actor.pendingJump = () => {
+              actor.state = 'poke'; actor.stateTime = 0; actor.holdUntil = performance.now() + 520;
+              spawnDeerEmote(actor, 'spark');
+              actor.pendingJump = () => {
+                actor.state = 'stand'; actor.stateTime = 0; actor.holdUntil = performance.now() + 2600;
+              };
+            };
+            partner.pendingJump = () => {
+              partner.state = 'poke'; partner.stateTime = 0; partner.holdUntil = performance.now() + 520;
+              spawnDeerEmote(partner, 'spark');
+              partner.pendingJump = () => {
+                partner.startX = partner.x; partner.startY = partner.y;
+                partner.targetX = partner.x; partner.targetY = partner.y;
+                partner.arcH = 12; partner.moveElapsed = 0; partner.moveDur = 340;
+                partner.state = 'jump'; partner.stateTime = 0;
+                partner.onArrive = () => {
+                  spawnDeerEmote(partner, 'heart');
+                  partner.state = 'sit'; partner.stateTime = 0; partner.holdUntil = performance.now() + 5200;
+                };
+              };
+            };
+          }, true);
+          return true;
+        }
+
+        // Interaction 4: Cozy Side-by-Side Nap (curl up right beside friend with heart & zzz!)
+        function triggerCozyNap(actor, now) {
+          const partner = actor.isBuddy ? rudolph : buddy;
+          const br = banner.getBoundingClientRect();
+          const obstacles = getObstacles(br);
+          if (actor.state === 'offscreen' || partner.state === 'offscreen') return false;
+          if (!(partner.state === 'sit' || partner.state === 'nap')) return false;
+          const spot = findFriendSpotBeside(partner, actor, br, obstacles);
+          if (!spot) return false;
+
+          lastDuoAt = now;
+          partner.pendingJump = null;
+          partner.holdUntil = Math.max(partner.holdUntil, now + 9000);
+          moveToPerch(actor, spot.x, spot.y, 48, spot.ignoreSel || '', () => {
+            actor.perchIgnoreSel = spot.ignoreSel || '';
+            actor.dir = partner.x >= actor.x ? 1 : -1;
+            setDeerPos(actor);
+            actor.state = 'nap'; actor.stateTime = 0;
+            actor.holdUntil = performance.now() + 8500 + Math.random() * 4500;
+            partner.state = 'nap';
+            partner.holdUntil = performance.now() + 8500 + Math.random() * 4500;
+            spawnDeerEmote(actor, 'heart');
+            setTimeout(() => { if (actor.state === 'nap') spawnDeerEmote(actor, 'zzz'); }, 1800);
+            setTimeout(() => { if (partner.state === 'nap') spawnDeerEmote(partner, 'zzz'); }, 3200);
+          }, false);
+          return true;
+        }
+
+        // Interaction 5: Synchronized Christmas Sky Parade (both soar across the hanging bulbs in formation!)
+        function triggerSkyParade(now) {
+          const br = banner.getBoundingClientRect();
+          const bulbs = Array.from(banner.querySelectorAll('.christmas-lights i'));
+          if (bulbs.length < 3 || rudolph.state === 'offscreen' || buddy.state === 'offscreen') return false;
+          if (rudolph.state === 'fly' || buddy.state === 'fly' || rudolph.state === 'run' || buddy.state === 'run') return false;
+          lastDuoAt = now;
+
+          const leftToRight = rudolph.x < br.width * 0.5;
+          const bIdx1 = leftToRight ? 2 : bulbs.length - 3;
+          const bIdx2 = leftToRight ? bulbs.length - 2 : 1;
+          const r1 = bulbs[bIdx1].getBoundingClientRect();
+          const r2 = bulbs[bIdx2].getBoundingClientRect();
+          const y1 = Math.max(12, (r1.bottom - br.top) + 6);
+          const x1 = Math.max(14, Math.min(br.width - rudolph.W - 14, (r1.left - br.left) + r1.width * 0.5 - rudolph.W * 0.5));
+          const x2 = Math.max(14, Math.min(br.width - buddy.W - 14, (r2.left - br.left) + r2.width * 0.5 - buddy.W * 0.5));
+          const y2 = Math.max(12, (r2.bottom - br.top) + 6);
+
+          spawnDeerEmote(rudolph, 'spark');
+          moveToPerch(rudolph, x1, y1, 60, '', () => {
+            boopBulb(bulbs[bIdx1], leftToRight ? 1 : -1);
+            spawnDeerEmote(rudolph, 'spark');
+            moveToPerch(rudolph, x2, y2, 62, '', () => {
+              boopBulb(bulbs[bIdx2], leftToRight ? 1 : -1);
+              rudolph.onAirPerch = true;
+              pickNextBehavior(rudolph, performance.now());
+            }, false, true);
+          }, false, true);
+
+          buddy.pendingJump = null;
+          buddy.dir = x1 >= buddy.x ? 1 : -1;
+          setDeerPos(buddy);
+          buddy.state = 'windup';
+          buddy.stateTime = 0;
+          buddy.holdUntil = performance.now() + 360;
+          buddy.pendingJump = () => {
+            if (buddy.state === 'offscreen') return;
+            const followX = Math.max(14, Math.min(br.width - buddy.W - 14, x1 + (leftToRight ? -38 : 38)));
+            moveToPerch(buddy, followX, y1 + 8, 60, '', () => {
+              spawnDeerEmote(buddy, 'heart');
+              buddy.onAirPerch = true;
+              pickNextBehavior(buddy, performance.now());
+            }, false, true);
+          };
+          return true;
+        }
+
         function findFriendSpotBeside(targetDeer, mover, br, obstacles) {
           const standY = targetDeer.y + (targetDeer.H - mover.H);
           const ignoreSel = targetDeer.perchIgnoreSel || '';
@@ -20664,6 +20844,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           if (!spot) return false;
 
           lastDuoAt = now;
+          partner.pendingJump = null;
           partner.holdUntil = Math.max(partner.holdUntil, now + 5200);
           moveToPerch(actor, spot.x, spot.y, 58, spot.ignoreSel || '', () => { actor.perchIgnoreSel = spot.ignoreSel || '';
             actor.dir = partner.x >= actor.x ? 1 : -1;
@@ -20671,6 +20852,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             setDeerPos(actor); setDeerPos(partner);
             actor.state = 'boop'; actor.stateTime = 0;
             partner.state = 'boop'; partner.stateTime = 0;
+            spawnDeerEmote(actor, 'heart');
             actor.holdUntil = performance.now() + 920;
             partner.holdUntil = performance.now() + 920;
             actor.pendingJump = () => {
@@ -20702,6 +20884,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           if (!spot) return false;
 
           lastDuoAt = now;
+          partner.pendingJump = null;
           partner.holdUntil = Math.max(partner.holdUntil, now + 5400);
           moveToPerch(actor, spot.x, spot.y, 62, spot.ignoreSel || '', () => { actor.perchIgnoreSel = spot.ignoreSel || '';
             actor.dir = partner.x >= actor.x ? 1 : -1;
@@ -20712,6 +20895,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             actor.pendingJump = () => {
               partner.state = 'startle';
               partner.stateTime = 0;
+              spawnDeerEmote(partner, 'shock');
               partner.holdUntil = performance.now() + 420;
               const floorYA = br.height - actor.H * 0.92 - 4;
               const floorYP = br.height - partner.H * 0.92 - 4;
@@ -20736,19 +20920,27 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
               } else {
                 const destA = actor.x > br.width * 0.38 ? Math.max(16, br.width * 0.1) : Math.min(br.width * 0.56, br.width - actor.W - 140);
                 const destP = destA < br.width * 0.3 ? (destA + actor.W + 14) : (destA - partner.W - 14);
-                beginWalk(actor, destA, floorYA, 138, true, () => {
+                const actorHigh = Math.abs(actor.y - floorYA) > 16;
+                const partnerHigh = Math.abs(partner.y - floorYP) > 16;
+                const finishA = () => {
                   actor.reservedX = null; actor.reservedY = null;
+                  actor.perchIgnoreSel = '';
                   actor.dir = destP >= destA ? 1 : -1;
                   actor.state = 'stand'; actor.stateTime = 0;
-                  actor.holdUntil = performance.now() + 1800;
-                });
+                  actor.holdUntil = performance.now() + 2200;
+                };
+                const finishP = () => {
+                  partner.reservedX = null; partner.reservedY = null;
+                  partner.perchIgnoreSel = '';
+                  partner.dir = destA >= destP ? 1 : -1;
+                  partner.state = 'stand'; partner.stateTime = 0;
+                  partner.holdUntil = performance.now() + 2400;
+                };
+                if (actorHigh) moveToPerch(actor, destA, floorYA, 90, '', finishA, false, true);
+                else beginWalk(actor, destA, floorYA, 138, true, finishA);
                 partner.pendingJump = () => {
-                  beginWalk(partner, destP, floorYP, 132, true, () => {
-                    partner.reservedX = null; partner.reservedY = null;
-                    partner.dir = destA >= destP ? 1 : -1;
-                    partner.state = 'stand'; partner.stateTime = 0;
-                    partner.holdUntil = performance.now() + 2000;
-                  });
+                  if (partnerHigh) moveToPerch(partner, destP, floorYP, 88, '', finishP, false, true);
+                  else beginWalk(partner, destP, floorYP, 132, true, finishP);
                 };
               }
             };
@@ -20778,9 +20970,33 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           if (br.width < 120) return;
 
           // High-priority playful 2-deer interactions (poke-and-chase or nose-boop + happy hop!)
-          if (!d.onAirPerch && now - lastDuoAt > 7500 && Math.random() < 0.65) {
-            const ok = Math.random() < 0.55 ? triggerPokeAndChase(d, now) : triggerNoseGreeting(d, now);
+          if (!d.onAirPerch && now - lastDuoAt > 7200 && Math.random() < 0.72) {
+            const r = Math.random();
+            let ok = false;
+            if (r < 0.28) ok = triggerPokeAndChase(d, now);
+            else if (r < 0.52) ok = triggerNoseGreeting(d, now);
+            else if (r < 0.72) ok = triggerPlayfulSpar(d, now);
+            else if (r < 0.88) ok = triggerCozyNap(d, now);
+            else ok = triggerSkyParade(now);
             if (ok) return;
+          }
+
+          // Solo playful snowflake-catch hop!
+          if (!d.onAirPerch && Math.random() < 0.14) {
+            d.state = 'scout'; d.stateTime = 0;
+            d.holdUntil = now + 520;
+            d.pendingJump = () => {
+              d.startX = d.x; d.startY = d.y;
+              d.targetX = d.x; d.targetY = d.y;
+              d.arcH = 16; d.moveElapsed = 0; d.moveDur = 380;
+              d.state = 'jump'; d.stateTime = 0;
+              d.onArrive = () => {
+                spawnDeerEmote(d, 'spark');
+                d.state = 'stand'; d.stateTime = 0;
+                d.holdUntil = performance.now() + 2400 + Math.random() * 1800;
+              };
+            };
+            return;
           }
 
           const perches = getPerches(d);
@@ -20821,7 +21037,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
               d.stateTime = 0;
               d.el.classList.add('is-flying');
               d.holdUntil = performance.now() + 560;
-              setTimeout(() => boopBulb(pick.bulbEl, d.dir || 1), 150);
+              setTimeout(() => { boopBulb(pick.bulbEl, d.dir || 1); spawnDeerEmote(d, 'spark'); }, 150);
               d.pendingJump = () => {
                 d.el.classList.remove('is-flying');
                 pickNextBehavior(d, performance.now());
@@ -21023,7 +21239,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             blN = [3, -2]; blF = [-2, 2];
           }
 
-          const k = Math.min(1, dtSec * (d.state === 'jump' || d.state === 'startle' || d.state === 'poke' ? 13 : 8));
+          const k = Math.min(1, dtSec * (d.state === 'bonk' ? 17 : (d.state === 'jump' || d.state === 'startle' || d.state === 'poke' ? 13 : (d.state === 'fly' ? 10 : 8))));
           const J = d.J;
           J.bodyY = lerp(J.bodyY, tBodyY, k);
           J.bodyPitch = lerp(J.bodyPitch, tBodyPitch, k);
@@ -21148,13 +21364,22 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
               } else {
                 d.y = d.startY + (d.targetY - d.startY) * t;
               }
+              if (d.state === 'run' && now >= (d.nextPuffAt || 0)) {
+                d.nextPuffAt = now + 130;
+                spawnHoofPuff(d);
+              }
               setDeerPos(d);
               if (rawT >= 1) {
                 d.x = d.targetX; d.y = d.targetY;
                 setDeerPos(d);
                 if (d.onArrive) { const fn = d.onArrive; d.onArrive = null; fn(); }
               }
-            } else if (now >= d.holdUntil) {
+            } else {
+              if (d.state === 'nap' && now >= (d.nextZzzAt || 0)) {
+                d.nextZzzAt = now + 2600 + Math.random() * 1400;
+                spawnDeerEmote(d, 'zzz');
+              }
+              if (now >= d.holdUntil) {
               if (d.pendingJump) {
                 const fn = d.pendingJump;
                 d.pendingJump = null;
@@ -21167,6 +21392,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
                 d.holdUntil = now + 850;
               } else {
                 pickNextBehavior(d, now);
+              }
               }
             }
             if (d.state !== 'offscreen') applyJoints(d, dtSec, now);
