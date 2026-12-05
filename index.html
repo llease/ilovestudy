@@ -4036,6 +4036,111 @@
       }
     }
   </style>
+<style id="christmas-style">
+
+    /* December decorations share the current theme and never intercept taps. */
+    .christmas-lights { display:none; }
+    body[data-christmas] { --christmas-light:#8bbdff; --christmas-warm:#ffdb9a; }
+    body[data-christmas] #main-live-banner { padding-block-start:19px; }
+    body[data-christmas] .christmas-lights {
+      position:absolute; inset:0 clamp(14px, 4vw, 36px) auto; height:29px;
+      display:flex; align-items:flex-start; justify-content:space-between;
+      pointer-events:none; z-index:0; color:#355a51;
+      border-top:1px solid transparent;
+    }
+    body[data-christmas] .christmas-lights::before {
+      content:""; position:absolute; inset:-12px 0 auto; height:23px;
+      border-bottom:1px solid currentColor; border-radius:0 0 50% 50%; opacity:.72;
+    }
+    body[data-christmas] .christmas-lights i {
+      position:relative; margin-top:4px; width:7px; height:10px;
+      border-radius:3px 3px 50% 50%; background:var(--christmas-light);
+      border:1px solid #243e4860; box-sizing:border-box;
+    }
+    body[data-christmas] .christmas-lights i::before {
+      content:""; position:absolute; width:4px; height:4px;
+      left:50%; top:-4px; translate:-50% 0; background:currentColor; border-radius:1px;
+    }
+    body[data-christmas] .christmas-lights i:nth-child(even) { background:var(--christmas-warm); }
+    body[data-christmas] .christmas-lights i:nth-child(3n) { margin-top:10px; }
+    body[data-christmas] .christmas-lights i:nth-child(4), 
+    body[data-christmas] .christmas-lights i:nth-child(5) { margin-top:12px; }
+    body[data-christmas][data-dark="true"] .christmas-lights { color:#87a896; }
+    body[data-christmas][data-dark="true"] .christmas-lights i {
+      box-shadow:0 0 9px 2px var(--christmas-light); border-color:#fff7;
+    }
+    body[data-christmas][data-dark="true"] .christmas-lights i:nth-child(even) {
+      box-shadow:0 0 9px 2px var(--christmas-warm);
+    }
+    body[data-christmas] #gift-open-card { border-color:#a86644; }
+    body[data-christmas] #gift-tap-box-icon[data-parcel] {
+      position:relative; display:inline-block; width:82px; height:68px; margin-top:17px;
+      font-size:0; vertical-align:middle; border-radius:8px;
+      background:linear-gradient(90deg,transparent 42%,#efbd63 42% 58%,transparent 58%), 
+        linear-gradient(155deg,#bd424e,#7d253c);
+      box-shadow:inset 0 12px #ffffff22, 0 8px 18px #58222b55;
+    }
+    body[data-christmas] #gift-tap-box-icon[data-parcel]::before,
+    body[data-christmas] #gift-tap-box-icon[data-parcel]::after {
+      content:""; position:absolute; top:-17px; width:27px; height:20px;
+      box-sizing:border-box; border:4px solid #efbd63;
+    }
+    body[data-christmas] #gift-tap-box-icon[data-parcel]::before {
+      right:50%; border-radius:55% 60% 12% 57%; transform:rotate(16deg);
+    }
+    body[data-christmas] #gift-tap-box-icon[data-parcel]::after {
+      left:50%; border-radius:60% 55% 57% 12%; transform:rotate(-16deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body[data-christmas] :is(.gift-tap-hit,.gift-reveal-anim,.gift-confetti-dot) {
+        animation:none; 
+      }
+      body[data-christmas] .gift-confetti-dot { display:none; }
+    }
+    body[data-christmas][data-theme="blue"] { --christmas-light:#8bbdff; }
+    body[data-christmas][data-theme="yellow"] { --christmas-light:#f3bc55; }
+    body[data-christmas][data-theme="coral"] { --christmas-light:#ff9b8f; }
+    body[data-christmas][data-theme="white"] { --christmas-light:#91c5b3; }
+    body[data-christmas][data-theme="iron"] { --christmas-light:#a8b8cf; }
+    body[data-christmas][data-theme="bronze"] { --christmas-light:#dfa476; }
+    body[data-christmas][data-theme="silver"] { --christmas-light:#d5e7ff; }
+    body[data-christmas][data-theme="gold"] { --christmas-light:#f2c362; }
+    body[data-christmas][data-theme="platinum"] { --christmas-light:#83e0d8; }
+    body[data-christmas][data-theme="emerald"] { --christmas-light:#7bdb9d; }
+    body[data-christmas][data-theme="diamond"] { --christmas-light:#8accff; }
+    body[data-christmas][data-theme="master"] { --christmas-light:#d4aaff; }
+    body[data-christmas][data-theme="grandmaster"] { --christmas-light:#ff94a3; }
+    body[data-christmas][data-theme="challenger"] { --christmas-light:#f5d183; }
+</style>
+<style>
+.winter-snow,.winter-runner,.winter-hat,.winter-strip{display:none}
+body[data-christmas] .winter-snow,body[data-christmas] .winter-runner{display:block;position:absolute;pointer-events:none}
+.winter-snow{inset:0;overflow:hidden;z-index:0}
+.winter-snow i{position:absolute;top:-8px;left:var(--x);width:3px;height:3px;border-radius:50%;background:var(--hero-text,#fff);opacity:0;animation:winter-fall 9s linear var(--delay) infinite}
+@keyframes winter-fall{0%{transform:translateY(0);opacity:0}15%,70%{opacity:.42}100%{transform:translate(9px,175px);opacity:0}}
+.winter-runner{bottom:3px;left:0;width:38px;height:26px;color:var(--hero-text);opacity:0;animation:winter-pass 9s ease-in-out 1.3s 1}
+@keyframes winter-pass{0%{left:0;opacity:0}12%,80%{opacity:.44}100%{left:calc(100% - 42px);opacity:0}}
+body[data-christmas] .study-logo{position:relative;overflow:visible}
+body[data-christmas] .study-logo .winter-hat{position:absolute;display:block;width:23px;height:19px;left:-5px;top:-8px;transform:rotate(-15deg);pointer-events:none}
+body[data-christmas] #tab-members .member-avatar::after{content:'';position:absolute;top:-2px;left:1px;width:42%;height:5px;border-radius:65% 70% 45% 48%;background:#f7fcff;box-shadow:0 1px 2px #7894a9;pointer-events:none}
+body[data-christmas] #member-roster-title::after{content:"🌲";font-size:.78em;margin-left:.4em}
+body[data-christmas] .winter-strip:not([hidden]){display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.winter-strip button,.winter-dismiss{border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--soft);color:var(--ink);font-size:12px;font-weight:700}
+.winter-strip small{font-size:12px;color:var(--muted)}
+#winter-dialog{margin:auto;width:min(330px,calc(100vw - 32px));border:1px solid var(--line);border-radius:24px;padding:22px;text-align:center;background:var(--soft,#fff);color:var(--ink,#182232);box-shadow:0 22px 75px #0005}
+#winter-dialog::backdrop{background:#0c1622ab}
+#winter-dialog h2{font-size:20px;font-weight:800;margin:4px 0 6px}
+#winter-status{font-size:14px;color:var(--muted);margin:4px 0 15px;min-height:22px}
+.winter-face{position:relative;width:172px;height:148px;margin:0 auto}
+.winter-face svg{width:100%;height:100%}
+#winter-nose{position:absolute;width:52px;height:46px;top:64%;left:50%;transform:translateX(-50%);background:transparent;border-radius:50%;border:0}
+#winter-nose::before{content:'';position:absolute;inset:5px 8px 16px;background:radial-gradient(ellipse at 35% 30%,#ffb6a5 0 7%,var(--nose,#a93e42) 32%);border-radius:50% 50% 58% 58%;box-shadow:0 0 var(--glow,0px) #ff5c56;transition:background .25s,box-shadow .25s}
+#winter-dialog[data-taps="1"]{--nose:#cf4147;--glow:8px}
+#winter-dialog[data-taps="2"]{--nose:#ed393b;--glow:17px}
+#winter-dialog[data-taps="3"]{--nose:#ff4a45;--glow:26px}
+.winter-result{display:block;font-size:42px;line-height:1.3;margin:8px}
+@media(prefers-reduced-motion:reduce){.winter-snow i,.winter-runner{animation:none}.winter-snow i{top:24%;opacity:.3}#winter-nose::before{transition:none}}
+</style>
 </head>
 <body data-theme="white" class="bg-white text-slate-950 min-h-screen antialiased">
   <a class="skip-link" href="#study-main">본문으로 건너뛰기</a>
@@ -4241,7 +4346,7 @@
   <div id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="ed-card max-w-md w-full p-6 space-y-5 shadow-2xl">
       <div class="flex items-center gap-2.5">
-        <div class="study-logo" aria-hidden="true">
+        <div class="study-logo" aria-hidden="true"><svg aria-hidden="true" class="winter-hat" viewBox="0 0 30 24"><path fill="#c94249" d="M3 19Q8 2 16 2q6 0 11 10l-5 1-5-5 3 10Z"/><path stroke="#fff5e7" stroke-width="5" stroke-linecap="round" d="m3 19 17-1"/><circle fill="#fff5e7" cx="26" cy="13" r="3"/></svg>
           <svg viewBox="0 0 64 64" shape-rendering="geometricPrecision" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 19A6.5 6.5 0 0 1 14.5 12.5H32v39H14.5A6.5 6.5 0 0 1 8 45V19Z"/>
             <path d="M56 19A6.5 6.5 0 0 0 49.5 12.5H32v39h17.5A6.5 6.5 0 0 0 56 45V19Z"/>
@@ -4512,7 +4617,7 @@
   <header id="study-header" class="sticky top-0 z-30 border-b">
     <div class="study-header-bar">
       <div class="study-brand">
-        <div class="study-logo" aria-hidden="true">
+        <div class="study-logo" aria-hidden="true"><svg aria-hidden="true" class="winter-hat" viewBox="0 0 30 24"><path fill="#c94249" d="M3 19Q8 2 16 2q6 0 11 10l-5 1-5-5 3 10Z"/><path stroke="#fff5e7" stroke-width="5" stroke-linecap="round" d="m3 19 17-1"/><circle fill="#fff5e7" cx="26" cy="13" r="3"/></svg>
           <svg viewBox="0 0 64 64" shape-rendering="geometricPrecision" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 19A6.5 6.5 0 0 1 14.5 12.5H32v39H14.5A6.5 6.5 0 0 1 8 45V19Z"/>
             <path d="M56 19A6.5 6.5 0 0 0 49.5 12.5H32v39h17.5A6.5 6.5 0 0 0 56 45V19Z"/>
@@ -4605,6 +4710,7 @@
 
     <div id="home-top-banners" class="space-y-3">
     <section id="main-live-banner" class="ed-banner">
+      <div class="winter-snow" aria-hidden="true"><i style="--x:3%;--delay:-2s"></i><i style="--x:8%;--delay:-7s"></i><i style="--x:17%;--delay:-5s"></i><i style="--x:37%;--delay:-1s"></i><i style="--x:68%;--delay:-4s"></i><i style="--x:83%;--delay:-8s"></i><i style="--x:94%;--delay:-3s"></i><i style="--x:98%;--delay:-6s"></i></div><svg aria-hidden="true" class="winter-runner" viewBox="0 0 66 44" fill="currentColor"><path d="M8 22q9-6 22-2l9-13 8 1 4 6 8 2-2 5-10 1-11 12-4 9-3-1 2-12-11-1-8 13-3-1 6-16-6 2-6-7z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="m44 10-5-8m2 4-6-1m12 6 2-9m-1 5 5-3"/><circle cx="57" cy="17" r="2.5" fill="#ff635b"/></svg><div class="christmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="study-tier-light" aria-hidden="true"></div>
       <div class="space-y-1 min-w-0">
         <div class="flex items-center gap-1.5 flex-wrap">
@@ -4625,6 +4731,11 @@
       </div>
     </section>
 
+    <div class="winter-strip" hidden id="winter-strip">
+      <button type="button" id="winter-countdown" aria-expanded="false" aria-controls="winter-teaser"></button>
+      <small id="winter-teaser" hidden>크리스마스에 무슨 선물을 받을까요?</small>
+      <button type="button" id="winter-resume" hidden>루돌프 출석 선물 받기</button>
+    </div>
     <!-- Promotion Series Banner -->
     <section id="promo-action-bar" class="hidden rounded-2xl border border-amber-400 bg-amber-50/90 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <div class="space-y-0.5 min-w-0">
@@ -5994,6 +6105,23 @@
     </form>
   </div>
 
+<dialog id="winter-dialog" aria-labelledby="winter-title" aria-describedby="winter-status">
+  <div class="winter-face">
+    <svg aria-hidden="true" viewBox="0 0 172 148">
+      <g stroke="#a37857" stroke-width="7" fill="none" stroke-linecap="round"><path d="M63 62Q48 43 42 12m9 27-20-9m16-4 7-16M109 62q15-19 21-50m-9 27 20-9m-16-4-7-16"/></g>
+      <g fill="#ba8257"><ellipse cx="49" cy="73" rx="20" ry="10" transform="rotate(28 49 73)"/><ellipse cx="123" cy="73" rx="20" ry="10" transform="rotate(-28 123 73)"/></g>
+      <path fill="#ce9869" d="M45 92q0-40 41-40t41 40q0 43-41 46t-41-46z"/>
+      <ellipse cx="86" cy="116" rx="25" ry="17" fill="#efd2a3"/>
+      <g fill="#362837"><ellipse cx="68" cy="93" rx="3.4" ry="4.5"/><ellipse cx="104" cy="93" rx="3.4" ry="4.5"/></g>
+      <path d="M80 123q6 6 12 0" fill="none" stroke="#8b594d" stroke-linecap="round" stroke-width="2"/>
+    </svg>
+    <button id="winter-nose" type="button" aria-label="루돌프 코 누르기"></button>
+  </div>
+  <h2 id="winter-title">루돌프가 도착했어요!</h2>
+  <span id="winter-icon" class="winter-result" aria-hidden="true"></span>
+  <p id="winter-status" role="status"></p>
+  <button id="winter-close" type="button" class="winter-dismiss">나중에 받기</button>
+</dialog>
   <!-- Gift Box Interactive Tap-to-Open Overlay -->
   <div id="gift-open-overlay" role="dialog" aria-modal="true" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
     <div id="gift-open-card" class="ed-card max-w-sm w-full p-6 text-center space-y-4 shadow-2xl relative overflow-hidden select-none">
@@ -18834,7 +18962,141 @@
       let activeTapSession = null; // { mode: 'parcel'|'gacha', taps: 0, maxTaps: 3, parcelId?, giftId, fromName, note }
       let pendingGachaPopup = false;
 
+
+      const winterDialog = document.getElementById('winter-dialog');
+      const winterNose = document.getElementById('winter-nose');
+      const winterClose = document.getElementById('winter-close');
+      const winterStatus = document.getElementById('winter-status');
+      const winterCountdown = document.getElementById('winter-countdown');
+      const winterResume = document.getElementById('winter-resume');
+      let winterVisit = null;
+      let lastWinterPrompt = '';
+      function winterAccount() {
+        const member = shared.members.find(m => m.id === prefs.currentUserId);
+        if (!member || prefs.inspectingMember || prefs.adminMode) return null;
+        if (!filePreview && (!currentAuthUser || currentAuthUser.uid !== member.uid)) return null;
+        return member;
+      }
+      function winterEligible(member, day) {
+        return member && day >= '2026-12-01' && day <= '2026-12-25' &&
+          hasMemberActivityOnDay(member.id, day);
+      }
+      function beginWinterVisit(member, day) {
+        const uid = getMySocialUid();
+        lastWinterPrompt = uid + day;
+        winterVisit = { uid, day, memberId:member.id, taps:0, busy:false, done:false };
+        winterDialog.dataset.taps = '0';
+        winterDialog.querySelector('.winter-face').hidden = false;
+        document.getElementById('winter-icon').textContent = '';
+        document.getElementById('winter-title').textContent = '루돌프가 도착했어요!';
+        winterStatus.textContent = '빨간 코를 세 번 톡톡 눌러 주세요.';
+        winterClose.textContent = '나중에 받기';
+        winterClose.disabled = winterNose.disabled = false;
+        winterDialog.showModal();
+        winterNose.focus();
+      }
+      function refreshWinter() {
+        if (document.hidden) return;
+        const today = koreaDateKey(), day = studyDayKey(), me = winterAccount();
+        const countdownActive = today >= '2026-12-01' && today <= '2026-12-25';
+        const days = (Date.parse('2026-12-25') - Date.parse(today)) / 86400000;
+        winterCountdown.hidden = !countdownActive;
+        if (countdownActive) {
+          const label = '크리스마스 ' + (days ? 'D-' + days : 'D-Day');
+          if (winterCountdown.textContent !== label) winterCountdown.textContent = label;
+        }
+        const uid = me && getMySocialUid();
+        const bag = giftsData.bags?.[uid];
+        const available = !!(winterEligible(me, day) && bag?.starterGranted && !bag.winterClaims?.[day]);
+        winterResume.hidden = !available;
+        document.getElementById('winter-strip').hidden = !countdownActive && !available;
+        if (winterDialog.open && (!me || winterVisit?.uid !== uid || winterVisit.memberId !== me.id)) winterDialog.close();
+        if (available && lastWinterPrompt !== uid + day && canShowGachaPopupNow() && !document.querySelector('dialog[open]')) {
+          beginWinterVisit(me, day);
+        }
+      }
+      winterCountdown.addEventListener('click', () => {
+        const teaser = document.getElementById('winter-teaser');
+        teaser.hidden = !teaser.hidden;
+        winterCountdown.setAttribute('aria-expanded', String(!teaser.hidden));
+      });
+      winterResume.addEventListener('click', () => {
+        const me = winterAccount(), day = studyDayKey();
+        if (winterEligible(me,day) && !winterDialog.open) beginWinterVisit(me,day);
+      });
+      winterClose.addEventListener('click', () => winterDialog.close());
+      winterDialog.addEventListener('cancel', e => { if (winterVisit?.busy) e.preventDefault(); });
+      winterDialog.addEventListener('close', () => { winterVisit = null; });
+      function addWinterReward(bag, day, giftId) {
+        if (bag?.winterClaims?.[day]) return;
+        return { ...bag,
+          inventory:{ ...bag?.inventory, [giftId]:(Number(bag?.inventory?.[giftId]) || 0) + 3 },
+          winterClaims:{ ...bag?.winterClaims, [day]:giftId }
+        };
+      }
+      async function receiveWinterGift(uid, day, giftId) {
+        if (!filePreview) {
+          const ref = firebase.database().ref('studyData/gifts/bags/' + uid);
+          const result = await ref.transaction(bag => addWinterReward(bag,day,giftId), undefined, false);
+          const saved = result.snapshot.child('winterClaims/' + day).val();
+          if (!saved) throw new Error('missing gift');
+          return saved;
+        }
+        const save = () => {
+          const raw = localStorage.getItem(GIFT_PREVIEW_KEY);
+          const data = raw ? JSON.parse(raw) : giftsData;
+          const bag = data.bags[uid];
+          const next = addWinterReward(bag, day, giftId);
+          if (next) {
+            data.bags[uid] = next;
+            localStorage.setItem(GIFT_PREVIEW_KEY, JSON.stringify(data));
+          }
+          giftsData = data;
+          return data.bags[uid].winterClaims[day];
+        };
+        return navigator.locks ? navigator.locks.request(GIFT_PREVIEW_KEY, save) : save();
+      }
+      winterNose.addEventListener('click', async () => {
+        const visit = winterVisit;
+        if (!visit || visit.busy || visit.done) return;
+        if (!winterEligible(winterAccount(),visit.day) || visit.uid !== getMySocialUid()) {
+          winterDialog.close();
+          return;
+        }
+        visit.taps = Math.min(3,visit.taps + 1);
+        winterDialog.dataset.taps = String(visit.taps);
+        if (visit.taps < 3) {
+          winterStatus.textContent = visit.taps === 1 ? '코에 불이 켜졌어요. 두 번 더!' : '반짝반짝! 한 번만 더 눌러 주세요.';
+          return;
+        }
+        visit.busy = winterNose.disabled = winterClose.disabled = true;
+        winterStatus.textContent = '루돌프가 선물을 꺼내고 있어요…';
+        try {
+          const [id] = await Promise.all([receiveWinterGift(visit.uid,visit.day,pickWeightedGiftId()), new Promise(resolve => setTimeout(resolve,450))]);
+          if (winterVisit !== visit || visit.uid !== getMySocialUid()) return;
+          const gift = GIFT_MAP[id];
+          visit.done = true;
+          document.getElementById('winter-title').textContent = gift.name + ' ×3';
+          document.getElementById('winter-icon').textContent = giftIconOf(gift);
+          winterDialog.querySelector('.winter-face').hidden = true;
+          winterStatus.textContent = '내 프로필의 ‘보낼 수 있는 선물’에 담았어요.';
+          winterClose.textContent = '확인';
+          winterResume.hidden = true;
+          if (prefs.activeTab === 'profile') renderProfileGifts();
+        } catch {
+          if (winterVisit === visit) winterStatus.textContent = '선물 수령을 확인하지 못했어요. 코를 눌러 다시 확인해 주세요.';
+        } finally {
+          visit.busy = false;
+          if (winterVisit === visit) {
+            winterClose.disabled = false;
+            winterNose.disabled = visit.done;
+            if (visit.done) winterClose.focus();
+          }
+        }
+      });
+
       function canShowGachaPopupNow() {
+        if (winterDialog.open) return false;
         if (focusInterval || shown(document.getElementById('focus-overlay'))) return false;
         if (shown(document.getElementById('auth-overlay'))) return false;
         if (shown(document.getElementById('gift-open-overlay'))) return false;
@@ -18931,6 +19193,7 @@
           inv[gid] = (Number(inv[gid]) || 0) + 10;
         }
         const newBag = {
+          ...bag,
           starterGranted: true,
           starterAllGiftGranted: !!bag?.starterAllGiftGranted,
           challengeCount: Number(bag?.challengeCount || 0),
@@ -18980,7 +19243,14 @@
         bag.lpGiftProgress = remainder;
         if (earnedBoxes > 0) {
           bag.gachaBoxes = (bag.gachaBoxes || 0) + earnedBoxes;
-          giftWrite(`bags/${uid}`, bag);
+          if (filePreview) {
+            giftWrite(`bags/${uid}/gachaBoxes`, bag.gachaBoxes);
+            giftWrite(`bags/${uid}/lpGiftProgress`, remainder);
+          } else {
+            firebase.database().ref('studyData/gifts/bags/' + uid).update({
+              gachaBoxes:firebase.database.ServerValue.increment(earnedBoxes), lpGiftProgress:remainder
+            });
+          }
           queueOrShowGachaPopup(earnedBoxes > 1
             ? `LP 달성! 선물 뽑기 상자 ${earnedBoxes}개 획득!`
             : `${LP_PER_GIFT_BOX} LP 달성! 선물 뽑기 상자 획득!`);
@@ -20266,6 +20536,7 @@
         if (confEl) confEl.innerHTML = '';
         stage.classList.remove('hidden');
         revEl.classList.add('hidden');
+        iconEl.toggleAttribute('data-parcel', session.mode === 'parcel');
         iconEl.textContent = session.mode === 'gacha' ? '🎰' : '🎁';
         iconEl.className = 'text-7xl gift-idle-anim';
         titleEl.textContent = session.mode === 'gacha' ? (session.fromName || '선물 뽑기 상자를 두드려 주세요!') : `${session.fromName}님의 선물 상자를 두드려 주세요!`;
@@ -21780,6 +22051,8 @@
         if (dayChanged && prefs.activeTab === 'admin') renderAdminTab();
       }
       setInterval(refreshScheduleMinute, 1000);
+      setInterval(refreshWinter, 1500);
+      document.addEventListener("visibilitychange", refreshWinter);
       document.addEventListener('visibilitychange', refreshScheduleMinute);
 
       // PWA Service Worker & Smart Install Banner
@@ -22170,6 +22443,17 @@
         if (event.key === 'ArrowRight') advanceGuide();
         else previousGuideFrame();
       });
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const month = new Intl.DateTimeFormat('en', { timeZone:'Asia/Seoul', month:'numeric' });
+      const update = () => document.body.toggleAttribute('data-christmas', month.format(new Date()) === '12');
+      update();
+      window.addEventListener('pageshow', update);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
+      window.setInterval(update, 60000);
     })();
   </script>
 </body>
