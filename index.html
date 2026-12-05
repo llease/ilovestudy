@@ -4109,16 +4109,6 @@
       box-shadow:0 1px 2px rgba(120,152,185,.35);
       will-change:transform, opacity;
     }
-    .xmas-deer-emote {
-      position:absolute; pointer-events:none; z-index:6;
-      font-size:11px; font-weight:900; line-height:1;
-      color:#fffdf5; text-shadow:0 1px 4px rgba(15,23,42,.55);
-      will-change:transform, opacity;
-    }
-    .xmas-deer-emote.is-heart { color:#fb7185; font-size:12px; }
-    .xmas-deer-emote.is-shock { color:#fde047; font-size:13px; }
-    .xmas-deer-emote.is-zzz { color:rgba(226,240,255,.88); font-size:10px; font-style:italic; }
-    .xmas-deer-emote.is-spark { color:#ffe58f; font-size:11px; }
     .xmas-fly-spark {
       position:absolute; pointer-events:none; z-index:4; border-radius:50%;
       background:radial-gradient(circle, #fffdf0 0%, #ffe699 55%, rgba(255,220,120,0) 100%);
@@ -20661,27 +20651,6 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           }
         }
 
-        function spawnDeerEmote(d, kind) {
-          if (reduced.matches || d.state === 'offscreen') return;
-          const el = document.createElement('span');
-          el.className = 'xmas-deer-emote is-' + kind;
-          const sym = { heart: '♥', shock: '!', zzz: 'z', spark: '✦' }[kind] || '✦';
-          el.textContent = sym;
-          const ex = d.x + d.W * (d.dir > 0 ? 0.72 : 0.28);
-          const ey = d.y - 4;
-          el.style.left = ex.toFixed(1) + 'px';
-          el.style.top = ey.toFixed(1) + 'px';
-          banner.appendChild(el);
-          const driftX = (Math.random() - 0.5) * 14;
-          const dur = kind === 'zzz' ? 1350 : (kind === 'shock' ? 680 : 980);
-          const anim = el.animate([
-            { transform: 'translate(0, 4px) scale(0.5)', opacity: 0 },
-            { transform: `translate(${(driftX * 0.4).toFixed(1)}px, -8px) scale(1.15)`, opacity: 1, offset: 0.28 },
-            { transform: `translate(${driftX.toFixed(1)}px, -22px) scale(0.85)`, opacity: 0 }
-          ], { duration: dur, easing: 'ease-out', fill: 'forwards' });
-          anim.onfinish = () => el.remove();
-        }
-
         function spawnHoofPuff(d) {
           if (reduced.matches || d.state === 'offscreen') return;
           const sp = document.createElement('span');
@@ -20720,21 +20689,18 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             partner.state = 'windup'; partner.stateTime = 0; partner.holdUntil = performance.now() + 420;
             actor.pendingJump = () => {
               actor.state = 'poke'; actor.stateTime = 0; actor.holdUntil = performance.now() + 520;
-              spawnDeerEmote(actor, 'spark');
               actor.pendingJump = () => {
                 actor.state = 'stand'; actor.stateTime = 0; actor.holdUntil = performance.now() + 2600;
               };
             };
             partner.pendingJump = () => {
               partner.state = 'poke'; partner.stateTime = 0; partner.holdUntil = performance.now() + 520;
-              spawnDeerEmote(partner, 'spark');
               partner.pendingJump = () => {
                 partner.startX = partner.x; partner.startY = partner.y;
                 partner.targetX = partner.x; partner.targetY = partner.y;
                 partner.arcH = 12; partner.moveElapsed = 0; partner.moveDur = 340;
                 partner.state = 'jump'; partner.stateTime = 0;
                 partner.onArrive = () => {
-                  spawnDeerEmote(partner, 'heart');
                   partner.state = 'sit'; partner.stateTime = 0; partner.holdUntil = performance.now() + 5200;
                 };
               };
@@ -20764,9 +20730,6 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             actor.holdUntil = performance.now() + 8500 + Math.random() * 4500;
             partner.state = 'nap';
             partner.holdUntil = performance.now() + 8500 + Math.random() * 4500;
-            spawnDeerEmote(actor, 'heart');
-            setTimeout(() => { if (actor.state === 'nap') spawnDeerEmote(actor, 'zzz'); }, 1800);
-            setTimeout(() => { if (partner.state === 'nap') spawnDeerEmote(partner, 'zzz'); }, 3200);
           }, false);
           return true;
         }
@@ -20788,11 +20751,8 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           const x1 = Math.max(14, Math.min(br.width - rudolph.W - 14, (r1.left - br.left) + r1.width * 0.5 - rudolph.W * 0.5));
           const x2 = Math.max(14, Math.min(br.width - buddy.W - 14, (r2.left - br.left) + r2.width * 0.5 - buddy.W * 0.5));
           const y2 = Math.max(12, (r2.bottom - br.top) + 6);
-
-          spawnDeerEmote(rudolph, 'spark');
           moveToPerch(rudolph, x1, y1, 60, '', () => {
             boopBulb(bulbs[bIdx1], leftToRight ? 1 : -1);
-            spawnDeerEmote(rudolph, 'spark');
             moveToPerch(rudolph, x2, y2, 62, '', () => {
               boopBulb(bulbs[bIdx2], leftToRight ? 1 : -1);
               rudolph.onAirPerch = true;
@@ -20810,7 +20770,6 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             if (buddy.state === 'offscreen') return;
             const followX = Math.max(14, Math.min(br.width - buddy.W - 14, x1 + (leftToRight ? -38 : 38)));
             moveToPerch(buddy, followX, y1 + 8, 60, '', () => {
-              spawnDeerEmote(buddy, 'heart');
               buddy.onAirPerch = true;
               pickNextBehavior(buddy, performance.now());
             }, false, true);
@@ -20852,7 +20811,6 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             setDeerPos(actor); setDeerPos(partner);
             actor.state = 'boop'; actor.stateTime = 0;
             partner.state = 'boop'; partner.stateTime = 0;
-            spawnDeerEmote(actor, 'heart');
             actor.holdUntil = performance.now() + 920;
             partner.holdUntil = performance.now() + 920;
             actor.pendingJump = () => {
@@ -20895,7 +20853,6 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             actor.pendingJump = () => {
               partner.state = 'startle';
               partner.stateTime = 0;
-              spawnDeerEmote(partner, 'shock');
               partner.holdUntil = performance.now() + 420;
               const floorYA = br.height - actor.H * 0.92 - 4;
               const floorYP = br.height - partner.H * 0.92 - 4;
@@ -20991,7 +20948,6 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
               d.arcH = 16; d.moveElapsed = 0; d.moveDur = 380;
               d.state = 'jump'; d.stateTime = 0;
               d.onArrive = () => {
-                spawnDeerEmote(d, 'spark');
                 d.state = 'stand'; d.stateTime = 0;
                 d.holdUntil = performance.now() + 2400 + Math.random() * 1800;
               };
@@ -21037,7 +20993,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
               d.stateTime = 0;
               d.el.classList.add('is-flying');
               d.holdUntil = performance.now() + 560;
-              setTimeout(() => { boopBulb(pick.bulbEl, d.dir || 1); spawnDeerEmote(d, 'spark'); }, 150);
+              setTimeout(() => { boopBulb(pick.bulbEl, d.dir || 1); }, 150);
               d.pendingJump = () => {
                 d.el.classList.remove('is-flying');
                 pickNextBehavior(d, performance.now());
@@ -21375,10 +21331,6 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
                 if (d.onArrive) { const fn = d.onArrive; d.onArrive = null; fn(); }
               }
             } else {
-              if (d.state === 'nap' && now >= (d.nextZzzAt || 0)) {
-                d.nextZzzAt = now + 2600 + Math.random() * 1400;
-                spawnDeerEmote(d, 'zzz');
-              }
               if (now >= d.holdUntil) {
               if (d.pendingJump) {
                 const fn = d.pendingJump;
