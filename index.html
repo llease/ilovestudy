@@ -4090,8 +4090,10 @@
     .xmas-snow-cap.is-btn-cap {
       top:-8px; left:2px; right:2px; height:14px;
     }
+    #home-top-banners { position:relative; }
+    #winter-strip button { position:relative; overflow:visible !important; }
     .xmas-snow-cap.is-banner-cap {
-      top:-2px; left:16px; right:16px; height:16px; z-index:6;
+      top:-11px; left:18px; right:18px; height:18px; z-index:8;
     }
     .xmas-snow-cap svg {
       width:100%; height:100%; display:block; overflow:visible;
@@ -4456,7 +4458,14 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
 #winter-dialog .winter-face{position:relative;cursor:pointer;touch-action:manipulation}
 #winter-close[hidden]{display:none !important}
 #winter-dialog #winter-nose{position:absolute !important;inset:0 !important;top:0 !important;left:0 !important;width:100% !important;height:100% !important;border-radius:20px !important;z-index:3 !important;cursor:pointer !important;background:transparent !important}
-#winter-dialog #winter-nose::before{inset:auto !important;top:27% !important;left:27% !important;width:46% !important;height:46% !important;border-radius:50% !important}
+#winter-dialog #winter-nose::before{inset:auto !important;top:25% !important;left:26% !important;width:48% !important;height:48% !important;border-radius:50% !important;opacity:0;mix-blend-mode:screen;background:radial-gradient(circle at 46% 42%, rgba(255,248,238,.95) 0%, rgba(255,118,104,.82) 28%, rgba(255,48,48,.58) 58%, rgba(255,30,30,0) 78%) !important;box-shadow:0 0 0 rgba(255,64,58,0) !important;transition:opacity .28s ease, transform .24s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease, filter .3s ease !important}
+#winter-dialog[data-taps="1"] #winter-nose::before{opacity:.56 !important;transform:scale(.92);box-shadow:0 0 26px 8px rgba(255,68,62,.58) !important}
+#winter-dialog[data-taps="2"] #winter-nose::before{opacity:.86 !important;transform:scale(1.06);box-shadow:0 0 44px 16px rgba(255,64,58,.82), 0 0 18px 4px rgba(255,210,180,.55) !important;animation:rudolph-nose-pulse 1.15s ease-in-out infinite}
+#winter-dialog[data-taps="3"] #winter-nose::before{opacity:1 !important;transform:scale(1.24);filter:brightness(1.28);box-shadow:0 0 68px 26px rgba(255,72,62,.98), 0 0 28px 10px rgba(255,238,200,.85) !important}
+#winter-dialog[data-taps="1"] .winter-boop-img{filter:brightness(1.04) saturate(1.08)}
+#winter-dialog[data-taps="2"] .winter-boop-img{filter:brightness(1.10) saturate(1.18)}
+#winter-dialog[data-taps="3"] .winter-boop-img{filter:brightness(1.18) saturate(1.28)}
+@keyframes rudolph-nose-pulse{0%,100%{transform:scale(1.04)}50%{transform:scale(1.12)}}
 #winter-tap-hint{position:absolute;left:50%;top:51%;width:54px;height:54px;transform:translate(-18%,-14%);pointer-events:none;z-index:4;opacity:0;transition:opacity .38s ease}
 #winter-tap-hint.is-visible{opacity:1}
 #winter-tap-hint .tap-ripple{position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.72);background:rgba(255,255,255,.16);transform:translate(-50%,-50%) scale(.35);opacity:0}
@@ -20297,7 +20306,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           bulbs.forEach((b, idx) => {
             const r = b.getBoundingClientRect();
             if (r.width) {
-              tryAdd('bulb-' + idx, (r.left - br.left) - W * 0.52, (r.bottom - br.top) - H * 0.28, 'bulb', '', { bulbEl: b });
+              tryAdd('bulb-' + idx, (r.left - br.left) + r.width * 0.5 - W * 0.5, (r.bottom - br.top) + 6, 'bulb', '', { bulbEl: b });
             }
           });
           return perches;
@@ -20330,8 +20339,8 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           d.onArrive = onArrive;
         }
 
-        // Lively roaming, sprinting, playful jumping & frequent 2-deer interactions!
-        function moveToPerch(d, tx, ty, speedPx, ignoreSel, onArrive, forceRun = false) {
+        // Lively roaming, sprinting, Mario-style bulb bonk, magical flight & frequent 2-deer interactions!
+        function moveToPerch(d, tx, ty, speedPx, ignoreSel, onArrive, forceRun = false, forceFly = false) {
           const br = banner.getBoundingClientRect();
           const obstacles = getObstacles(br);
           const dx = tx - d.x;
@@ -20339,7 +20348,29 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           const dist = Math.abs(dx);
           d.reservedX = tx; d.reservedY = ty;
 
-          // Same level & clear path -> trot or playful sprint!
+          // NEVER walk in mid-air: if currently airborne or targeting a hanging bulb, always FLY!
+          if (d.onAirPerch || forceFly) {
+            d.dir = dx >= 0 ? 1 : -1;
+            setDeerPos(d);
+            const jDist = Math.hypot(dx, dy);
+            d.startX = d.x; d.startY = d.y;
+            d.targetX = tx; d.targetY = ty;
+            d.arcH = Math.min(28, Math.max(12, jDist * 0.12 + 8));
+            d.moveElapsed = 0;
+            d.moveDur = Math.max(780, Math.min(1500, jDist * 4.8));
+            d.state = 'fly';
+            d.stateTime = 0;
+            d.nextSparkAt = 0;
+            d.el.classList.add('is-flying');
+            d.onArrive = () => {
+              d.el.classList.remove('is-flying');
+              d.onAirPerch = !!forceFly;
+              if (onArrive) onArrive();
+            };
+            return;
+          }
+
+          // Same solid level & clear path -> trot or playful sprint!
           if (Math.abs(dy) <= 16 && !pathHitsUI(d.x, tx, d.y, d.W, d.H, obstacles, ignoreSel)) {
             const doRun = forceRun || (dist > 140 && Math.random() < 0.45);
             beginWalk(d, tx, ty, doRun ? speedPx * 2.1 : speedPx, doRun, onArrive);
@@ -20448,102 +20479,101 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           return null;
         }
 
-        // Interaction 1: Cute nose-boop greeting + synchronized happy hop!
-        function triggerNoseGreeting(now) {
+        // Interaction 1: Symmetric nose-boop greeting + synchronized happy hop!
+        function triggerNoseGreeting(actor, now) {
+          const partner = actor.isBuddy ? rudolph : buddy;
           const br = banner.getBoundingClientRect();
           const obstacles = getObstacles(br);
-          if (rudolph.state === 'offscreen' || buddy.state === 'offscreen') return false;
-          if (rudolph.state === 'run' || rudolph.state === 'jump' || rudolph.state === 'fly') return false;
-          const spot = findFriendSpotBeside(rudolph, buddy, br, obstacles);
+          if (actor.state === 'offscreen' || partner.state === 'offscreen') return false;
+          if (partner.state === 'run' || partner.state === 'jump' || partner.state === 'fly' || partner.onAirPerch) return false;
+          const spot = findFriendSpotBeside(partner, actor, br, obstacles);
           if (!spot) return false;
 
           lastDuoAt = now;
-          rudolph.holdUntil = Math.max(rudolph.holdUntil, now + 4500);
-          moveToPerch(buddy, spot.x, spot.y, 58, '', () => {
-            buddy.dir = rudolph.x >= buddy.x ? 1 : -1;
-            rudolph.dir = -buddy.dir;
-            setDeerPos(buddy); setDeerPos(rudolph);
-            // Both nod/boop noses happily
-            buddy.state = 'boop'; buddy.stateTime = 0;
-            rudolph.state = 'boop'; rudolph.stateTime = 0;
-            buddy.holdUntil = performance.now() + 950;
-            rudolph.holdUntil = performance.now() + 950;
-            // Synchronized happy hop in place!
-            buddy.pendingJump = () => {
-              buddy.startX = buddy.x; buddy.startY = buddy.y;
-              buddy.targetX = buddy.x; buddy.targetY = buddy.y;
-              buddy.arcH = 16; buddy.moveElapsed = 0; buddy.moveDur = 360;
-              buddy.state = 'jump'; buddy.stateTime = 0;
-              buddy.onArrive = () => { buddy.state = 'stand'; buddy.holdUntil = performance.now() + 900; };
+          partner.holdUntil = Math.max(partner.holdUntil, now + 5200);
+          moveToPerch(actor, spot.x, spot.y, 58, '', () => {
+            actor.dir = partner.x >= actor.x ? 1 : -1;
+            partner.dir = -actor.dir;
+            setDeerPos(actor); setDeerPos(partner);
+            actor.state = 'boop'; actor.stateTime = 0;
+            partner.state = 'boop'; partner.stateTime = 0;
+            actor.holdUntil = performance.now() + 920;
+            partner.holdUntil = performance.now() + 920;
+            actor.pendingJump = () => {
+              actor.startX = actor.x; actor.startY = actor.y;
+              actor.targetX = actor.x; actor.targetY = actor.y;
+              actor.arcH = 15; actor.moveElapsed = 0; actor.moveDur = 360;
+              actor.state = 'jump'; actor.stateTime = 0;
+              actor.onArrive = () => { actor.state = 'stand'; actor.holdUntil = performance.now() + 1400; };
             };
-            rudolph.pendingJump = () => {
-              rudolph.startX = rudolph.x; rudolph.startY = rudolph.y;
-              rudolph.targetX = rudolph.x; rudolph.targetY = rudolph.y;
-              rudolph.arcH = 14; rudolph.moveElapsed = 0; rudolph.moveDur = 380;
-              rudolph.state = 'jump'; rudolph.stateTime = 0;
-              rudolph.onArrive = () => { rudolph.state = 'stand'; rudolph.holdUntil = performance.now() + 1100; };
+            partner.pendingJump = () => {
+              partner.startX = partner.x; partner.startY = partner.y;
+              partner.targetX = partner.x; partner.targetY = partner.y;
+              partner.arcH = 14; partner.moveElapsed = 0; partner.moveDur = 380;
+              partner.state = 'jump'; partner.stateTime = 0;
+              partner.onArrive = () => { partner.state = 'stand'; partner.holdUntil = performance.now() + 1600; };
             };
           }, true);
           return true;
         }
 
-        // Interaction 2: Paw-poke + playful chase (either across banner or dash off-edge!)
-        function triggerPokeAndChase(now) {
+        // Interaction 2: Symmetric paw-poke + startled jump + playful tag/chase!
+        function triggerPokeAndChase(actor, now) {
+          const partner = actor.isBuddy ? rudolph : buddy;
           const br = banner.getBoundingClientRect();
           const obstacles = getObstacles(br);
-          if (rudolph.state === 'offscreen' || buddy.state === 'offscreen') return false;
-          if (rudolph.state === 'run' || rudolph.state === 'jump' || rudolph.state === 'fly') return false;
-          const spot = findFriendSpotBeside(rudolph, buddy, br, obstacles);
+          if (actor.state === 'offscreen' || partner.state === 'offscreen') return false;
+          if (partner.state === 'run' || partner.state === 'jump' || partner.state === 'fly' || partner.onAirPerch) return false;
+          const spot = findFriendSpotBeside(partner, actor, br, obstacles);
           if (!spot) return false;
 
           lastDuoAt = now;
-          rudolph.holdUntil = Math.max(rudolph.holdUntil, now + 4800);
-          moveToPerch(buddy, spot.x, spot.y, 62, '', () => {
-            buddy.dir = rudolph.x >= buddy.x ? 1 : -1;
-            setDeerPos(buddy);
-            buddy.state = 'poke';
-            buddy.stateTime = 0;
-            buddy.holdUntil = performance.now() + 520;
-            buddy.pendingJump = () => {
-              rudolph.state = 'startle';
-              rudolph.stateTime = 0;
-              rudolph.holdUntil = performance.now() + 420;
-              const floorYB = br.height - buddy.H * 0.92 - 4;
-              const floorYR = br.height - rudolph.H * 0.92 - 4;
-              const dashOff = Math.random() < 0.45;
+          partner.holdUntil = Math.max(partner.holdUntil, now + 5400);
+          moveToPerch(actor, spot.x, spot.y, 62, '', () => {
+            actor.dir = partner.x >= actor.x ? 1 : -1;
+            setDeerPos(actor);
+            actor.state = 'poke';
+            actor.stateTime = 0;
+            actor.holdUntil = performance.now() + 520;
+            actor.pendingJump = () => {
+              partner.state = 'startle';
+              partner.stateTime = 0;
+              partner.holdUntil = performance.now() + 420;
+              const floorYA = br.height - actor.H * 0.92 - 4;
+              const floorYP = br.height - partner.H * 0.92 - 4;
+              const dashOff = Math.random() < 0.35;
               if (dashOff) {
-                const offX = -buddy.W - 28;
-                const offXR = -rudolph.W - 32;
-                beginWalk(buddy, offX, floorYB, 145, true, () => {
-                  buddy.state = 'offscreen';
-                  buddy.reservedX = null; buddy.reservedY = null;
-                  buddy.stateTime = 0;
-                  buddy.holdUntil = performance.now() + 3400 + Math.random() * 2000;
+                const offXA = -actor.W - 28;
+                const offXP = -partner.W - 32;
+                beginWalk(actor, offXA, floorYA, 145, true, () => {
+                  actor.state = 'offscreen';
+                  actor.reservedX = null; actor.reservedY = null;
+                  actor.stateTime = 0;
+                  actor.holdUntil = performance.now() + 3400 + Math.random() * 1800;
                 });
-                rudolph.pendingJump = () => {
-                  beginWalk(rudolph, offXR, floorYR, 138, true, () => {
-                    rudolph.state = 'offscreen';
-                    rudolph.reservedX = null; rudolph.reservedY = null;
-                    rudolph.stateTime = 0;
-                    rudolph.holdUntil = performance.now() + 3900 + Math.random() * 2000;
+                partner.pendingJump = () => {
+                  beginWalk(partner, offXP, floorYP, 138, true, () => {
+                    partner.state = 'offscreen';
+                    partner.reservedX = null; partner.reservedY = null;
+                    partner.stateTime = 0;
+                    partner.holdUntil = performance.now() + 3800 + Math.random() * 1800;
                   });
                 };
               } else {
-                // Playful in-banner tag sprint across the open floor!
-                const destB = buddy.x > br.width * 0.38 ? Math.max(16, br.width * 0.1) : Math.min(br.width * 0.56, br.width - buddy.W - 140);
-                const destR = destB + (destB < br.width * 0.3 ? 58 : -58);
-                beginWalk(buddy, destB, floorYB, 138, true, () => {
-                  buddy.reservedX = null; buddy.reservedY = null;
-                  buddy.dir = destR >= destB ? 1 : -1;
-                  buddy.state = 'stand'; buddy.stateTime = 0;
-                  buddy.holdUntil = performance.now() + 1400;
+                const destA = actor.x > br.width * 0.38 ? Math.max(16, br.width * 0.1) : Math.min(br.width * 0.56, br.width - actor.W - 140);
+                const destP = destA + (destA < br.width * 0.3 ? 58 : -58);
+                beginWalk(actor, destA, floorYA, 138, true, () => {
+                  actor.reservedX = null; actor.reservedY = null;
+                  actor.dir = destP >= destA ? 1 : -1;
+                  actor.state = 'stand'; actor.stateTime = 0;
+                  actor.holdUntil = performance.now() + 1800;
                 });
-                rudolph.pendingJump = () => {
-                  beginWalk(rudolph, destR, floorYR, 132, true, () => {
-                    rudolph.reservedX = null; rudolph.reservedY = null;
-                    rudolph.dir = destB >= destR ? 1 : -1;
-                    rudolph.state = 'stand'; rudolph.stateTime = 0;
-                    rudolph.holdUntil = performance.now() + 1600;
+                partner.pendingJump = () => {
+                  beginWalk(partner, destP, floorYP, 132, true, () => {
+                    partner.reservedX = null; partner.reservedY = null;
+                    partner.dir = destA >= destP ? 1 : -1;
+                    partner.state = 'stand'; partner.stateTime = 0;
+                    partner.holdUntil = performance.now() + 2000;
                   });
                 };
               }
@@ -20574,8 +20604,8 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           if (br.width < 120) return;
 
           // High-priority playful 2-deer interactions (poke-and-chase or nose-boop + happy hop!)
-          if (now - lastDuoAt > 8500 && Math.random() < 0.58) {
-            const ok = Math.random() < 0.56 ? triggerPokeAndChase(now) : triggerNoseGreeting(now);
+          if (!d.onAirPerch && now - lastDuoAt > 7500 && Math.random() < 0.65) {
+            const ok = Math.random() < 0.55 ? triggerPokeAndChase(d, now) : triggerNoseGreeting(d, now);
             if (ok) return;
           }
 
@@ -20594,7 +20624,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             return;
           }
           // Strongly favor interactive targets: hanging bulbs (boop & swing!) & cozy/peek spots over plain floor walking
-          const bulbPool = pool.filter(p => p.kind === 'bulb');
+          const bulbPool = d.onAirPerch ? [] : pool.filter(p => p.kind === 'bulb');
           const interactivePool = pool.filter(p => p.kind === 'cozy' || p.kind === 'peek');
           let pick;
           const roll = Math.random();
@@ -20608,13 +20638,20 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           d.lastPerchId = pick.id;
 
           const speed = d.isBuddy ? 54 : 46;
+          const isBulb = pick.kind === 'bulb';
           moveToPerch(d, pick.x, pick.y, speed, pick.ignoreSel || '', () => {
             d.reservedX = null; d.reservedY = null;
-            if (pick.kind === 'bulb') {
-              d.state = 'boop';
+            if (isBulb) {
+              // Mario-style crisp upward bonk ('퉁!') under the bulb while airborne, then fly right down!
+              d.state = 'bonk';
               d.stateTime = 0;
-              d.holdUntil = performance.now() + 1350;
-              setTimeout(() => boopBulb(pick.bulbEl, d.dir || 1), 240);
+              d.el.classList.add('is-flying');
+              d.holdUntil = performance.now() + 560;
+              setTimeout(() => boopBulb(pick.bulbEl, d.dir || 1), 150);
+              d.pendingJump = () => {
+                d.el.classList.remove('is-flying');
+                pickNextBehavior(d, performance.now());
+              };
             } else if (pick.kind === 'peek') {
               d.state = 'peek';
               d.stateTime = 0;
@@ -20762,6 +20799,19 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             tTail = 14 + Math.sin(d.stateTime * 5) * 10;
             flN = [-8, 10]; flF = [4, -4];
             blN = [8, -6]; blF = [-4, 4];
+          } else if (d.state === 'bonk') {
+            // Mario-style upward head bonk ('퉁!'): fast strike upward then soft rebound
+            const p = Math.min(1, d.stateTime / 0.42);
+            const thrust = p < 0.36 ? Math.sin((p / 0.36) * Math.PI * 0.5) : Math.cos(((p - 0.36) / 0.64) * Math.PI * 0.5);
+            tBodyY = -17 * thrust;
+            tBodyPitch = -16 * thrust;
+            tNeck = -26 * thrust;
+            tHead = -18 * thrust;
+            tTail = 24 * thrust;
+            flN = [-42 * thrust, 48 * thrust];
+            flF = [-32 * thrust, 38 * thrust];
+            blN = [40 * thrust, -24 * thrust];
+            blF = [30 * thrust, -18 * thrust];
           } else if (d.state === 'boop') {
             const reach = Math.sin(Math.min(Math.PI, d.stateTime * 3.6));
             tBodyY = -reach * 5;
@@ -20999,7 +21049,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
         }
 
         const bulbs = Array.from(document.querySelectorAll('#main-live-banner .christmas-lights i'));
-        function triggerBulb(bulb, idx, dir, fromClick) {
+        function triggerBulb(bulb, idx, dir, fromClick, silent = false) {
           if (!document.body.hasAttribute('data-christmas')) return;
           const now = performance.now();
           if (!fromClick && now - (lastBulbHit.get(bulb) || 0) < 220) return;
@@ -21009,7 +21059,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           void bulb.offsetWidth;
           bulb.classList.add('is-swing');
           spawnBulbSparks(bulb);
-          playBulbChime(idx);
+          if (!silent) playBulbChime(idx);
           // Subtle ripple sway on neighbor bulbs
           [-1, 1].forEach(offset => {
             const nb = bulbs[idx + offset];
@@ -21023,7 +21073,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
 
         window.__xmasTriggerBulb = (bulb, dir = 1) => {
           const idx = bulbs.indexOf(bulb);
-          if (idx >= 0) triggerBulb(bulb, idx, dir, true);
+          if (idx >= 0) triggerBulb(bulb, idx, dir, true, true);
         };
         bulbs.forEach((bulb, idx) => {
           bulb.addEventListener('pointerenter', e => {
@@ -21317,8 +21367,8 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             if (didLocalBrush) return; // Keep localized touch strictly local!
             // Global shake requires an intentional fast swipe (> 1850 px/s) away from snow caps
             const speed = Math.hypot(vx, vy);
-            if (speed > 1850) {
-              const intensity = Math.min(1, (speed - 1850) / 2800);
+            if (speed > 1150) {
+              const intensity = Math.min(1, (speed - 1150) / 2100);
               const launchVx = Math.max(-340, Math.min(340, vx * 0.18));
               const launchVy = Math.max(-220, Math.min(120, vy * 0.14 - 30));
               shakeAllSnow(intensity, launchVx, launchVy);
@@ -21337,8 +21387,8 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             const dt = rawDt / 1000;
             const vScroll = (sy - lastScrollY) / dt;
             const absV = Math.abs(vScroll);
-            if (absV > 1550) {
-              const intensity = Math.min(1, (absV - 1550) / 3000);
+            if (absV > 950) {
+              const intensity = Math.min(1, (absV - 950) / 2200);
               const inertiaVy = Math.max(-200, Math.min(110, -Math.sign(vScroll) * (35 + intensity * 130)));
               shakeAllSnow(intensity, (Math.random() - 0.5) * 55, inertiaVy);
             }
@@ -21362,8 +21412,8 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             ax -= gravX; ay -= gravY; az -= gravZ;
           }
           const mag = Math.hypot(ax, ay, az);
-          if (mag > 9.8) {
-            const intensity = Math.min(1, (mag - 9.8) / 14.0);
+          if (mag > 7.4) {
+            const intensity = Math.min(1, (mag - 7.4) / 13.0);
             const launchVx = Math.max(-340, Math.min(340, -ax * 26));
             const launchVy = Math.max(-220, Math.min(120, ay * 18 - 40));
             shakeAllSnow(intensity, launchVx, launchVy);
@@ -21428,14 +21478,14 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
 
         function decorateSnowHosts() {
           if (!document.body.hasAttribute('data-christmas')) return;
-          const cardTargets = document.querySelectorAll('#tab-dashboard .ed-card, #main-live-banner');
-          const btnTargets = document.querySelectorAll('#winter-strip button');
+          const cardTargets = document.querySelectorAll('#tab-dashboard .ed-card, #home-top-banners');
+          const btnTargets = document.querySelectorAll('#winter-strip button, #winter-countdown');
           const attach = (el, isBtn) => {
             if (!el || el.dataset.xmasSnowReady) return;
             el.dataset.xmasSnowReady = '1';
             if (getComputedStyle(el).position === 'static') el.classList.add('xmas-snow-host');
             const gid = 'xsn' + (++snowUidSeq);
-            const isBanner = el.id === 'main-live-banner';
+            const isBanner = el.id === 'home-top-banners';
             const cap = document.createElement('span');
             cap.className = 'xmas-snow-cap' + (isBtn ? ' is-btn-cap' : '') + (isBanner ? ' is-banner-cap' : '');
             cap.setAttribute('aria-hidden', 'true');
