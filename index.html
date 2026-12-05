@@ -4785,11 +4785,11 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
         <form id="auth-id-login-form" class="space-y-2.5" autocomplete="on" novalidate>
           <div>
             <label for="auth-login-id" class="block text-[11px] font-bold text-slate-600 mb-1">아이디</label>
-            <input id="auth-login-id" type="text" inputmode="text" autocapitalize="none" autocomplete="username" maxlength="20" placeholder="영문 소문자·숫자 (예: study26)" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900" />
+            <input id="auth-login-id" type="text" inputmode="text" autocapitalize="none" autocomplete="username" maxlength="30" spellcheck="false" placeholder="아이디 입력 (한글·띄어쓰기 제외)" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900" />
           </div>
           <div>
             <label for="auth-login-pw" class="block text-[11px] font-bold text-slate-600 mb-1">비밀번호</label>
-            <input id="auth-login-pw" type="password" autocomplete="current-password" maxlength="40" placeholder="비밀번호 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900" />
+            <div class="relative"><input id="auth-login-pw" type="password" autocomplete="current-password" maxlength="40" placeholder="비밀번호 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900 pr-10" /><button type="button" data-pw-toggle="auth-login-pw" aria-label="비밀번호 표시" title="비밀번호 표시" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 transition cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
           </div>
           <button id="btn-id-login" type="submit" class="w-full py-3 px-4 rounded-xl ed-btn-accent font-black text-sm">로그인</button>
         </form>
@@ -4807,16 +4807,16 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
               로그인용 아이디를 만들어요. <strong class="text-slate-900">아이디는 앱에서 보이는 별명과 별개</strong>이며, 가입 후 바로 별명을 정할 수 있어요.
             </div>
             <div>
-              <label for="auth-signup-id" class="block text-[11px] font-bold text-slate-600 mb-1">새 아이디 <span class="text-slate-400 font-normal">(영문/숫자/_, 3~20자)</span></label>
-              <input id="auth-signup-id" type="text" autocapitalize="none" autocomplete="off" maxlength="20" placeholder="예: ee_study26" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900" />
+              <label for="auth-signup-id" class="block text-[11px] font-bold text-slate-600 mb-1">새 아이디 <span class="text-slate-400 font-normal">(한글·띄어쓰기 제외)</span></label>
+              <input id="auth-signup-id" type="text" autocapitalize="none" autocomplete="off" maxlength="30" spellcheck="false" placeholder="예: ee_study26" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900" />
             </div>
             <div>
-              <label for="auth-signup-pw" class="block text-[11px] font-bold text-slate-600 mb-1">비밀번호 <span class="text-slate-400 font-normal">(4자 이상)</span></label>
-              <input id="auth-signup-pw" type="password" autocomplete="new-password" maxlength="40" placeholder="비밀번호 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900" />
+              <label for="auth-signup-pw" class="block text-[11px] font-bold text-slate-600 mb-1">비밀번호 <span class="text-slate-400 font-normal">(한글·띄어쓰기 제외)</span></label>
+              <div class="relative"><input id="auth-signup-pw" type="password" autocomplete="new-password" maxlength="40" placeholder="비밀번호 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900 pr-10" /><button type="button" data-pw-toggle="auth-signup-pw" aria-label="비밀번호 표시" title="비밀번호 표시" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 transition cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             </div>
             <div>
               <label for="auth-signup-pw2" class="block text-[11px] font-bold text-slate-600 mb-1">비밀번호 확인</label>
-              <input id="auth-signup-pw2" type="password" autocomplete="new-password" maxlength="40" placeholder="비밀번호 한 번 더 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900" />
+              <div class="relative"><input id="auth-signup-pw2" type="password" autocomplete="new-password" maxlength="40" placeholder="비밀번호 한 번 더 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900 pr-10" /><button type="button" data-pw-toggle="auth-signup-pw2" aria-label="비밀번호 표시" title="비밀번호 표시" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 transition cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             </div>
             <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900 leading-relaxed space-y-0.5">
               <p class="font-black inline-flex items-center gap-1.5"><svg class="comm-svg-ic-sm shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>100% 익명 · 서버 측 보안 아키텍처</span></p>
@@ -4869,16 +4869,16 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           <p id="migrate-error-msg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5"></p>
           <div class="space-y-2.5">
             <div>
-              <label for="migrate-id-input" class="block text-[11px] font-bold text-slate-700 mb-1">새 로그인 아이디 <span class="text-slate-400 font-normal">(영문/숫자/_, 3~20자 · 별명과 다름)</span></label>
-              <input id="migrate-id-input" type="text" autocapitalize="none" autocomplete="username" maxlength="20" placeholder="예: my_study_id" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900" />
+              <label for="migrate-id-input" class="block text-[11px] font-bold text-slate-700 mb-1">새 로그인 아이디 <span class="text-slate-400 font-normal">(한글·띄어쓰기 제외 · 별명과 다름)</span></label>
+              <input id="migrate-id-input" type="text" autocapitalize="none" autocomplete="username" maxlength="30" spellcheck="false" placeholder="예: my_study_id" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900" />
             </div>
             <div>
-              <label for="migrate-pw-input" class="block text-[11px] font-bold text-slate-700 mb-1">새 비밀번호 <span class="text-slate-400 font-normal">(4자 이상)</span></label>
-              <input id="migrate-pw-input" type="password" autocomplete="new-password" maxlength="40" placeholder="새 비밀번호 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900" />
+              <label for="migrate-pw-input" class="block text-[11px] font-bold text-slate-700 mb-1">새 비밀번호 <span class="text-slate-400 font-normal">(한글·띄어쓰기 제외)</span></label>
+              <div class="relative"><input id="migrate-pw-input" type="password" autocomplete="new-password" maxlength="40" placeholder="새 비밀번호 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 pr-10" /><button type="button" data-pw-toggle="migrate-pw-input" aria-label="비밀번호 표시" title="비밀번호 표시" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 transition cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             </div>
             <div>
               <label for="migrate-pw2-input" class="block text-[11px] font-bold text-slate-700 mb-1">비밀번호 확인</label>
-              <input id="migrate-pw2-input" type="password" autocomplete="new-password" maxlength="40" placeholder="비밀번호 한 번 더 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900" />
+              <div class="relative"><input id="migrate-pw2-input" type="password" autocomplete="new-password" maxlength="40" placeholder="비밀번호 한 번 더 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-900 pr-10" /><button type="button" data-pw-toggle="migrate-pw2-input" aria-label="비밀번호 표시" title="비밀번호 표시" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 transition cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             </div>
           </div>
           <button id="btn-migrate-submit" type="submit" class="w-full py-3 px-4 rounded-xl ed-btn-accent font-black text-sm">아이디 설정하고 기존 기록 이어서 쓰기</button>
@@ -7787,10 +7787,28 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
       const AUTH_DOMAIN_SUFFIX = '@ils.local';
       const AUTH_PW_PEPPER = '#ILS26';
       function normalizeLoginId(raw) {
-        return String(raw || '').trim().toLowerCase();
+        return String(raw || '').toLowerCase();
+      }
+      function validateLoginId(raw) {
+        const s = String(raw || '');
+        if (!s) return '아이디를 입력해 주세요.';
+        if (/\s/.test(s)) return '아이디에는 띄어쓰기를 사용할 수 없어요.';
+        if (/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(s)) return '아이디에는 한글을 사용할 수 없어요. 영문이나 숫자로 입력해 주세요.';
+        if (!/^[a-zA-Z0-9._+-]+$/.test(s) || /^\.|\.$|\.\./.test(s)) {
+          return '아이디는 영문, 숫자, 특수문자(., _, -, +)만 사용할 수 있어요.';
+        }
+        return '';
+      }
+      function validateLoginPassword(raw) {
+        const s = String(raw || '');
+        if (!s) return '비밀번호를 입력해 주세요.';
+        if (/\s/.test(s)) return '비밀번호에는 띄어쓰기를 사용할 수 없어요.';
+        if (/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(s)) return '비밀번호에는 한글을 사용할 수 없어요.';
+        if (!/^[\x21-\x7E]+$/.test(s)) return '비밀번호는 영문, 숫자, 특수문자만 사용할 수 있어요.';
+        return '';
       }
       function isValidLoginId(id) {
-        return /^[a-z0-9_]{3,20}$/.test(id);
+        return validateLoginId(id) === '';
       }
       function idToAuthEmail(id) {
         return normalizeLoginId(id) + AUTH_DOMAIN_SUFFIX;
@@ -8403,6 +8421,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
                 pendingSessionClaimUntil = 0;
                 pendingFirstJoinWelcome = null;
                 onboardIdentityUid = null;
+                onboardingBusy = false;
                 welcomePlayedForSession = false;
                 dbLoadedOnce = allPrivateLoadedOnce = false;
                 detachPrivateDb();
@@ -16060,6 +16079,11 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             if (!members.some(m => m.uid === user.uid)) members.push(newMember);
             return members;
           }, undefined, false);
+          dbRef.child('joinRequests').transaction(cur => {
+            const list = (Array.isArray(cur) ? cur : Object.values(cur || {})).filter(Boolean);
+            const cleaned = list.filter(r => r.uid !== user.uid);
+            return cleaned.length !== list.length ? cleaned : undefined;
+          }, undefined, false).catch(() => {});
           if (!currentAuthUser || currentAuthUser.uid !== user.uid) return;
           if (!result.committed) throw new Error('등록이 완료되지 않았습니다.');
           const rawMembers = result.snapshot.val() || [];
@@ -16571,7 +16595,9 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
 
         function friendlyAuthError(err) {
           const code = err?.code || '';
-          if (code === 'auth/email-already-in-use') return '이미 사용 중인 아이디예요. 다른 아이디를 입력해 주세요.';
+          if (code === 'auth/email-already-in-use') return '이미 사용 중인 아이디예요. 다른 아이디를 쓰거나, 이전에 탈퇴한 아이디라면 로그인 탭에서 기존 비밀번호로 로그인해 재가입할 수 있어요.';
+          if (code === 'auth/invalid-email') return '아이디 형식이 올바르지 않아요. 한글과 띄어쓰기 없이 영문·숫자 등으로 입력해 주세요.';
+          if (code === 'auth/weak-password') return '비밀번호를 저장할 수 없어요. 한글·띄어쓰기 없이 다시 입력해 주세요.';
           if (code === 'auth/user-not-found' || code === 'auth/wrong-password' || code === 'auth/invalid-credential' || code === 'auth/invalid-login-credentials') {
             return '아이디 또는 비밀번호가 맞지 않아요. 다시 확인해 주세요.';
           }
@@ -16594,11 +16620,16 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             showLoginErr('Firebase 인증 모듈을 불러오지 못했어요.');
             return;
           }
-          const id = normalizeLoginId(document.getElementById('auth-login-id')?.value);
+          const rawId = document.getElementById('auth-login-id')?.value || '';
           const pw = document.getElementById('auth-login-pw')?.value || '';
-          if (!isValidLoginId(id)) { showLoginErr('아이디는 영문 소문자·숫자·밑줄(_) 3~20자로 입력해 주세요.'); return; }
-          if (pw.length < 4) { showLoginErr('비밀번호는 4자 이상 입력해 주세요.'); return; }
+          const idErr = validateLoginId(rawId);
+          if (idErr) { showLoginErr(idErr); return; }
+          const pwErr = validateLoginPassword(pw);
+          if (pwErr) { showLoginErr(pwErr); return; }
+          const id = normalizeLoginId(rawId);
           const btn = document.getElementById('btn-id-login');
+          if (btn.disabled) return;
+          if (errEl) errEl.classList.add('hidden');
           btn.disabled = true;
           btn.textContent = '로그인 중…';
           try {
@@ -16606,11 +16637,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             await firebase.auth().signInWithEmailAndPassword(idToAuthEmail(id), toAuthPassword(pw));
           } catch (err) {
             explicitAuthAction = false;
-            if (err && /email-already-in-use|EMAIL_EXISTS/.test(err.code || err.message || '')) {
-              showLoginErr('이미 등록된 아이디예요. 이전에 탈퇴한 아이디라면 로그인 탭에서 기존 비밀번호로 로그인해 재가입할 수 있어요.');
-            } else {
-              showLoginErr(friendlyAuthError(err));
-            }
+            showLoginErr(friendlyAuthError(err));
           } finally {
             btn.disabled = false;
             btn.textContent = '로그인';
@@ -16624,18 +16651,28 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             showLoginErr('Firebase 인증 모듈을 불러오지 못했어요.');
             return;
           }
-          const id = normalizeLoginId(document.getElementById('auth-signup-id')?.value);
+          const rawId = document.getElementById('auth-signup-id')?.value || '';
           const pw = document.getElementById('auth-signup-pw')?.value || '';
           const pw2 = document.getElementById('auth-signup-pw2')?.value || '';
-          if (!isValidLoginId(id)) { showLoginErr('아이디는 영문 소문자·숫자·밑줄(_) 3~20자로 만들어 주세요.'); return; }
-          if (pw.length < 4) { showLoginErr('비밀번호는 4자 이상으로 설정해 주세요.'); return; }
+          const idErr = validateLoginId(rawId);
+          if (idErr) { showLoginErr(idErr); return; }
+          const pwErr = validateLoginPassword(pw);
+          if (pwErr) { showLoginErr(pwErr); return; }
           if (pw !== pw2) { showLoginErr('비밀번호 확인이 일치하지 않아요.'); return; }
+          const id = normalizeLoginId(rawId);
           const btn = document.getElementById('btn-id-signup');
+          if (btn.disabled) return;
+          if (errEl) errEl.classList.add('hidden');
           btn.disabled = true;
           btn.textContent = '아이디 생성 중…';
           try {
             explicitAuthAction = true;
             await firebase.auth().createUserWithEmailAndPassword(idToAuthEmail(id), toAuthPassword(pw));
+            signupForm.reset();
+            ['auth-signup-pw', 'auth-signup-pw2'].forEach(pid => {
+              const el = document.getElementById(pid);
+              if (el) el.type = 'password';
+            });
           } catch (err) {
             explicitAuthAction = false;
             showLoginErr(friendlyAuthError(err));
@@ -16645,17 +16682,78 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           }
         });
 
+
+        // Live inline error hints (immediately explain Korean/whitespace mistakes!) & Password eye-icon toggles
+        const EYE_OPEN = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+        const EYE_OFF = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+        document.querySelectorAll('[data-pw-toggle]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(btn.dataset.pwToggle);
+            if (!target) return;
+            const reveal = target.type === 'password';
+            target.type = reveal ? 'text' : 'password';
+            btn.innerHTML = reveal ? EYE_OFF : EYE_OPEN;
+            btn.setAttribute('aria-pressed', String(reveal));
+            btn.setAttribute('aria-label', reveal ? '비밀번호 숨기기' : '비밀번호 표시');
+            btn.title = reveal ? '비밀번호 숨기기' : '비밀번호 표시';
+          });
+        });
+
+        const bindLiveAuthHint = (elId, validator, errBox) => {
+          const el = document.getElementById(elId);
+          if (!el || !errBox) return;
+          el.addEventListener('input', () => {
+            const val = el.value || '';
+            if (!val) { errBox.classList.add('hidden'); return; }
+            const msg = validator(val);
+            if (msg) {
+              errBox.textContent = msg;
+              errBox.classList.remove('hidden');
+            } else {
+              errBox.classList.add('hidden');
+            }
+          });
+        };
+        const authErrBox = document.getElementById('auth-error-msg');
+        const migErrBox = document.getElementById('migrate-error-msg');
+        bindLiveAuthHint('auth-login-id', validateLoginId, authErrBox);
+        bindLiveAuthHint('auth-login-pw', validateLoginPassword, authErrBox);
+        bindLiveAuthHint('auth-signup-id', validateLoginId, authErrBox);
+        bindLiveAuthHint('auth-signup-pw', validateLoginPassword, authErrBox);
+        const bindPwConfirmHint = (pw1Id, pw2Id, errBox) => {
+          const el1 = document.getElementById(pw1Id);
+          const el2 = document.getElementById(pw2Id);
+          if (!el1 || !el2 || !errBox) return;
+          const check = () => {
+            const v2 = el2.value || '';
+            if (!v2) { errBox.classList.add('hidden'); return; }
+            const pwErr = validateLoginPassword(v2);
+            if (pwErr) { errBox.textContent = pwErr; errBox.classList.remove('hidden'); return; }
+            if (el1.value !== v2) { errBox.textContent = '비밀번호 확인이 일치하지 않아요.'; errBox.classList.remove('hidden'); }
+            else { errBox.classList.add('hidden'); }
+          };
+          el2.addEventListener('input', check);
+          el1.addEventListener('input', () => { if (el2.value) check(); });
+        };
+        bindPwConfirmHint('auth-signup-pw', 'auth-signup-pw2', authErrBox);
+        bindLiveAuthHint('migrate-id-input', validateLoginId, migErrBox);
+        bindLiveAuthHint('migrate-pw-input', validateLoginPassword, migErrBox);
+        bindPwConfirmHint('migrate-pw-input', 'migrate-pw2-input', migErrBox);
+
         migrateForm?.addEventListener('submit', async e => {
           e.preventDefault();
           const user = currentAuthUser;
           if (!user || document.getElementById('btn-migrate-submit').disabled) return;
-          const id = normalizeLoginId(document.getElementById('migrate-id-input')?.value);
+          const rawId = document.getElementById('migrate-id-input')?.value || '';
           const pw = document.getElementById('migrate-pw-input')?.value || '';
           const pw2 = document.getElementById('migrate-pw2-input')?.value || '';
           const showMErr = msg => { if (mErrEl) { mErrEl.textContent = msg; mErrEl.classList.remove('hidden'); } };
-          if (!isValidLoginId(id)) { showMErr('아이디는 영문 소문자·숫자·밑줄(_) 3~20자로 입력해 주세요.'); return; }
-          if (pw.length < 4) { showMErr('비밀번호는 4자 이상으로 설정해 주세요.'); return; }
+          const idErr = validateLoginId(rawId);
+          if (idErr) { showMErr(idErr); return; }
+          const pwErr = validateLoginPassword(pw);
+          if (pwErr) { showMErr(pwErr); return; }
           if (pw !== pw2) { showMErr('비밀번호 확인이 일치하지 않아요.'); return; }
+          const id = normalizeLoginId(rawId);
           if (mErrEl) mErrEl.classList.add('hidden');
           const btn = document.getElementById('btn-migrate-submit');
           btn.disabled = true;
