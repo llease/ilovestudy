@@ -4079,21 +4079,22 @@
       82%{transform:rotate(calc(2deg * var(--swing-dir, 1)))}
       100%{transform:rotate(0deg)}
     }
-    /* Organic bumpy localized-brush SVG snowdrifts (~60s slow accumulation) */
-    .xmas-snow-host { position:relative; }
+    /* Organic bumpy localized-brush SVG snowdrifts (~60s slow accumulation, seated cleanly on outer top edge) */
+    .xmas-snow-host { position:relative; overflow:visible !important; }
     .xmas-snow-cap {
       display:none; pointer-events:none; position:absolute;
-      top:-11px; left:4px; right:4px; height:18px; z-index:4;
+      top:-15px; left:12px; right:12px; height:18px; z-index:5;
       overflow:visible;
     }
     body[data-christmas] .xmas-snow-cap { display:block; }
     .xmas-snow-cap.is-btn-cap {
-      top:-8px; left:2px; right:2px; height:14px;
+      top:-12px; left:10px; right:10px; height:14px; z-index:6;
     }
-    #home-top-banners { position:relative; }
+    #home-top-banners { position:relative; overflow:visible; }
+    #winter-strip { overflow:visible; padding-top:4px; }
     #winter-strip button { position:relative; overflow:visible !important; }
     .xmas-snow-cap.is-banner-cap {
-      top:-11px; left:18px; right:18px; height:18px; z-index:8;
+      top:-15px; left:22px; right:22px; height:18px; z-index:8;
     }
     .xmas-snow-cap svg {
       width:100%; height:100%; display:block; overflow:visible;
@@ -4493,41 +4494,51 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
 }
 </style>
 <style id="xmas-opening-style">
-#xmas-opening{position:fixed;inset:0;margin:0;padding:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;overflow:hidden;background:radial-gradient(ellipse at 50% 24%,#142838 0%,#0b1524 54%,#060b14 100%);color:#fff8ec;isolation:isolate;user-select:none;-webkit-user-select:none;opacity:1;transition:opacity 1.05s cubic-bezier(.4,0,.2,1),transform 1.05s cubic-bezier(.4,0,.2,1)}
-#xmas-opening.is-exiting{opacity:0;transform:scale(1.03)}
-#xmas-opening::backdrop{background:#060b14}
-#xmas-opening .xo-aurora{position:absolute;inset:-18% -12% 28%;pointer-events:none;background:radial-gradient(ellipse 64% 48% at 28% 36%,rgba(52,211,153,.24) 0%,transparent 70%),radial-gradient(ellipse 58% 42% at 72% 30%,rgba(251,191,36,.18) 0%,transparent 68%),radial-gradient(ellipse 46% 36% at 52% 46%,rgba(248,113,113,.14) 0%,transparent 72%);filter:blur(34px);animation:xo-aurora-drift 7.5s ease-in-out both}
+#xmas-opening{position:fixed;inset:0;margin:0;padding:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;overflow:hidden;background:radial-gradient(ellipse at 50% 22%,#173245 0%,#0c192b 50%,#050a13 100%);color:#fff8ec;isolation:isolate;user-select:none;-webkit-user-select:none;opacity:1;transition:opacity 1.1s cubic-bezier(.4,0,.2,1),transform 1.1s cubic-bezier(.4,0,.2,1),filter 1.1s ease}
+#xmas-opening.is-exiting{opacity:0;transform:scale(1.035);filter:brightness(1.18)}
+#xmas-opening::backdrop{background:#050a13}
+#xmas-opening .xo-aurora{position:absolute;inset:-22% -14% 24%;pointer-events:none;background:radial-gradient(ellipse 66% 48% at 24% 34%,rgba(52,211,153,.28) 0%,transparent 70%),radial-gradient(ellipse 56% 44% at 74% 28%,rgba(251,191,36,.22) 0%,transparent 68%),radial-gradient(ellipse 48% 38% at 50% 48%,rgba(244,63,94,.16) 0%,transparent 72%);filter:blur(36px);animation:xo-aurora-drift 8.2s ease-in-out both}
 #xmas-opening .xo-stars{position:absolute;inset:0;pointer-events:none}
-#xmas-opening .xo-stars i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:#fff7dc;box-shadow:0 0 8px rgba(255,244,200,.85);opacity:0;animation:xo-star-twinkle 2.6s var(--d) ease-in-out infinite}
-#xmas-opening .xo-moon{position:absolute;right:15%;top:15%;width:clamp(46px,7vw,78px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffdf4 0%,#ffe7b0 66%,#f3c874 100%);box-shadow:0 0 60px 18px rgba(255,228,158,.26),0 0 120px 36px rgba(255,214,130,.12);animation:xo-fade-in 1.4s .15s both}
-#xmas-opening .xo-comet{position:absolute;left:-14%;top:16%;width:clamp(120px,22vw,240px);height:2px;background:linear-gradient(90deg,transparent 0%,rgba(255,244,200,.35) 55%,#fffdf2 100%);border-radius:999px;transform:rotate(9deg);filter:drop-shadow(0 0 6px #ffe7a3);opacity:0;animation:xo-comet-fly 2.1s .35s cubic-bezier(.22,.61,.36,1) both}
-#xmas-opening .xo-comet::after{content:'';position:absolute;right:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fffdf4;box-shadow:0 0 14px 4px #ffe394}
-#xmas-opening .xo-sleigh{position:absolute;left:-180px;top:20%;width:clamp(115px,15vw,165px);height:auto;opacity:0;filter:drop-shadow(0 0 12px rgba(255,222,140,.42));animation:xo-sleigh-glide 4.4s 1.15s cubic-bezier(.32,.08,.28,1) both}
-#xmas-opening .xo-village{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:max(104%,780px);height:auto;max-height:36vh;opacity:0;animation:xo-village-rise 1.6s .35s cubic-bezier(.22,1,.36,1) both}
-#xmas-opening .xo-village .cabin-window{animation:window-on 1.6s 1.1s both}
+#xmas-opening .xo-stars i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:#fff8e1;box-shadow:0 0 9px rgba(255,244,200,.9);opacity:0;animation:xo-star-twinkle 2.4s var(--d) ease-in-out infinite}
+#xmas-opening .xo-lights{position:absolute;top:0;left:4%;right:4%;height:34px;display:flex;justify-content:space-between;pointer-events:none;z-index:4}
+#xmas-opening .xo-lights::before{content:'';position:absolute;inset:-64px -2% 16px;border-bottom:1.5px solid rgba(148,184,168,.55);border-radius:50%}
+#xmas-opening .xo-lights i{position:relative;align-self:flex-end;margin-bottom:var(--lift,2px);width:9px;height:14px;border-radius:4px 4px 60% 60%;background:var(--c);color:var(--c);opacity:.18;animation:xo-bulb-on .55s calc(.45s + var(--n)*.16s) cubic-bezier(.22,1,.36,1) both}
+#xmas-opening .xo-lights i::before{content:'';position:absolute;left:2.5px;top:-9px;width:4px;height:9px;background:#4b5e58;border-radius:1px}
+#xmas-opening .xo-moon{position:absolute;right:14%;top:15%;width:clamp(50px,7.5vw,84px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffef7 0%,#ffe9b5 64%,#efc168 100%);box-shadow:0 0 65px 20px rgba(255,228,158,.28),0 0 130px 44px rgba(255,214,130,.14);animation:xo-fade-in 1.4s .15s both}
+#xmas-opening .xo-comet{position:absolute;left:-14%;top:15%;width:clamp(130px,24vw,260px);height:2px;background:linear-gradient(90deg,transparent 0%,rgba(255,244,200,.42) 55%,#fffdf2 100%);border-radius:999px;transform:rotate(9deg);filter:drop-shadow(0 0 7px #ffe7a3);opacity:0;animation:xo-comet-fly 2.0s .35s cubic-bezier(.22,.61,.36,1) both}
+#xmas-opening .xo-comet.is-second{top:26%;width:clamp(90px,16vw,180px);transform:rotate(6deg);animation:xo-comet-fly 1.85s 2.2s cubic-bezier(.22,.61,.36,1) both}
+#xmas-opening .xo-comet::after{content:'';position:absolute;right:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fffdf4;box-shadow:0 0 16px 5px #ffe394}
+#xmas-opening .xo-sleigh{position:absolute;left:-190px;top:19%;width:clamp(124px,16vw,176px);height:auto;opacity:0;filter:drop-shadow(0 0 14px rgba(255,222,140,.48));animation:xo-sleigh-glide 4.6s 1.0s cubic-bezier(.32,.08,.28,1) both}
+#xmas-opening .xo-village{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:max(106%,800px);height:auto;max-height:36vh;opacity:0;animation:xo-village-rise 1.6s .35s cubic-bezier(.22,1,.36,1) both}
+#xmas-opening .xo-village .cabin-window{animation:window-on 1.5s 1.05s both}
 #xmas-opening .xo-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-#xmas-opening .xo-snow i{position:absolute;left:var(--x);top:-8px;width:var(--size);height:var(--size);border-radius:50%;background:#fff;opacity:.78;animation:timer-flake var(--d) var(--t) linear infinite}
-#xmas-opening .xo-snow i:nth-child(3n){filter:blur(1.1px);opacity:.48}
-#xmas-opening .xo-center{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px 8vh;box-sizing:border-box}
-#xmas-opening .xo-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:rgba(255,248,232,.1);border:1px solid rgba(255,232,175,.28);color:#ffe8b3;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;backdrop-filter:blur(6px);opacity:0;animation:xo-up .85s 1.45s cubic-bezier(.22,1,.36,1) both}
-#xmas-opening .xo-logo{margin-top:16px;display:inline-flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.06em;font-size:clamp(22px,3.6vw,38px);color:#fffdf8;text-shadow:0 6px 26px rgba(255,214,128,.28);opacity:0;animation:xo-up .95s 1.85s cubic-bezier(.22,1,.36,1) both}
-#xmas-opening .xo-logo .study-logo{width:46px;height:46px;filter:drop-shadow(0 0 18px rgba(255,222,138,.42))}
-#xmas-opening .xo-title{margin:16px 0 0;font-weight:800;font-size:clamp(20px,3.2vw,34px);letter-spacing:-.02em;color:#fff8eb;text-shadow:0 4px 20px rgba(0,0,0,.45);opacity:0;animation:xo-up .95s 2.35s cubic-bezier(.22,1,.36,1) both}
-#xmas-opening .xo-sub{margin:8px 0 0;font-weight:500;font-size:clamp(13.5px,1.9vw,18px);color:rgba(241,245,249,.82);opacity:0;animation:xo-up .95s 2.85s cubic-bezier(.22,1,.36,1) both}
+#xmas-opening .xo-snow i{position:absolute;left:var(--x);top:-10px;width:var(--size);height:var(--size);border-radius:50%;background:#fff;opacity:var(--op,.75);animation:timer-flake var(--d) var(--t) linear infinite}
+#xmas-opening .xo-snow i.is-bokeh{filter:blur(2px);opacity:.32}
+#xmas-opening .xo-center{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px 9vh;box-sizing:border-box}
+#xmas-opening .xo-flare{position:absolute;width:clamp(220px,38vw,380px);height:clamp(220px,38vw,380px);border-radius:50%;background:radial-gradient(circle,rgba(255,232,168,.26) 0%,rgba(251,191,36,.08) 42%,transparent 70%);pointer-events:none;opacity:0;animation:xo-flare-bloom 2.6s 1.55s ease-out both}
+#xmas-opening .xo-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 15px;border-radius:999px;background:rgba(255,248,232,.11);border:1px solid rgba(255,232,175,.32);color:#ffeab8;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.22);opacity:0;animation:xo-up .85s 1.35s cubic-bezier(.22,1,.36,1) both}
+#xmas-opening .xo-logo{margin-top:18px;display:inline-flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.06em;font-size:clamp(23px,3.8vw,40px);color:#fffdf8;text-shadow:0 6px 28px rgba(255,214,128,.36);opacity:0;animation:xo-up .95s 1.75s cubic-bezier(.22,1,.36,1) both}
+#xmas-opening .xo-logo .study-logo{width:48px;height:48px;filter:drop-shadow(0 0 20px rgba(255,222,138,.5))}
+#xmas-opening .xo-divider{margin-top:18px;width:54px;height:1.5px;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(255,228,160,.85),transparent);opacity:0;animation:xo-divider-grow .8s 2.1s ease-out both}
+#xmas-opening .xo-title{margin:16px 0 0;font-weight:800;font-size:clamp(20px,3.3vw,35px);letter-spacing:-.02em;color:#fff8eb;text-shadow:0 4px 22px rgba(0,0,0,.48);opacity:0;animation:xo-up .95s 2.3s cubic-bezier(.22,1,.36,1) both}
+#xmas-opening .xo-sub{margin:9px 0 0;font-weight:500;font-size:clamp(13.5px,1.9vw,18px);color:rgba(241,245,249,.86);opacity:0;animation:xo-up .95s 2.85s cubic-bezier(.22,1,.36,1) both}
 #xmas-opening .xo-controls{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));z-index:6}
 #xmas-opening .xo-controls button{width:34px;height:34px;padding:0;display:grid;place-items:center;border-radius:50%;background:rgba(15,23,42,.56);color:#fff;border:1px solid rgba(255,255,255,.28);cursor:pointer;backdrop-filter:blur(6px);transition:background .15s,transform .15s}
 #xmas-opening .xo-controls button:hover{background:rgba(15,23,42,.88);transform:scale(1.07)}
 #xmas-opening .xo-controls button svg{width:15px;height:15px;display:block}
 @keyframes xo-fade-in{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
-@keyframes xo-aurora-drift{0%{opacity:0;transform:translate3d(-3%,2%,0) scale(1.04)}25%{opacity:1}100%{opacity:.92;transform:translate3d(4%,-2%,0) scale(1.1)}}
-@keyframes xo-star-twinkle{0%,100%{opacity:.18;transform:scale(.78)}50%{opacity:1;transform:scale(1.18)}}
-@keyframes xo-comet-fly{0%{opacity:0;transform:translate3d(0,0,0) rotate(9deg)}16%{opacity:1}82%{opacity:.9}100%{opacity:0;transform:translate3d(125vw,16vh,0) rotate(9deg)}}
-@keyframes xo-sleigh-glide{0%{opacity:0;transform:translate3d(0,22px,0) rotate(-6deg) scale(.9)}14%{opacity:.96}85%{opacity:.92}100%{opacity:0;transform:translate3d(calc(100vw + 340px),-58px,0) rotate(-3deg) scale(1.04)}}
-@keyframes xo-village-rise{from{opacity:0;transform:translateX(-50%) translateY(22px)}to{opacity:.92;transform:translateX(-50%) translateY(0)}}
+@keyframes xo-bulb-on{0%{opacity:.18;filter:brightness(.5)}60%{opacity:1;filter:brightness(1.25);box-shadow:0 0 18px 3px currentColor}100%{opacity:.95;filter:brightness(1);box-shadow:0 0 13px 2px currentColor}}
+@keyframes xo-aurora-drift{0%{opacity:0;transform:translate3d(-3%,2%,0) scale(1.04)}25%{opacity:1}100%{opacity:.94;transform:translate3d(4%,-2%,0) scale(1.12)}}
+@keyframes xo-star-twinkle{0%,100%{opacity:.16;transform:scale(.76)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes xo-comet-fly{0%{opacity:0;transform:translate3d(0,0,0) rotate(9deg)}16%{opacity:1}82%{opacity:.92}100%{opacity:0;transform:translate3d(125vw,16vh,0) rotate(9deg)}}
+@keyframes xo-sleigh-glide{0%{opacity:0;transform:translate3d(0,24px,0) rotate(-6deg) scale(.88)}14%{opacity:.98}85%{opacity:.94}100%{opacity:0;transform:translate3d(calc(100vw + 360px),-62px,0) rotate(-3deg) scale(1.05)}}
+@keyframes xo-village-rise{from{opacity:0;transform:translateX(-50%) translateY(24px)}to{opacity:.94;transform:translateX(-50%) translateY(0)}}
+@keyframes xo-flare-bloom{0%{opacity:0;transform:scale(.55)}45%{opacity:1;transform:scale(1.05)}100%{opacity:.42;transform:scale(1.25)}}
+@keyframes xo-divider-grow{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:scaleX(1)}}
 @keyframes xo-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){
-  #xmas-opening .xo-aurora,#xmas-opening .xo-stars i,#xmas-opening .xo-comet,#xmas-opening .xo-sleigh,#xmas-opening .xo-snow i{animation:none !important}
-  #xmas-opening .xo-badge,#xmas-opening .xo-logo,#xmas-opening .xo-title,#xmas-opening .xo-sub,#xmas-opening .xo-village{animation:none !important;opacity:1;transform:none}
+  #xmas-opening .xo-aurora,#xmas-opening .xo-stars i,#xmas-opening .xo-comet,#xmas-opening .xo-sleigh,#xmas-opening .xo-snow i,#xmas-opening .xo-lights i,#xmas-opening .xo-flare{animation:none !important}
+  #xmas-opening .xo-badge,#xmas-opening .xo-logo,#xmas-opening .xo-divider,#xmas-opening .xo-title,#xmas-opening .xo-sub,#xmas-opening .xo-village{animation:none !important;opacity:1;transform:none}
 }
 </style>
 </head>
@@ -6598,15 +6609,19 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
 <path style="filter:brightness(var(--nose-light,1))" fill="url(#rednose)" d="M109 159q0-22 41-22t41 22q0 20-41 28-41-8-41-28"/><ellipse cx="137" cy="148" rx="11" ry="3.5" fill="#ffd2bc" opacity=".85" transform="rotate(-12 137 148)"/></symbol><symbol id="winter-town" viewBox="0 0 900 220"><path fill="#566e82" d="M0 160Q200 74 383 133T900 96v124H0Z"/><g transform="translate(8 95) scale(0.86)"><path fill="#334958" d="M15 62l57-44 56 46v74H15z"/><path fill="#374451" d="M94 25V5h13v39"/><path fill="#d6e1e1" d="M2 64 71 9l69 53-9 7-60-44-61 47z"/><g fill="#efba6f" class="cabin-window"><path d="M37 79h21v29H37zm45 0h21v29H82z"/></g><path stroke="#394957" stroke-width="3" d="M47 79v29m-11-15h23m33-14v29m-12-15h24"/></g><g transform="translate(151 117) scale(0.68)"><path fill="#334958" d="M15 62l57-44 56 46v74H15z"/><path fill="#374451" d="M94 25V5h13v39"/><path fill="#d6e1e1" d="M2 64 71 9l69 53-9 7-60-44-61 47z"/><g fill="#efba6f" class="cabin-window"><path d="M37 79h21v29H37zm45 0h21v29H82z"/></g><path stroke="#394957" stroke-width="3" d="M47 79v29m-11-15h23m33-14v29m-12-15h24"/></g><g transform="translate(274 59) scale(1.13)"><path fill="#334958" d="M15 62l57-44 56 46v74H15z"/><path fill="#374451" d="M94 25V5h13v39"/><path fill="#d6e1e1" d="M2 64 71 9l69 53-9 7-60-44-61 47z"/><g fill="#efba6f" class="cabin-window"><path d="M37 79h21v29H37zm45 0h21v29H82z"/></g><path stroke="#394957" stroke-width="3" d="M47 79v29m-11-15h23m33-14v29m-12-15h24"/></g><g transform="translate(449 128) scale(0.54)"><path fill="#334958" d="M15 62l57-44 56 46v74H15z"/><path fill="#374451" d="M94 25V5h13v39"/><path fill="#d6e1e1" d="M2 64 71 9l69 53-9 7-60-44-61 47z"/><g fill="#efba6f" class="cabin-window"><path d="M37 79h21v29H37zm45 0h21v29H82z"/></g><path stroke="#394957" stroke-width="3" d="M47 79v29m-11-15h23m33-14v29m-12-15h24"/></g><g transform="translate(578 92) scale(0.85)"><path fill="#334958" d="M15 62l57-44 56 46v74H15z"/><path fill="#374451" d="M94 25V5h13v39"/><path fill="#d6e1e1" d="M2 64 71 9l69 53-9 7-60-44-61 47z"/><g fill="#efba6f" class="cabin-window"><path d="M37 79h21v29H37zm45 0h21v29H82z"/></g><path stroke="#394957" stroke-width="3" d="M47 79v29m-11-15h23m33-14v29m-12-15h24"/></g><g transform="translate(754 73) scale(1.05)"><path fill="#334958" d="M15 62l57-44 56 46v74H15z"/><path fill="#374451" d="M94 25V5h13v39"/><path fill="#d6e1e1" d="M2 64 71 9l69 53-9 7-60-44-61 47z"/><g fill="#efba6f" class="cabin-window"><path d="M37 79h21v29H37zm45 0h21v29H82z"/></g><path stroke="#394957" stroke-width="3" d="M47 79v29m-11-15h23m33-14v29m-12-15h24"/></g><path fill="#a7bcc5" d="M0 199q143-36 297-4t298-1 305-6v32H0Z"/></symbol></defs></svg>
 <dialog id="xmas-opening" aria-label="크리스마스 시즌 오프닝">
   <div class="xo-aurora" aria-hidden="true"></div>
-  <div class="xo-stars" aria-hidden="true"><i style="--x:9%;--y:7%;--s:2px;--d:0.00s"></i><i style="--x:32%;--y:26%;--s:3px;--d:0.27s"></i><i style="--x:55%;--y:45%;--s:4px;--d:0.54s"></i><i style="--x:78%;--y:2%;--s:2px;--d:0.81s"></i><i style="--x:7%;--y:21%;--s:3px;--d:1.08s"></i><i style="--x:30%;--y:40%;--s:4px;--d:1.35s"></i><i style="--x:53%;--y:59%;--s:2px;--d:1.62s"></i><i style="--x:76%;--y:16%;--s:3px;--d:1.89s"></i><i style="--x:5%;--y:35%;--s:4px;--d:2.16s"></i><i style="--x:28%;--y:54%;--s:2px;--d:0.03s"></i><i style="--x:51%;--y:11%;--s:3px;--d:0.30s"></i><i style="--x:74%;--y:30%;--s:4px;--d:0.57s"></i><i style="--x:3%;--y:49%;--s:2px;--d:0.84s"></i><i style="--x:26%;--y:6%;--s:3px;--d:1.11s"></i><i style="--x:49%;--y:25%;--s:4px;--d:1.38s"></i><i style="--x:72%;--y:44%;--s:2px;--d:1.65s"></i><i style="--x:1%;--y:1%;--s:3px;--d:1.92s"></i><i style="--x:24%;--y:20%;--s:4px;--d:2.19s"></i><i style="--x:47%;--y:39%;--s:2px;--d:0.06s"></i><i style="--x:70%;--y:58%;--s:3px;--d:0.33s"></i><i style="--x:93%;--y:15%;--s:4px;--d:0.60s"></i><i style="--x:22%;--y:34%;--s:2px;--d:0.87s"></i><i style="--x:45%;--y:53%;--s:3px;--d:1.14s"></i><i style="--x:68%;--y:10%;--s:4px;--d:1.41s"></i><i style="--x:91%;--y:29%;--s:2px;--d:1.68s"></i><i style="--x:20%;--y:48%;--s:3px;--d:1.95s"></i><i style="--x:43%;--y:5%;--s:4px;--d:2.22s"></i><i style="--x:66%;--y:24%;--s:2px;--d:0.09s"></i></div>
+  <div class="xo-stars" aria-hidden="true"><i style="--x:9%;--y:7%;--s:2px;--d:0.00s"></i><i style="--x:32%;--y:26%;--s:3px;--d:0.27s"></i><i style="--x:55%;--y:45%;--s:4px;--d:0.54s"></i><i style="--x:78%;--y:2%;--s:2px;--d:0.81s"></i><i style="--x:7%;--y:21%;--s:3px;--d:1.08s"></i><i style="--x:30%;--y:40%;--s:4px;--d:1.35s"></i><i style="--x:53%;--y:59%;--s:2px;--d:1.62s"></i><i style="--x:76%;--y:16%;--s:3px;--d:1.89s"></i><i style="--x:5%;--y:35%;--s:4px;--d:2.16s"></i><i style="--x:28%;--y:54%;--s:2px;--d:0.03s"></i><i style="--x:51%;--y:11%;--s:3px;--d:0.30s"></i><i style="--x:74%;--y:30%;--s:4px;--d:0.57s"></i><i style="--x:3%;--y:49%;--s:2px;--d:0.84s"></i><i style="--x:26%;--y:6%;--s:3px;--d:1.11s"></i><i style="--x:49%;--y:25%;--s:4px;--d:1.38s"></i><i style="--x:72%;--y:44%;--s:2px;--d:1.65s"></i><i style="--x:1%;--y:1%;--s:3px;--d:1.92s"></i><i style="--x:24%;--y:20%;--s:4px;--d:2.19s"></i><i style="--x:47%;--y:39%;--s:2px;--d:0.06s"></i><i style="--x:70%;--y:58%;--s:3px;--d:0.33s"></i><i style="--x:93%;--y:15%;--s:4px;--d:0.60s"></i><i style="--x:22%;--y:34%;--s:2px;--d:0.87s"></i><i style="--x:45%;--y:53%;--s:3px;--d:1.14s"></i><i style="--x:68%;--y:10%;--s:4px;--d:1.41s"></i><i style="--x:91%;--y:29%;--s:2px;--d:1.68s"></i><i style="--x:20%;--y:48%;--s:3px;--d:1.95s"></i><i style="--x:43%;--y:5%;--s:4px;--d:2.22s"></i><i style="--x:66%;--y:24%;--s:2px;--d:0.09s"></i><i style="--x:89%;--y:43%;--s:3px;--d:0.36s"></i><i style="--x:18%;--y:0%;--s:4px;--d:0.63s"></i><i style="--x:41%;--y:19%;--s:2px;--d:0.90s"></i><i style="--x:64%;--y:38%;--s:3px;--d:1.17s"></i></div>
+  <div class="xo-lights" aria-hidden="true"><i style="--n:0;--c:#f87171;--lift:16px"></i><i style="--n:1;--c:#fbbf24;--lift:10px"></i><i style="--n:2;--c:#34d399;--lift:5px"></i><i style="--n:3;--c:#fde68a;--lift:2px"></i><i style="--n:4;--c:#fb7185;--lift:0px"></i><i style="--n:5;--c:#60a5fa;--lift:0px"></i><i style="--n:6;--c:#fbbf24;--lift:2px"></i><i style="--n:7;--c:#34d399;--lift:5px"></i><i style="--n:8;--c:#f87171;--lift:10px"></i><i style="--n:9;--c:#fde68a;--lift:16px"></i></div>
   <div class="xo-moon" aria-hidden="true"></div>
   <div class="xo-comet" aria-hidden="true"></div>
+  <div class="xo-comet is-second" aria-hidden="true"></div>
   <svg class="xo-sleigh" viewBox="0 0 150 53" aria-hidden="true"><use href="#noel-sleigh"/></svg>
   <svg class="xo-village" viewBox="0 0 900 220" aria-hidden="true"><use href="#winter-town"/></svg>
-  <div class="xo-snow" aria-hidden="true"><i style="--x:5%;--d:6s;--t:-0.0s;--size:2px"></i><i style="--x:22%;--d:7s;--t:-1.7s;--size:3px"></i><i style="--x:39%;--d:8s;--t:-3.4s;--size:4px"></i><i style="--x:56%;--d:9s;--t:-5.1s;--size:2px"></i><i style="--x:73%;--d:10s;--t:-6.8s;--size:3px"></i><i style="--x:90%;--d:6s;--t:-8.5s;--size:4px"></i><i style="--x:9%;--d:7s;--t:-10.2s;--size:2px"></i><i style="--x:26%;--d:8s;--t:-11.9s;--size:3px"></i><i style="--x:43%;--d:9s;--t:-13.6s;--size:4px"></i><i style="--x:60%;--d:10s;--t:-15.3s;--size:2px"></i><i style="--x:77%;--d:6s;--t:-17.0s;--size:3px"></i><i style="--x:94%;--d:7s;--t:-18.7s;--size:4px"></i><i style="--x:13%;--d:8s;--t:-20.4s;--size:2px"></i><i style="--x:30%;--d:9s;--t:-22.1s;--size:3px"></i><i style="--x:47%;--d:10s;--t:-23.8s;--size:4px"></i><i style="--x:64%;--d:6s;--t:-25.5s;--size:2px"></i><i style="--x:81%;--d:7s;--t:-27.2s;--size:3px"></i><i style="--x:0%;--d:8s;--t:-28.9s;--size:4px"></i><i style="--x:17%;--d:9s;--t:-30.6s;--size:2px"></i><i style="--x:34%;--d:10s;--t:-32.3s;--size:3px"></i><i style="--x:51%;--d:6s;--t:-34.0s;--size:4px"></i><i style="--x:68%;--d:7s;--t:-35.7s;--size:2px"></i><i style="--x:85%;--d:8s;--t:-37.4s;--size:3px"></i><i style="--x:4%;--d:9s;--t:-39.1s;--size:4px"></i><i style="--x:21%;--d:10s;--t:-40.8s;--size:2px"></i><i style="--x:38%;--d:6s;--t:-42.5s;--size:3px"></i></div>
+  <div class="xo-snow" aria-hidden="true"><i class="is-bokeh" style="--x:5%;--d:5.5s;--t:-0.0s;--size:6px;--op:0.42"></i><i class="" style="--x:22%;--d:6.5s;--t:-1.6s;--size:3px;--op:0.82"></i><i class="" style="--x:39%;--d:7.5s;--t:-3.2s;--size:4px;--op:0.82"></i><i class="" style="--x:56%;--d:8.5s;--t:-4.8s;--size:2px;--op:0.82"></i><i class="is-bokeh" style="--x:73%;--d:9.5s;--t:-6.4s;--size:6px;--op:0.42"></i><i class="" style="--x:90%;--d:10.5s;--t:-8.0s;--size:4px;--op:0.82"></i><i class="" style="--x:9%;--d:5.5s;--t:-9.6s;--size:2px;--op:0.82"></i><i class="" style="--x:26%;--d:6.5s;--t:-11.2s;--size:3px;--op:0.82"></i><i class="is-bokeh" style="--x:43%;--d:7.5s;--t:-12.8s;--size:6px;--op:0.42"></i><i class="" style="--x:60%;--d:8.5s;--t:-14.4s;--size:2px;--op:0.82"></i><i class="" style="--x:77%;--d:9.5s;--t:-16.0s;--size:3px;--op:0.82"></i><i class="" style="--x:94%;--d:10.5s;--t:-17.6s;--size:4px;--op:0.82"></i><i class="is-bokeh" style="--x:13%;--d:5.5s;--t:-19.2s;--size:6px;--op:0.42"></i><i class="" style="--x:30%;--d:6.5s;--t:-20.8s;--size:3px;--op:0.82"></i><i class="" style="--x:47%;--d:7.5s;--t:-22.4s;--size:4px;--op:0.82"></i><i class="" style="--x:64%;--d:8.5s;--t:-24.0s;--size:2px;--op:0.82"></i><i class="is-bokeh" style="--x:81%;--d:9.5s;--t:-25.6s;--size:6px;--op:0.42"></i><i class="" style="--x:0%;--d:10.5s;--t:-27.2s;--size:4px;--op:0.82"></i><i class="" style="--x:17%;--d:5.5s;--t:-28.8s;--size:2px;--op:0.82"></i><i class="" style="--x:34%;--d:6.5s;--t:-30.4s;--size:3px;--op:0.82"></i><i class="is-bokeh" style="--x:51%;--d:7.5s;--t:-32.0s;--size:6px;--op:0.42"></i><i class="" style="--x:68%;--d:8.5s;--t:-33.6s;--size:2px;--op:0.82"></i><i class="" style="--x:85%;--d:9.5s;--t:-35.2s;--size:3px;--op:0.82"></i><i class="" style="--x:4%;--d:10.5s;--t:-36.8s;--size:4px;--op:0.82"></i><i class="is-bokeh" style="--x:21%;--d:5.5s;--t:-38.4s;--size:6px;--op:0.42"></i><i class="" style="--x:38%;--d:6.5s;--t:-40.0s;--size:3px;--op:0.82"></i><i class="" style="--x:55%;--d:7.5s;--t:-41.6s;--size:4px;--op:0.82"></i><i class="" style="--x:72%;--d:8.5s;--t:-43.2s;--size:2px;--op:0.82"></i><i class="is-bokeh" style="--x:89%;--d:9.5s;--t:-44.8s;--size:6px;--op:0.42"></i><i class="" style="--x:8%;--d:10.5s;--t:-46.4s;--size:4px;--op:0.82"></i><i class="" style="--x:25%;--d:5.5s;--t:-48.0s;--size:2px;--op:0.82"></i><i class="" style="--x:42%;--d:6.5s;--t:-49.6s;--size:3px;--op:0.82"></i><i class="is-bokeh" style="--x:59%;--d:7.5s;--t:-51.2s;--size:6px;--op:0.42"></i><i class="" style="--x:76%;--d:8.5s;--t:-52.8s;--size:2px;--op:0.82"></i></div>
   <div class="xo-center">
+    <div class="xo-flare" aria-hidden="true"></div>
     <span class="xo-badge">WINTER EDITION 2026</span>
     <div class="xo-logo" id="xo-logo"></div>
+    <span class="xo-divider" aria-hidden="true"></span>
     <p class="xo-title" id="xo-title">곧 크리스마스가 다가와요</p>
     <p class="xo-sub" id="xo-sub">올 한 해의 마지막 페이지, 따뜻하게 채워봐요.</p>
   </div>
@@ -8115,6 +8130,8 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           }
           restoreFocusStateIfNeeded(found.id);
         } else if (dbLoadedOnce || !cloudConnected) {
+          if (focusInterval) closeFocusOverlay(true);
+          sessionClaimed = false;
           if (needsIdMigration(user) && !(shared.joinRequests || []).some(m => m.uid === user.uid)) {
             showSetup('이 Google 계정에서 기존 회원 기록을 찾지 못했어요. 다른 계정으로 로그인을 눌러 예전에 사용한 Google 계정을 선택해 주세요.', false);
             return;
@@ -8670,6 +8687,16 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
         saveSharedData();
       }
 
+      function isMemberWithdrawn(m) {
+        if (!m) return true;
+        if (m.status === 'withdrawn' || m.withdrawn) return true;
+        if (m.uid && typeof allPrivateData === 'object' && allPrivateData && allPrivateData[m.uid]?.status === 'withdrawn') return true;
+        return false;
+      }
+      function getActiveMembers() {
+        return (shared.members || []).filter(m => !isMemberWithdrawn(m));
+      }
+
       function deleteMember(memberId) {
         if (shared.members.length <= 1) { showToast('최소 1명은 남아 있어야 합니다.', 'warn'); return; }
         const target = shared.members.find(m => m.id === memberId);
@@ -8683,7 +8710,11 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
         `);
         document.getElementById('cancel-del-member').addEventListener('click', closeModal);
         document.getElementById('confirm-del-member').addEventListener('click', () => {
-          shared.members = shared.members.filter(m => m.id !== memberId);
+          const rmUid = target.uid || '';
+          shared.members = shared.members.filter(m => m.id !== memberId && (!rmUid || m.uid !== rmUid));
+          if (rmUid && Array.isArray(shared.joinRequests)) {
+            shared.joinRequests = shared.joinRequests.filter(r => r && r.uid !== rmUid);
+          }
           ['classes', 'manualExempt', 'customBadges', 'memberChallenges', 'challengeLpGranted', 'praises', 'directMessages', 'lpHistory', 'promoHistory', 'respectLpRewarded'].forEach(k => {
             if (shared[k]) delete shared[k][memberId];
           });
@@ -8691,8 +8722,30 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             if (shared[k]) Object.keys(shared[k]).forEach(d => { if (shared[k][d]) delete shared[k][d][memberId]; });
           });
           if (shared.photos) shared.photos = shared.photos.filter(p => p.memberId !== memberId);
-          if (prefs.currentUserId === memberId && shared.members.length) { prefs.currentUserId = shared.members[0].id; savePrefs(); }
-          saveSharedData(); closeModal(); showToast(`${target.name}님 삭제 완료`, 'info'); renderAll();
+          if (rmUid) {
+            const wAt = todayStr() + ' ' + getNowParts().hhmm;
+            if (typeof allPrivateData === 'object' && allPrivateData) {
+              allPrivateData[rmUid] = { ...(allPrivateData[rmUid] || {}), status: 'withdrawn', withdrawnAt: wAt, nickname: target.name || '' };
+            }
+            if (!filePreview && typeof firebase !== 'undefined' && firebase.apps?.length) {
+              try {
+                firebase.database().ref('privateData/' + rmUid).update({
+                  status: 'withdrawn',
+                  withdrawnAt: wAt,
+                  nickname: target.name || ''
+                }).catch(() => {});
+              } catch {}
+            }
+          }
+          if (prefs.currentUserId === memberId) {
+            prefs.inspectingMember = false;
+            const activeLeft = getActiveMembers();
+            const fallbackId = (prefs.adminOwnUserId && activeLeft.some(m => m.id === prefs.adminOwnUserId))
+              ? prefs.adminOwnUserId
+              : (activeLeft[0]?.id || '');
+            if (fallbackId) { prefs.currentUserId = fallbackId; savePrefs(); }
+          }
+          saveSharedData(); closeModal(); showToast(`${target.name}님 탈퇴(삭제) 완료`, 'info'); renderAll(); renderMembersTab(); if (prefs.activeTab === 'admin') renderAdminTab();
         });
       }
 
@@ -10998,9 +11051,10 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           di.value = studyDayKey();
           di.dataset.automaticDate = di.value;
         }
-        const td = di.value, fs = document.getElementById('admin-member-filter'), cf = fs.value || 'all';
-        fs.innerHTML = '<option value="all">전체 멤버</option>' + shared.members.map(m => `<option value="${m.id}" ${m.id === cf ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
-        const targets = cf === 'all' ? shared.members : shared.members.filter(m => m.id === cf);
+        const activeMembers = getActiveMembers();
+        const td = di.value, fs = document.getElementById('admin-member-filter'), cf = (fs.value && (fs.value === 'all' || activeMembers.some(m => m.id === fs.value))) ? fs.value : 'all';
+        fs.innerHTML = '<option value="all">전체 멤버</option>' + activeMembers.map(m => `<option value="${m.id}" ${m.id === cf ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
+        const targets = cf === 'all' ? activeMembers : activeMembers.filter(m => m.id === cf);
         let html = '<table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-100"><th class="p-2 text-left">멤버</th>' + STUDY_PERIODS.map(p => `<th class="p-2 text-center">${p.label.replace('(심야)', '')}</th>`).join('') + '</tr></thead><tbody>';
         targets.forEach(m => {
           html += `<tr class="border-b border-slate-100"><td class="p-1.5 text-xs font-bold whitespace-nowrap"><div class="flex items-center justify-between gap-1.5"><span class="text-xs font-bold">${escapeHtml(m.name)}${m.inStudy === false ? ' <span class="text-[10px] text-slate-400 font-normal">(미참여)</span>' : ''}</span><div class="flex gap-1">${shared.members.length > 1 ? `<button data-del-member="${m.id}" class="text-[10px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-600 border border-rose-200 font-semibold" title="멤버 탈퇴 및 기록 삭제 (영구 차단 아님)">탈퇴(삭제)</button>` : ''}</div></div></td>`;
@@ -11012,13 +11066,13 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
         });
         document.getElementById('admin-grid-wrap').innerHTML = html + '</tbody></table>';
 
-        const validMemberId = id => (id && shared.members.some(m => m.id === id)) ? id : ((shared.members[0] && shared.members[0].id) || '');
+        const validMemberId = id => (id && activeMembers.some(m => m.id === id)) ? id : ((activeMembers[0] && activeMembers[0].id) || '');
         const chMemSel = document.getElementById('admin-challenge-member');
         const curChMem = validMemberId(chMemSel.value);
-        const chMemSig = (shared.members || []).map(m => `${m.id}:${m.name || ''}`).join('|');
+        const chMemSig = activeMembers.map(m => `${m.id}:${m.name || ''}`).join('|');
         if (chMemSel.dataset.sig !== chMemSig) {
           chMemSel.dataset.sig = chMemSig;
-          chMemSel.innerHTML = (shared.members || []).map(m => `<option value="${m.id}" ${m.id === curChMem ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
+          chMemSel.innerHTML = activeMembers.map(m => `<option value="${m.id}" ${m.id === curChMem ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
           chMemSel.value = curChMem;
         }
         const memDone = (shared.memberChallenges && shared.memberChallenges[curChMem]) || [];
@@ -11065,17 +11119,17 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             sel.value = val;
           }
         };
-        const memSigBasic = (shared.members || []).map(m => `${m.id}:${m.name || ''}`).join('|');
-        const memSigMode = (shared.members || []).map(m => `${m.id}:${m.name || ''}:${getMemberMode(m)}`).join('|');
-        const memOptsHtml = (shared.members || []).map(m => `<option value="${m.id}">${escapeHtml(m.name)}</option>`).join('');
+        const memSigBasic = activeMembers.map(m => `${m.id}:${m.name || ''}`).join('|');
+        const memSigMode = activeMembers.map(m => `${m.id}:${m.name || ''}:${getMemberMode(m)}`).join('|');
+        const memOptsHtml = activeMembers.map(m => `<option value="${m.id}">${escapeHtml(m.name)}</option>`).join('');
 
         const impSel = document.getElementById('admin-impersonate-select');
-        const curImp = (impSel.value && shared.members.some(m => m.id === impSel.value)) ? impSel.value : validMemberId(prefs.currentUserId);
+        const curImp = (impSel.value && activeMembers.some(m => m.id === impSel.value)) ? impSel.value : validMemberId(prefs.currentUserId);
         syncSelectOpts(impSel, memSigBasic, memOptsHtml, curImp);
 
         const modeMemSel = document.getElementById('admin-mode-member');
         const curModeMem = validMemberId(modeMemSel.value);
-        syncSelectOpts(modeMemSel, memSigMode, (shared.members || []).map(m => `<option value="${m.id}">${escapeHtml(m.name)} (${getMemberMode(m) === 'strict' ? '울트라집중' : '자율'})</option>`).join(''), curModeMem);
+        syncSelectOpts(modeMemSel, memSigMode, activeMembers.map(m => `<option value="${m.id}">${escapeHtml(m.name)} (${getMemberMode(m) === 'strict' ? '울트라집중' : '자율'})</option>`).join(''), curModeMem);
 
         const stMemSel = document.getElementById('admin-study-member');
         const curStMem = validMemberId(stMemSel.value);
@@ -11126,7 +11180,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
 
         const dmTargetSel = document.getElementById('admin-dm-target');
         if (dmTargetSel) {
-          const recipients = (shared.members || []).filter(Boolean);
+          const recipients = activeMembers;
           const sig = recipients.map(m => `${m.id}:${m.name || ''}`).join('|');
           if (dmTargetSel.dataset.sig !== sig) {
             const prevDmT = dmTargetSel.value;
@@ -12496,6 +12550,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
                 <div class="flex flex-wrap gap-1">${allB.length ? allB.map(renderBadgePill).join('') : '<span class="text-slate-400">없음</span>'}</div>
               </div>
               ${(prefs.adminMode && isAdminUser() && (m.isFocusing || m.isFocusPaused)) ? `<div class="pt-1"><button type="button" id="modal-force-stop-btn" data-force-stop-timer="${escapeHtml(m.id)}" class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black"><svg class="comm-svg-ic-sm shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" stroke="none"/></svg><span>실행 중인 타이머 강제 종료</span></button></div>` : ''}
+              ${(prefs.adminMode && isAdminUser() && getActiveMembers().length > 1) ? `<div class="pt-1"><button type="button" id="modal-admin-del-member-btn" class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-black transition"><span>회원 탈퇴(삭제)</span></button></div>` : ''}
             </div>
           `);
           modalCleanupFn = stopSongPreview;
@@ -12513,6 +12568,10 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           document.getElementById('modal-force-stop-btn')?.addEventListener('click', () => {
             closeModal();
             forceStopMemberTimer(m.id);
+          });
+          document.getElementById('modal-admin-del-member-btn')?.addEventListener('click', () => {
+            closeModal();
+            deleteMember(m.id);
           });
         }
       }
@@ -15948,6 +16007,8 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
         const goalHours = document.getElementById('onboard-survey-goal-hours').value.trim();
         const agreed = document.getElementById('onboard-privacy-agree').checked;
         if (!nickname) { showToast('사용할 별명을 입력해 주세요.', 'warn'); return; }
+        const dupNick = getActiveMembers().some(m => m.uid !== user.uid && (m.name || '').trim().toLowerCase() === nickname.toLowerCase());
+        if (dupNick) { showToast('이미 사용 중인 별명이에요. 다른 별명을 입력해 주세요.', 'warn'); return; }
         if (!source || !feature || !goalHours) { showToast('간단한 가입 설문을 모두 작성해 주세요.', 'warn'); return; }
         const parsedGoalHours = Number(goalHours);
         if (!document.getElementById('onboard-survey-goal-hours').checkValidity() || !Number.isFinite(parsedGoalHours) || parsedGoalHours <= 0) { showToast('하루 목표 공부시간을 숫자로 입력해 주세요.', 'warn'); return; }
@@ -16270,6 +16331,9 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             if (Array.isArray(updated.photos)) {
               updated.photos = updated.photos.filter(p => p.memberId !== mid);
             }
+            if (uid && Array.isArray(updated.joinRequests)) {
+              updated.joinRequests = updated.joinRequests.filter(r => r && r.uid !== uid);
+            }
             if (uid) {
               const patch = {};
               for (const [path, value] of Object.entries(makeCloudPatch(snapshotSharedState(shared), snapshotSharedState(updated)))) {
@@ -16300,8 +16364,9 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
               try {
                 await user.delete();
               } catch {
-                showToast('스터디 탈퇴 처리는 끝났지만 로그인 계정 삭제는 확인하지 못했어요. 관리자에게 문의해 주세요.', 'warn');
-                await firebase.auth().signOut();
+                await firebase.auth().signOut().catch(() => {});
+                showToast('스터디 탈퇴가 완료되었습니다. (같은 아이디로 다시 로그인하면 재가입할 수 있어요.)', 'info');
+                showAuthOverlay('login');
                 return;
               }
             }
@@ -16541,7 +16606,11 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             await firebase.auth().signInWithEmailAndPassword(idToAuthEmail(id), toAuthPassword(pw));
           } catch (err) {
             explicitAuthAction = false;
-            showLoginErr(friendlyAuthError(err));
+            if (err && /email-already-in-use|EMAIL_EXISTS/.test(err.code || err.message || '')) {
+              showLoginErr('이미 등록된 아이디예요. 이전에 탈퇴한 아이디라면 로그인 탭에서 기존 비밀번호로 로그인해 재가입할 수 있어요.');
+            } else {
+              showLoginErr(friendlyAuthError(err));
+            }
           } finally {
             btn.disabled = false;
             btn.textContent = '로그인';
@@ -19515,6 +19584,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
         const eligibleNow=()=> !document.hidden && getMySocialUid()===uid && winterAccount() &&
           prefs.activeTab==='dashboard' && !document.querySelector('dialog[open]') && canShowGachaPopupNow();
         const legacySeen=filmWasSeen(key);
+        if (legacySeen) { seenFilms.add(key); return; }
         if (filePreview) {
           const playLocal=()=>{if (eligibleNow() && !filmWasSeen(key)) startChristmasOpening();};
           filmRequests.add(key);
@@ -19665,7 +19735,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
         seenFilms.add(key);
         try { localStorage.setItem(key, 'seen'); } catch {}
         playOpeningChime();
-        const totalMs = matchMedia('(prefers-reduced-motion: reduce)').matches ? 3200 : 5900;
+        const totalMs = matchMedia('(prefers-reduced-motion: reduce)').matches ? 3200 : 6300;
         xoTimers.push(setTimeout(finishChristmasOpening, totalMs));
       }
 
@@ -20172,7 +20242,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
         const rudolph = makeDeer(elRudolph, 46, 38, false);
         const buddy = makeDeer(elBuddy, 39, 32, true);
         const herd = [rudolph, buddy];
-        let initialized = false, lastTs = 0, lastDuoAt = 0;
+        let initialized = false, lastTs = 0, lastDuoAt = -12000;
 
         function getExactRect(node, isText) {
           if (!node) return null;
@@ -20370,8 +20440,11 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             return;
           }
 
-          // Same solid level & clear path -> trot or playful sprint!
-          if (Math.abs(dy) <= 16 && !pathHitsUI(d.x, tx, d.y, d.W, d.H, obstacles, ignoreSel)) {
+          // Only walk horizontally if BOTH current & target are on the solid floor OR on the exact same UI perch!
+          const floorYNow = br.height - d.H * 0.92 - 4;
+          const onFloor = Math.abs(d.y - floorYNow) <= 12 && Math.abs(ty - floorYNow) <= 12;
+          const samePerch = !!(ignoreSel && d.perchIgnoreSel && ignoreSel === d.perchIgnoreSel);
+          if ((onFloor || samePerch) && Math.abs(dy) <= 16 && !pathHitsUI(d.x, tx, d.y, d.W, d.H, obstacles, ignoreSel)) {
             const doRun = forceRun || (dist > 140 && Math.random() < 0.45);
             beginWalk(d, tx, ty, doRun ? speedPx * 2.1 : speedPx, doRun, onArrive);
             return;
@@ -20443,9 +20516,10 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             d.pendingJump = executeMove;
           };
 
-          // Approach closer if clear, otherwise leap cleanly right to the target!
+          // Approach closer ONLY when standing on the solid floor (never walk off an elevated perch into mid-air!)
           const stepX = tx - Math.sign(dx || 1) * 58;
-          if (dist > 88 && !pathHitsUI(d.x, stepX, d.y, d.W, d.H, obstacles, ignoreSel) && !overlapsUI(stepX, d.y, d.W, d.H, obstacles, ignoreSel)) {
+          const curOnFloor = Math.abs(d.y - floorYNow) <= 12;
+          if (curOnFloor && dist > 88 && !pathHitsUI(d.x, stepX, d.y, d.W, d.H, obstacles, ignoreSel) && !overlapsUI(stepX, d.y, d.W, d.H, obstacles, ignoreSel)) {
             const doRun = forceRun || (dist > 150 && Math.random() < 0.45);
             beginWalk(d, stepX, d.y, doRun ? speedPx * 1.9 : speedPx, doRun, launchHop);
           } else {
@@ -20465,17 +20539,14 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
 
         function findFriendSpotBeside(targetDeer, mover, br, obstacles) {
           const standY = targetDeer.y + (targetDeer.H - mover.H);
+          const ignoreSel = targetDeer.perchIgnoreSel || '';
           const prefSide = targetDeer.x > br.width * 0.48 ? -1 : 1;
           for (const side of [prefSide, -prefSide]) {
             const standX = targetDeer.x + side * (targetDeer.W + 2);
-            if (standX >= 6 && standX <= br.width - mover.W - 6 && !overlapsUI(standX, standY, mover.W, mover.H, obstacles, '')) {
-              return { x: standX, y: standY };
+            if (standX >= 6 && standX <= br.width - mover.W - 6 && !overlapsUI(standX, standY, mover.W, mover.H, obstacles, ignoreSel)) {
+              return { x: standX, y: standY, ignoreSel };
             }
           }
-          // Fallback: if Rudolph is on a high/tight spot, meet cleanly on the clear floor below!
-          const floorY = br.height - mover.H * 0.92 - 4;
-          const fx = Math.max(12, Math.min(br.width - mover.W - 12, targetDeer.x + prefSide * (targetDeer.W + 4)));
-          if (!overlapsUI(fx, floorY, mover.W, mover.H, obstacles, '')) return { x: fx, y: floorY };
           return null;
         }
 
@@ -20491,7 +20562,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
 
           lastDuoAt = now;
           partner.holdUntil = Math.max(partner.holdUntil, now + 5200);
-          moveToPerch(actor, spot.x, spot.y, 58, '', () => {
+          moveToPerch(actor, spot.x, spot.y, 58, spot.ignoreSel || '', () => { actor.perchIgnoreSel = spot.ignoreSel || '';
             actor.dir = partner.x >= actor.x ? 1 : -1;
             partner.dir = -actor.dir;
             setDeerPos(actor); setDeerPos(partner);
@@ -20529,7 +20600,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
 
           lastDuoAt = now;
           partner.holdUntil = Math.max(partner.holdUntil, now + 5400);
-          moveToPerch(actor, spot.x, spot.y, 62, '', () => {
+          moveToPerch(actor, spot.x, spot.y, 62, spot.ignoreSel || '', () => { actor.perchIgnoreSel = spot.ignoreSel || '';
             actor.dir = partner.x >= actor.x ? 1 : -1;
             setDeerPos(actor);
             actor.state = 'poke';
@@ -20666,7 +20737,8 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
               d.stateTime = 0;
               d.holdUntil = performance.now() + (d.state === 'sit' ? 7000 : 4200) + Math.random() * 4800;
             }
-          });
+            d.perchIgnoreSel = isBulb ? '' : (pick.ignoreSel || '');
+          }, false, isBulb);
         }
 
         function legWalkAngles(phase, isFront, amp = 1) {
@@ -20886,13 +20958,13 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             if (pR.length && pB.length) {
               const titlePerch = pR.find(p => p.id.startsWith('title-')) || pR[0];
               rudolph.x = titlePerch.x; rudolph.y = titlePerch.y;
-              rudolph.state = 'sit'; rudolph.lastPerchId = titlePerch.id;
+              rudolph.state = 'sit'; rudolph.lastPerchId = titlePerch.id; rudolph.perchIgnoreSel = titlePerch.ignoreSel || '';
               rudolph.holdUntil = now + 6500;
               const buddyPerch = pB.find(p => p.id.startsWith('focus-') && !isNearOther(buddy, p.x, p.y))
                 || pB.find(p => !isNearOther(buddy, p.x, p.y))
                 || pB[pB.length - 1];
               buddy.x = buddyPerch.x; buddy.y = buddyPerch.y;
-              buddy.dir = -1; buddy.state = 'stand'; buddy.lastPerchId = buddyPerch.id;
+              buddy.dir = -1; buddy.state = 'stand'; buddy.lastPerchId = buddyPerch.id; buddy.perchIgnoreSel = buddyPerch.ignoreSel || '';
               buddy.holdUntil = now + 3800;
               initialized = true;
               herd.forEach(setDeerPos);
@@ -21155,7 +21227,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             const t = i / (N - 1);
             const edgeTaper = Math.pow(Math.sin(Math.PI * t), 0.58);
             profile[i] = ((prev * 0.25 + raw[i] * 0.5 + next * 0.25)) * edgeTaper;
-            droop[i] = (0.5 + Math.random() * 1.9) * edgeTaper;
+            droop[i] = (isBtn ? (0.35 + Math.random() * 0.85) : (0.5 + Math.random() * 1.5)) * edgeTaper;
             rates[i] = 1 / (55 + Math.random() * 12);
           }
           return { N, bins, rates, profile, droop, clearedAt, isBtn, lastBrushAt: 0 };
@@ -21265,7 +21337,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             renderSnowPaths(cap, m);
             const puffCount = Math.max(3, Math.min(10, Math.round(removedTotal * 2.2)));
             const clampedX = Math.max(rect.left + 8, Math.min(rect.right - 8, clientX));
-            spawnSnowPuffs(host, clampedX, rect.top + 1, puffCount, vx * 0.22, vy * 0.14);
+            spawnSnowPuffs(host, clampedX, rect.top - 3, puffCount, vx * 0.22, vy * 0.14);
           }
         }
 
@@ -21313,7 +21385,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
                   ? activeBins[Math.floor(Math.random() * activeBins.length)]
                   : Math.floor(Math.random() * m.N);
                 const sx = r.left + (binIdx / (m.N - 1)) * r.width;
-                const sy = r.top + 1;
+                const sy = r.top - 3;
                 const perSpot = Math.max(1, Math.round(totalPuffs / spots));
                 spawnPhysicsSnow(sx, sy, impulseVx, impulseVy, perSpot);
               }
@@ -21334,8 +21406,8 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             if (!m) return;
             const inX = clientX >= r.left - 12 && clientX <= r.right + 12;
             const inY = m.isBtn
-              ? (clientY >= r.top - 16 && clientY <= r.bottom + 6)
-              : (clientY >= r.top - 20 && clientY <= r.top + 38);
+              ? (clientY >= r.top - 20 && clientY <= r.bottom + 4)
+              : (clientY >= r.top - 24 && clientY <= r.top + 32);
             if (inX && inY) {
               brushSnowAt(host, clientX, clientY, m.isBtn, vx, vy);
               brushed = true;
@@ -21367,8 +21439,8 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             if (didLocalBrush) return; // Keep localized touch strictly local!
             // Global shake requires an intentional fast swipe (> 1850 px/s) away from snow caps
             const speed = Math.hypot(vx, vy);
-            if (speed > 1150) {
-              const intensity = Math.min(1, (speed - 1150) / 2100);
+            if (speed > 720) {
+              const intensity = Math.min(1, (speed - 720) / 1900);
               const launchVx = Math.max(-340, Math.min(340, vx * 0.18));
               const launchVy = Math.max(-220, Math.min(120, vy * 0.14 - 30));
               shakeAllSnow(intensity, launchVx, launchVy);
@@ -21387,8 +21459,8 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             const dt = rawDt / 1000;
             const vScroll = (sy - lastScrollY) / dt;
             const absV = Math.abs(vScroll);
-            if (absV > 950) {
-              const intensity = Math.min(1, (absV - 950) / 2200);
+            if (absV > 580) {
+              const intensity = Math.min(1, (absV - 580) / 2100);
               const inertiaVy = Math.max(-200, Math.min(110, -Math.sign(vScroll) * (35 + intensity * 130)));
               shakeAllSnow(intensity, (Math.random() - 0.5) * 55, inertiaVy);
             }
@@ -21412,8 +21484,8 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             ax -= gravX; ay -= gravY; az -= gravZ;
           }
           const mag = Math.hypot(ax, ay, az);
-          if (mag > 7.4) {
-            const intensity = Math.min(1, (mag - 7.4) / 13.0);
+          if (mag > 5.5) {
+            const intensity = Math.min(1, (mag - 5.5) / 12.5);
             const launchVx = Math.max(-340, Math.min(340, -ax * 26));
             const launchVy = Math.max(-220, Math.min(120, ay * 18 - 40));
             shakeAllSnow(intensity, launchVx, launchVy);
@@ -21606,7 +21678,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
         if (teaser.textContent !== message) teaser.textContent = message;
         winterCountdown.dataset.arrived = String(christmasDay);
         seasonMail.hidden = !christmasDay || teaser.hidden;
-        if (countdownActive && me && prefs.activeTab === 'dashboard' && !seenFilms.has(filmKey()) && !document.querySelector('dialog[open]') && canShowGachaPopupNow()) seasonOnce();
+        if (countdownActive && me && prefs.activeTab === 'dashboard' && !filmWasSeen(filmKey()) && !document.querySelector('dialog[open]') && canShowGachaPopupNow()) seasonOnce();
         if (available && !filmRequests.has(filmKey()) && lastWinterPrompt !== uid + day && canShowGachaPopupNow() && !document.querySelector('dialog[open]')) {
           beginWinterVisit(me, day);
         }
@@ -22904,8 +22976,9 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
         const listEl = document.getElementById('admin-member-gifts-list');
         if (!memSel || !giftSel || !listEl) return;
 
-        const curMid = (memSel.value && (shared.members || []).some(m => m && m.id === memSel.value)) ? memSel.value : ((shared.members?.[0]?.id) || '');
-        memSel.innerHTML = shared.members.map(m => `<option value="${escapeHtml(m.id)}" ${m.id === curMid ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
+        const activeGiftMembers = getActiveMembers();
+        const curMid = (memSel.value && activeGiftMembers.some(m => m.id === memSel.value)) ? memSel.value : ((activeGiftMembers[0]?.id) || '');
+        memSel.innerHTML = activeGiftMembers.map(m => `<option value="${escapeHtml(m.id)}" ${m.id === curMid ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
         if (!giftSel.options.length) {
           giftSel.innerHTML = GIFT_CATALOG.map(g => {
             const r = GIFT_RARITIES[g.rarity]?.label || '';
