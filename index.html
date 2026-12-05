@@ -20386,12 +20386,15 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           d.el.style.transform = `translate3d(${d.x.toFixed(1)}px, ${d.y.toFixed(1)}px, 0) scaleX(${d.dir})`;
         }
 
+        function boxesOverlap(x1, y1, w1, h1, x2, y2, w2, h2, pad = 8) {
+          return (x1 + w1 + pad > x2) && (x1 < x2 + w2 + pad) && (y1 + h1 * 0.85 > y2) && (y1 < y2 + h2 * 0.85);
+        }
+
         function isNearOther(d, tx, ty) {
           const other = d.isBuddy ? rudolph : buddy;
           if (other.state === 'offscreen') return false;
-          const minSep = (d.W + other.W) * 0.66 + 10;
-          const hitCur = Math.abs(tx - other.x) < minSep && Math.abs(ty - other.y) < 34;
-          const hitRes = other.reservedX !== null && Math.abs(tx - other.reservedX) < minSep && Math.abs(ty - other.reservedY) < 34;
+          const hitCur = boxesOverlap(tx, ty, d.W, d.H, other.x, other.y, other.W, other.H, 10);
+          const hitRes = other.reservedX !== null && boxesOverlap(tx, ty, d.W, d.H, other.reservedX, other.reservedY, other.W, other.H, 10);
           return hitCur || hitRes;
         }
 
@@ -20542,7 +20545,9 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           const ignoreSel = targetDeer.perchIgnoreSel || '';
           const prefSide = targetDeer.x > br.width * 0.48 ? -1 : 1;
           for (const side of [prefSide, -prefSide]) {
-            const standX = targetDeer.x + side * (targetDeer.W + 2);
+            const standX = side > 0
+              ? (targetDeer.x + targetDeer.W + 6)
+              : (targetDeer.x - mover.W - 6);
             if (standX >= 6 && standX <= br.width - mover.W - 6 && !overlapsUI(standX, standY, mover.W, mover.H, obstacles, ignoreSel)) {
               return { x: standX, y: standY, ignoreSel };
             }
@@ -20632,7 +20637,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
                 };
               } else {
                 const destA = actor.x > br.width * 0.38 ? Math.max(16, br.width * 0.1) : Math.min(br.width * 0.56, br.width - actor.W - 140);
-                const destP = destA + (destA < br.width * 0.3 ? 58 : -58);
+                const destP = destA < br.width * 0.3 ? (destA + actor.W + 14) : (destA - partner.W - 14);
                 beginWalk(actor, destA, floorYA, 138, true, () => {
                   actor.reservedX = null; actor.reservedY = null;
                   actor.dir = destP >= destA ? 1 : -1;
@@ -20976,19 +20981,38 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           lastTs = now;
           const dtSec = dt / 1000;
 
-          // Live deer-to-deer anti-overlap guard during calm walking
-          if (rudolph.state !== 'offscreen' && buddy.state !== 'offscreen' && rudolph.state !== 'run' && buddy.state !== 'run') {
-            const minSep = (rudolph.W + buddy.W) * 0.62 + 6;
+          // Strict deer-to-deer anti-overlap guard (both walking collision stop & static box separation!)
+          if (rudolph.state !== 'offscreen' && buddy.state !== 'offscreen') {
             for (const d of herd) {
               if (d.state !== 'walk') continue;
               const other = d.isBuddy ? rudolph : buddy;
-              const nextX = d.x + Math.sign(d.targetX - d.x) * 6;
-              if (Math.abs(nextX - other.x) < minSep && Math.abs(d.y - other.y) < 30 && Math.abs(nextX - other.x) < Math.abs(d.x - other.x)) {
-                // Politely stop before colliding with friend!
+              if (other.state === 'fly' || other.state === 'jump') continue;
+              const nextX = d.x + Math.sign(d.targetX - d.x) * 8;
+              if (boxesOverlap(nextX, d.y, d.W, d.H, other.x, other.y, other.W, other.H, 6) && Math.abs(nextX - other.x) < Math.abs(d.x - other.x)) {
                 d.state = 'stand';
                 d.reservedX = null; d.reservedY = null;
                 d.onArrive = null; d.pendingJump = null;
-                d.holdUntil = now + 2200;
+                d.holdUntil = now + 1800;
+              }
+            }
+            // If both are on the ground/perch (not airborne), gently push apart if boxes ever touch
+            const rAir = rudolph.state === 'fly' || rudolph.state === 'jump';
+            const bAir = buddy.state === 'fly' || buddy.state === 'jump';
+            if (!rAir && !bAir && boxesOverlap(rudolph.x, rudolph.y, rudolph.W, rudolph.H, buddy.x, buddy.y, buddy.W, buddy.H, 3)) {
+              const brSep = banner.getBoundingClientRect();
+              const rCenter = rudolph.x + rudolph.W * 0.5;
+              const bCenter = buddy.x + buddy.W * 0.5;
+              const pushDir = bCenter >= rCenter ? 1 : -1;
+              const targetBuddyX = pushDir > 0 ? (rudolph.x + rudolph.W + 5) : (rudolph.x - buddy.W - 5);
+              if (targetBuddyX >= 6 && targetBuddyX <= brSep.width - buddy.W - 6) {
+                buddy.x = lerp(buddy.x, targetBuddyX, Math.min(1, dtSec * 12));
+                setDeerPos(buddy);
+              } else {
+                const targetRudX = pushDir > 0 ? (buddy.x - rudolph.W - 5) : (buddy.x + buddy.W + 5);
+                if (targetRudX >= 6 && targetRudX <= brSep.width - rudolph.W - 6) {
+                  rudolph.x = lerp(rudolph.x, targetRudX, Math.min(1, dtSec * 12));
+                  setDeerPos(rudolph);
+                }
               }
             }
           }
@@ -21553,7 +21577,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           const cardTargets = document.querySelectorAll('#tab-dashboard .ed-card, #home-top-banners');
           const btnTargets = document.querySelectorAll('#winter-strip button, #winter-countdown');
           const attach = (el, isBtn) => {
-            if (!el || el.dataset.xmasSnowReady) return;
+            if (!el || el.querySelector(':scope > .xmas-snow-cap')) return;
             el.dataset.xmasSnowReady = '1';
             if (getComputedStyle(el).position === 'static') el.classList.add('xmas-snow-host');
             const gid = 'xsn' + (++snowUidSeq);
@@ -21658,7 +21682,14 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
         winterCountdown.hidden = !countdownActive;
         if (countdownActive) {
           const label = '크리스마스 ' + (days ? 'D-' + days : 'D-Day');
-          if (winterCountdown.textContent !== label) winterCountdown.textContent = label;
+          let lblEl = winterCountdown.querySelector(':scope > .wc-label');
+          if (!lblEl) {
+            const capKeep = winterCountdown.querySelector(':scope > .xmas-snow-cap');
+            lblEl = document.createElement('span');
+            lblEl.className = 'wc-label';
+            winterCountdown.replaceChildren(...(capKeep ? [capKeep, lblEl] : [lblEl]));
+          }
+          if (lblEl.textContent !== label) lblEl.textContent = label;
         }
         const uid = me && getMySocialUid();
         const cloudWaiting = winterUseCloud() && !notifSourceReady.gifts;
