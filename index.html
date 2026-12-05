@@ -4118,8 +4118,8 @@ body[data-christmas] .winter-snow,body[data-christmas] .winter-runner{display:bl
 .winter-snow{inset:0;overflow:hidden;z-index:0}
 .winter-snow i{position:absolute;top:-8px;left:var(--x);width:3px;height:3px;border-radius:50%;background:var(--hero-text,#fff);opacity:0;animation:winter-fall 9s linear var(--delay) infinite}
 @keyframes winter-fall{0%{transform:translateY(0);opacity:0}15%,70%{opacity:.42}100%{transform:translate(9px,175px);opacity:0}}
-.winter-runner{top:0;left:0;width:48px;height:38px;z-index:4;color:var(--hero-text);opacity:.44;overflow:visible;will-change:transform}
-.winter-runner.winter-buddy{width:40px;height:32px;opacity:.38}
+.winter-runner{top:0;left:0;width:46px;height:38px;z-index:4;color:var(--hero-text);opacity:.48;overflow:visible;will-change:transform}
+.winter-runner.winter-buddy{width:39px;height:32px;opacity:.40}
 .winter-runner .rd-nose-glow{animation:rd-nose-pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .christmas-lights i.is-booped{animation:bulb-boop .75s ease-out}
 @keyframes bulb-boop{0%{transform:rotate(0) scale(1);filter:brightness(1)}22%{transform:rotate(24deg) scale(1.45);filter:brightness(2.1)}52%{transform:rotate(-16deg) scale(1.2);filter:brightness(1.5)}78%{transform:rotate(9deg) scale(1.06)}100%{transform:rotate(0) scale(1);filter:brightness(1)}}
@@ -4903,38 +4903,40 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
     <div id="home-top-banners" class="space-y-3">
     <section id="main-live-banner" class="ed-banner">
       <svg aria-hidden="true" class="village" viewBox="0 0 900 220"><use href="#winter-town"/></svg><div class="winter-snow" aria-hidden="true"><i style="--x:3%;--delay:-2s"></i><i style="--x:8%;--delay:-7s"></i><i style="--x:17%;--delay:-5s"></i><i style="--x:37%;--delay:-1s"></i><i style="--x:68%;--delay:-4s"></i><i style="--x:83%;--delay:-8s"></i><i style="--x:94%;--delay:-3s"></i><i style="--x:98%;--delay:-6s"></i></div><svg aria-hidden="true" class="winter-runner" id="winter-runner" viewBox="0 0 72 56" fill="currentColor">
-  <g data-part="body" transform="translate(36 28)">
-    <g data-part="blF-u" transform="translate(-11 4)" opacity=".72"><path d="M-2.2 0L-1.4 9.5h2.9L2.1 0z"/><g data-part="blF-l" transform="translate(0 8.8)"><path d="M-1.4 0L-1 9.5h2.3L1.4 0z"/></g></g>
-    <g data-part="flF-u" transform="translate(9 4)" opacity=".72"><path d="M-2 0L-1.3 9.5h2.7L2 0z"/><g data-part="flF-l" transform="translate(0 8.8)"><path d="M-1.3 0L-1 9.5h2.2L1.3 0z"/></g></g>
-    <g data-part="tail" transform="translate(-14 -2)"><path d="M0 0q-6-2-5-6 4 0 7 3z"/></g>
-    <path d="M-14 0q2-7 13-6.5T13-2q3 4-1 8.5-5 2-12.5 1.8T-13 6q-2.5-2.5-1-6z"/>
-    <g data-part="blN-u" transform="translate(-9.5 4)"><path d="M-2.3 0L-1.5 9.5h3.1L2.3 0z"/><g data-part="blN-l" transform="translate(0 8.8)"><path d="M-1.5 0L-1.1 9.5h2.4L1.5 0z"/></g></g>
-    <g data-part="flN-u" transform="translate(11 4)"><path d="M-2.1 0L-1.4 9.5h2.9L2.1 0z"/><g data-part="flN-l" transform="translate(0 8.8)"><path d="M-1.4 0L-1 9.5h2.3L1.4 0z"/></g></g>
-    <g data-part="neck" transform="translate(11 -2)">
-      <path d="M-3 3L2.5-11l5.5 1.2-2.5 12z"/>
-      <g data-part="head" transform="translate(5.5 -10.5)">
-        <ellipse cx="4.5" cy="0.5" rx="7.6" ry="4.6"/>
-        <ellipse data-part="ear" cx="-1.5" cy="-3.2" rx="1.9" ry="3.8" transform="rotate(-28 -1.5 -3.2)"/>
-        <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M0.5-3.8l-2.6-7.6m1.4 3.9-4.5-1.3M4.8-4.2l2-7.8m-1 4.1 4.2-2"/>
-        <circle class="rd-nose-glow" cx="12.6" cy="0.8" r="4.2" fill="#ff635b"/>
-        <circle cx="12.6" cy="0.8" r="2.4" fill="#ff635b"/>
+  <g data-part="body" transform="translate(35 33)">
+    <g data-part="blF-u" transform="translate(-9 4)" opacity=".72"><path d="M-2.2 0q-.3 4.8.2 8.2h2.7q.5-3.4.3-8.2z"/><g data-part="blF-l" transform="translate(0.5 7.4)"><path d="M-1.5 0q-.2 4.4.1 7.8h2.5q.2-3.4.1-7.8z"/></g></g>
+    <g data-part="flF-u" transform="translate(7.5 4)" opacity=".72"><path d="M-2.1 0q-.2 4.8.2 8.2h2.6q.4-3.4.2-8.2z"/><g data-part="flF-l" transform="translate(0.4 7.4)"><path d="M-1.4 0q-.2 4.4.1 7.8h2.4q.2-3.4.1-7.8z"/></g></g>
+    <g data-part="tail" transform="translate(-13 -2.5)"><path d="M1 1q-6.5-1.5-5.8-6.2 4.2-.8 7 3.2z"/></g>
+    <path d="M-13.5 0.5q1.2-7.8 12.8-7.5T12.5-1.5q3.2 4.2-.8 9.2-4.8 2.4-12.4 2.2T-12.5 7q-2.2-2.6-1-6.5z"/>
+    <g data-part="blN-u" transform="translate(-7.5 4)"><path d="M-2.4 0q-.3 4.8.2 8.2h3q.5-3.4.3-8.2z"/><g data-part="blN-l" transform="translate(0.6 7.4)"><path d="M-1.6 0q-.2 4.4.1 7.8h2.6q.2-3.4.1-7.8z"/></g></g>
+    <g data-part="flN-u" transform="translate(9.5 4)"><path d="M-2.2 0q-.2 4.8.2 8.2h2.8q.4-3.4.2-8.2z"/><g data-part="flN-l" transform="translate(0.5 7.4)"><path d="M-1.5 0q-.2 4.4.1 7.8h2.5q.2-3.4.1-7.8z"/></g></g>
+    <g data-part="neck" transform="translate(10 -2.5)">
+      <path d="M-3.5 3.5q2.2-7.5 4.5-11.8l5.8 1.4q-1.5 6.2-2.8 11.4z"/>
+      <g data-part="head" transform="translate(4.5 -10.5)">
+        <ellipse cx="4.8" cy="0.6" rx="8.6" ry="6.2"/>
+        <ellipse cx="11.2" cy="1.8" rx="4.2" ry="3.2"/>
+        <ellipse data-part="ear" cx="-2.2" cy="-4.2" rx="2.7" ry="5.2" transform="rotate(-30 -2.2 -4.2)"/>
+        <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M0.6-5l-2.2-7.4m1.2 3.8-4-1.4M5.2-5.2l1.8-7.4m-.9 3.8 3.9-1.8"/>
+        <circle class="rd-nose-glow" cx="15.2" cy="1.5" r="4.8" fill="#ff635b"/>
+        <circle cx="15.2" cy="1.5" r="2.8" fill="#ff635b"/>
       </g>
     </g>
   </g>
 </svg><svg aria-hidden="true" class="winter-runner winter-buddy" id="winter-buddy" viewBox="0 0 72 56" fill="currentColor">
-  <g data-part="body" transform="translate(36 28)">
-    <g data-part="blF-u" transform="translate(-11 4)" opacity=".72"><path d="M-2.2 0L-1.4 9.5h2.9L2.1 0z"/><g data-part="blF-l" transform="translate(0 8.8)"><path d="M-1.4 0L-1 9.5h2.3L1.4 0z"/></g></g>
-    <g data-part="flF-u" transform="translate(9 4)" opacity=".72"><path d="M-2 0L-1.3 9.5h2.7L2 0z"/><g data-part="flF-l" transform="translate(0 8.8)"><path d="M-1.3 0L-1 9.5h2.2L1.3 0z"/></g></g>
-    <g data-part="tail" transform="translate(-14 -2)"><path d="M0 0q-6-2-5-6 4 0 7 3z"/></g>
-    <path d="M-14 0q2-7 13-6.5T13-2q3 4-1 8.5-5 2-12.5 1.8T-13 6q-2.5-2.5-1-6z"/>
-    <g data-part="blN-u" transform="translate(-9.5 4)"><path d="M-2.3 0L-1.5 9.5h3.1L2.3 0z"/><g data-part="blN-l" transform="translate(0 8.8)"><path d="M-1.5 0L-1.1 9.5h2.4L1.5 0z"/></g></g>
-    <g data-part="flN-u" transform="translate(11 4)"><path d="M-2.1 0L-1.4 9.5h2.9L2.1 0z"/><g data-part="flN-l" transform="translate(0 8.8)"><path d="M-1.4 0L-1 9.5h2.3L1.4 0z"/></g></g>
-    <g data-part="neck" transform="translate(11 -2)">
-      <path d="M-3 3L2.5-11l5.5 1.2-2.5 12z"/>
-      <g data-part="head" transform="translate(5.5 -10.5)">
-        <ellipse cx="4.4" cy="0.5" rx="7.3" ry="4.5"/>
-        <ellipse data-part="ear" cx="-1.5" cy="-3.4" rx="2.1" ry="4.2" transform="rotate(-24 -1.5 -3.4)"/>
-        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M1-3.8l-1.8-5.4M4.6-4l1.4-5.6"/>
+  <g data-part="body" transform="translate(35 33)">
+    <g data-part="blF-u" transform="translate(-9 4)" opacity=".72"><path d="M-2.2 0q-.3 4.8.2 8.2h2.7q.5-3.4.3-8.2z"/><g data-part="blF-l" transform="translate(0.5 7.4)"><path d="M-1.5 0q-.2 4.4.1 7.8h2.5q.2-3.4.1-7.8z"/></g></g>
+    <g data-part="flF-u" transform="translate(7.5 4)" opacity=".72"><path d="M-2.1 0q-.2 4.8.2 8.2h2.6q.4-3.4.2-8.2z"/><g data-part="flF-l" transform="translate(0.4 7.4)"><path d="M-1.4 0q-.2 4.4.1 7.8h2.4q.2-3.4.1-7.8z"/></g></g>
+    <g data-part="tail" transform="translate(-13 -2.5)"><circle cx="-2.8" cy="-2.2" r="3.4"/></g>
+    <path d="M-13.5 0.5q1.2-7.8 12.8-7.5T12.5-1.5q3.2 4.2-.8 9.2-4.8 2.4-12.4 2.2T-12.5 7q-2.2-2.6-1-6.5z"/>
+    <g data-part="blN-u" transform="translate(-7.5 4)"><path d="M-2.4 0q-.3 4.8.2 8.2h3q.5-3.4.3-8.2z"/><g data-part="blN-l" transform="translate(0.6 7.4)"><path d="M-1.6 0q-.2 4.4.1 7.8h2.6q.2-3.4.1-7.8z"/></g></g>
+    <g data-part="flN-u" transform="translate(9.5 4)"><path d="M-2.2 0q-.2 4.8.2 8.2h2.8q.4-3.4.2-8.2z"/><g data-part="flN-l" transform="translate(0.5 7.4)"><path d="M-1.5 0q-.2 4.4.1 7.8h2.5q.2-3.4.1-7.8z"/></g></g>
+    <g data-part="neck" transform="translate(10 -2.5)">
+      <path d="M-3.5 3.5q2.2-7.5 4.5-11.8l5.8 1.4q-1.5 6.2-2.8 11.4z"/>
+      <g data-part="head" transform="translate(4.5 -10.5)">
+        <ellipse cx="4.8" cy="0.6" rx="8.4" ry="6.2"/>
+        <ellipse cx="10.8" cy="1.9" rx="3.9" ry="3"/>
+        <ellipse data-part="ear" cx="-2.4" cy="-4.6" rx="3" ry="5.8" transform="rotate(-24 -2.4 -4.6)"/>
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M1.2-5l-1.5-5M5-5.2l1.2-5"/>
       </g>
     </g>
   </g>
@@ -19571,7 +19573,7 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
       seasonMail.addEventListener('click',()=>openUnifiedChatModal('all',{type:'gifts'}));
       seasonReplay.addEventListener('click',()=>startFilm(true));
 
-      // Lifelike silhouette Rudolph & buddy deer on #main-live-banner (natural loaf-sit, bulb booping, dozing off, peeking, duo nuzzling & playful bumps)
+      // Cute silhouette Rudolph & buddy deer on #main-live-banner (exact text/button seating, windup leaps, occasional slip/tumble, no overlap, paw-poke chase off-banner!)
       (function initBannerRudolph() {
         const banner = document.getElementById('main-live-banner');
         const elRudolph = document.getElementById('winter-runner');
@@ -19587,44 +19589,64 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             body: q('body'), neck: q('neck'), head: q('head'), tail: q('tail'),
             flN: [q('flN-u'), q('flN-l')], flF: [q('flF-u'), q('flF-l')],
             blN: [q('blN-u'), q('blN-l')], blF: [q('blF-u'), q('blF-l')],
-            state: 'stand', // 'walk' | 'jump' | 'stand' | 'sit' | 'nap' | 'peek' | 'boop' | 'nuzzle' | 'startle'
-            x: isBuddy ? 14 : 58, y: 8, dir: 1,
+            state: 'stand', // 'walk'|'run'|'windup'|'jump'|'tumble'|'stand'|'sit'|'nap'|'peek'|'boop'|'poke'|'startle'|'offscreen'
+            x: isBuddy ? 18 : 74, y: 12, dir: 1,
             startX: 0, startY: 0, targetX: 0, targetY: 0,
             moveElapsed: 0, moveDur: 2600, arcH: 0,
-            holdUntil: 0, onArrive: null, lastPerchId: '',
+            holdUntil: 0, onArrive: null, pendingJump: null,
+            lastPerchId: '', currentPerchId: '',
             walkPhase: isBuddy ? 1.8 : 0, breathPhase: isBuddy ? 2.1 : 0,
             stateTime: 0, lookAngle: 0, lookTarget: 0, nextLookAt: 0,
             J: { bodyY:0, bodyPitch:0, neck:0, head:0, tail:0, flNu:0, flNl:0, flFu:0, flFl:0, blNu:0, blNl:0, blFu:0, blFl:0 }
           };
         }
 
-        const rudolph = makeDeer(elRudolph, 48, 38, false);
-        const buddy = makeDeer(elBuddy, 40, 32, true);
+        const rudolph = makeDeer(elRudolph, 46, 38, false);
+        const buddy = makeDeer(elBuddy, 39, 32, true);
         const herd = [rudolph, buddy];
         let initialized = false, lastTs = 0, lastDuoAt = 0;
+
+        // Measure exact ink/glyph bounding box for text elements so deer sit right on top of the letters!
+        function getExactRect(node, isText) {
+          if (!node) return null;
+          if (isText) {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            const rects = range.getClientRects();
+            if (rects.length) {
+              const r = rects[0];
+              if (r.width > 4 && r.height > 4) return r;
+            }
+          }
+          const r = node.getBoundingClientRect();
+          return (r.width > 4 && r.height > 4) ? r : null;
+        }
 
         function getPerches(deer) {
           const br = banner.getBoundingClientRect();
           if (br.width < 120 || br.height < 60) return [];
           const W = deer.W, H = deer.H;
+          // Foot contact line in viewBox 0..56 is at y=52.2 -> ratio ~0.93
+          const footOffset = H * 0.92;
           const perches = [
-            { id: 'top-left', x: Math.max(16, br.width * 0.12), y: 5, kind: 'rail' },
-            { id: 'top-mid', x: br.width * 0.44, y: 5, kind: 'rail' },
-            { id: 'top-right', x: Math.min(br.width - W - 18, br.width * 0.78), y: 5, kind: 'rail' }
+            { id: 'floor-left', x: Math.max(18, br.width * 0.16), y: br.height - footOffset - 4, kind: 'floor' },
+            { id: 'floor-mid', x: br.width * 0.44, y: br.height - footOffset - 4, kind: 'floor' }
           ];
-          const addPerch = (id, selector, xBias, kind) => {
+          const addPerch = (id, selector, xBias, kind, isText = false, inkTrim = 0) => {
             const node = banner.querySelector(selector);
-            if (!node) return;
-            const r = node.getBoundingClientRect();
-            if (!r.width || !r.height) return;
+            const r = getExactRect(node, isText);
+            if (!r) return;
             const px = Math.min(Math.max(10, (r.left - br.left) + r.width * xBias - W * 0.5), br.width - W - 10);
-            const py = Math.max(4, (r.top - br.top) - H + 6);
-            if (py <= br.height - H - 2) perches.push({ id, x: px, y: py, kind, rect: r });
+            const py = Math.max(2, (r.top - br.top) + inkTrim - footOffset);
+            if (py <= br.height - footOffset) perches.push({ id, x: px, y: py, kind });
           };
-          addPerch('focus-btn', '#btn-open-focus', deer.isBuddy ? 0.28 : 0.68, 'cozy');
-          addPerch('period-title', '#live-period-title', deer.isBuddy ? 0.62 : 0.28, 'cozy');
-          addPerch('phase-badge', '#live-phase-badge', 0.5, 'peek');
-          addPerch('clock-text', '#live-clock-text', 0.46, 'cozy');
+          // Exact glyph-top perches right on the letters and buttons!
+          addPerch('title-left', '#live-period-title', 0.24, 'cozy', true, 4);
+          addPerch('title-right', '#live-period-title', 0.76, 'cozy', true, 4);
+          addPerch('focus-left', '#btn-open-focus', 0.28, 'cozy', false, 1);
+          addPerch('focus-right', '#btn-open-focus', 0.72, 'cozy', false, 1);
+          addPerch('clock-top', '#live-clock-text', 0.5, 'cozy', true, 5);
+          addPerch('badge-top', '#live-phase-badge', 0.5, 'peek', false, 1);
 
           const bulbs = banner.querySelectorAll('.christmas-lights i');
           if (bulbs.length) {
@@ -19632,8 +19654,8 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
             const b = bulbs[idx];
             const r = b.getBoundingClientRect();
             if (r.width) {
-              const bx = Math.min(Math.max(12, (r.left - br.left) - W * 0.65), br.width - W - 12);
-              const by = Math.max(6, (r.bottom - br.top) - H * 0.45);
+              const bx = Math.min(Math.max(12, (r.left - br.left) - W * 0.58), br.width - W - 12);
+              const by = Math.max(4, (r.bottom - br.top) - H * 0.35);
               perches.push({ id: 'bulb-' + idx, x: bx, y: by, kind: 'bulb', bulbEl: b });
             }
           }
@@ -19644,24 +19666,83 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           d.el.style.transform = `translate3d(${d.x.toFixed(1)}px, ${d.y.toFixed(1)}px, 0) scaleX(${d.dir})`;
         }
 
-        function startMove(d, tx, ty, speedPx, onArrive) {
+        function isNearOther(d, tx, ty) {
+          const other = d.isBuddy ? rudolph : buddy;
+          if (other.state === 'offscreen') return false;
+          const minSep = (d.W + other.W) * 0.58;
+          return Math.abs(tx - other.x) < minSep && Math.abs(ty - other.y) < 26;
+        }
+
+        function beginWalk(d, tx, ty, speedPx, isRun, onArrive) {
           d.startX = d.x; d.startY = d.y;
           d.targetX = tx; d.targetY = ty;
           d.dir = tx >= d.x ? 1 : -1;
           const dist = Math.hypot(tx - d.x, ty - d.y);
-          const dy = Math.abs(ty - d.y);
           d.moveElapsed = 0;
-          d.onArrive = onArrive;
-          if (dy > 16) {
-            d.state = 'jump';
-            d.arcH = Math.min(40, Math.max(18, dy * 0.52 + 12));
-            d.moveDur = Math.max(760, Math.min(1380, dist * 3.6));
-          } else {
-            d.state = 'walk';
-            d.arcH = 0;
-            d.moveDur = Math.max(1500, Math.min(5000, (dist / speedPx) * 1000));
-          }
+          d.arcH = 0;
+          d.moveDur = Math.max(isRun ? 450 : 900, Math.min(isRun ? 2200 : 4600, (dist / speedPx) * 1000));
+          d.state = isRun ? 'run' : 'walk';
           d.stateTime = 0;
+          d.onArrive = onArrive;
+        }
+
+        // Approach close enough before jumping (no crazy long-distance flying!), then crouch-windup, then hop (or clumsy slip!)
+        function moveToPerch(d, tx, ty, speedPx, onArrive) {
+          const dx = tx - d.x;
+          const dy = ty - d.y;
+          const dist = Math.abs(dx);
+          if (Math.abs(dy) <= 14 && dist <= 260) {
+            beginWalk(d, tx, ty, speedPx, false, onArrive);
+            return;
+          }
+          const launchJump = () => {
+            const jdx = tx - d.x;
+            const jdy = ty - d.y;
+            d.dir = jdx >= 0 ? 1 : -1;
+            setDeerPos(d);
+            // Crouch windup before jumping
+            d.state = 'windup';
+            d.stateTime = 0;
+            d.holdUntil = performance.now() + 440;
+            // Occasional clumsy slip when jumping UP onto a higher perch (~22% chance)
+            const willSlip = jdy < -18 && Math.random() < 0.22;
+            d.pendingJump = () => {
+              d.startX = d.x; d.startY = d.y;
+              if (willSlip) {
+                const br = banner.getBoundingClientRect();
+                const footOffset = d.H * 0.92;
+                d.targetX = d.x + jdx * 0.55;
+                d.targetY = Math.min(br.height - footOffset - 4, d.y + 12);
+                d.arcH = Math.abs(jdy) * 0.62;
+                d.moveElapsed = 0;
+                d.moveDur = 760;
+                d.state = 'jump';
+                d.stateTime = 0;
+                d.onArrive = () => {
+                  // Cute tumble & shake-off!
+                  d.state = 'tumble';
+                  d.stateTime = 0;
+                  d.holdUntil = performance.now() + 1450;
+                };
+              } else {
+                d.targetX = tx; d.targetY = ty;
+                d.arcH = Math.min(34, Math.max(15, Math.abs(jdy) * 0.48 + 12));
+                d.moveElapsed = 0;
+                d.moveDur = Math.max(580, Math.min(980, Math.hypot(jdx, jdy) * 4.4));
+                d.state = 'jump';
+                d.stateTime = 0;
+                d.onArrive = onArrive;
+              }
+            };
+          };
+
+          // If target is far horizontally, walk closer first so jumps stay short & realistic!
+          if (dist > 135) {
+            const stepX = tx - Math.sign(dx) * 95;
+            beginWalk(d, stepX, d.y, speedPx, false, launchJump);
+          } else {
+            launchJump();
+          }
         }
 
         function boopBulb(bulbEl) {
@@ -19671,79 +19752,139 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           bulbEl.classList.add('is-booped');
         }
 
-        function pickNextBehavior(d, now) {
-          const other = d.isBuddy ? rudolph : buddy;
+        function triggerPokeAndChase(now) {
           const br = banner.getBoundingClientRect();
-
-          // Cute duo interactions when the other deer is resting or nearby!
-          if (now - lastDuoAt > 11000 && (other.state === 'sit' || other.state === 'nap' || other.state === 'stand')) {
-            const roll = Math.random();
-            if (roll < 0.36) {
-              // Walk over to sit cozy right beside friend OR nuzzle nose-to-nose!
-              lastDuoAt = now;
-              const side = other.x > br.width * 0.5 ? -1 : 1;
-              const destX = Math.min(Math.max(12, other.x + side * (other.W * 0.88)), br.width - d.W - 12);
-              const destY = Math.min(Math.max(4, other.y + (other.H - d.H)), br.height - d.H - 2);
-              const doNuzzle = Math.random() < 0.45 && other.state === 'stand';
-              startMove(d, destX, destY, 44, () => {
-                d.dir = other.x >= d.x ? 1 : -1;
-                if (doNuzzle) {
-                  other.dir = -d.dir;
-                  d.state = 'nuzzle'; other.state = 'nuzzle';
-                  d.stateTime = 0; other.stateTime = 0;
-                  const end = now + 3400;
-                  d.holdUntil = end; other.holdUntil = end;
-                  setDeerPos(other);
-                } else {
-                  d.state = Math.random() < 0.5 ? 'nap' : 'sit';
-                  d.stateTime = 0;
-                  d.holdUntil = now + 7500 + Math.random() * 5500;
-                }
-                setDeerPos(d);
+          if (rudolph.state === 'offscreen' || buddy.state === 'offscreen') return false;
+          if (!(rudolph.state === 'sit' || rudolph.state === 'nap' || rudolph.state === 'stand')) return false;
+          lastDuoAt = now;
+          const side = rudolph.x > br.width * 0.45 ? -1 : 1;
+          const standX = Math.min(Math.max(10, rudolph.x + side * (rudolph.W * 0.85)), br.width - buddy.W - 10);
+          const standY = rudolph.y + (rudolph.H - buddy.H);
+          moveToPerch(buddy, standX, standY, 44, () => {
+            buddy.dir = rudolph.x >= buddy.x ? 1 : -1;
+            setDeerPos(buddy);
+            // Buddy lifts front paw to poke Rudolph!
+            buddy.state = 'poke';
+            buddy.stateTime = 0;
+            buddy.holdUntil = performance.now() + 620;
+            buddy.pendingJump = () => {
+              // Rudolph gets startled!
+              rudolph.state = 'startle';
+              rudolph.stateTime = 0;
+              rudolph.holdUntil = performance.now() + 560;
+              // Buddy bolts off the banner edge!
+              const exitRight = buddy.x > br.width * 0.45;
+              const offX = exitRight ? br.width + 26 : -buddy.W - 26;
+              const offXRudolph = exitRight ? br.width + 32 : -rudolph.W - 32;
+              const runY = Math.min(br.height - buddy.H * 0.92 - 4, buddy.y + 8);
+              beginWalk(buddy, offX, runY, 138, true, () => {
+                buddy.state = 'offscreen';
+                buddy.stateTime = 0;
+                buddy.holdUntil = performance.now() + 5200 + Math.random() * 3500;
               });
-              return;
-            }
+              // Rudolph pauses a split-second in disbelief, then chases buddy right off the banner!
+              rudolph.pendingJump = () => {
+                const rRunY = Math.min(br.height - rudolph.H * 0.92 - 4, rudolph.y + 8);
+                beginWalk(rudolph, offXRudolph, rRunY, 130, true, () => {
+                  rudolph.state = 'offscreen';
+                  rudolph.stateTime = 0;
+                  rudolph.holdUntil = performance.now() + 5800 + Math.random() * 3500;
+                });
+              };
+            };
+          });
+          return true;
+        }
+
+        function reenterBanner(d, now) {
+          const br = banner.getBoundingClientRect();
+          const fromLeft = Math.random() < 0.5;
+          const footOffset = d.H * 0.92;
+          const startY = br.height - footOffset - 4;
+          d.x = fromLeft ? -d.W - 14 : br.width + 14;
+          d.y = startY;
+          d.dir = fromLeft ? 1 : -1;
+          setDeerPos(d);
+          const enterX = fromLeft ? Math.max(22, br.width * 0.14) : Math.min(br.width - d.W - 22, br.width * 0.84);
+          beginWalk(d, enterX, startY, 46, false, () => {
+            d.state = 'stand';
+            d.stateTime = 0;
+            d.holdUntil = performance.now() + 1400;
+          });
+        }
+
+        function pickNextBehavior(d, now) {
+          const br = banner.getBoundingClientRect();
+          if (br.width < 120) return;
+
+          // Playful poke-and-chase off the banner!
+          if (d.isBuddy && now - lastDuoAt > 17000 && Math.random() < 0.42) {
+            if (triggerPokeAndChase(now)) return;
+          }
+
+          // Occasionally stroll casually right off the banner edge for a little break outside
+          if (Math.random() < 0.14) {
+            const exitRight = d.x > br.width * 0.5;
+            const offX = exitRight ? br.width + 24 : -d.W - 24;
+            beginWalk(d, offX, d.y, 44, false, () => {
+              d.state = 'offscreen';
+              d.stateTime = 0;
+              d.holdUntil = performance.now() + 5000 + Math.random() * 4500;
+            });
+            return;
           }
 
           const perches = getPerches(d);
           if (!perches.length) return;
-          const filtered = perches.filter(p => p.id !== d.lastPerchId && Math.abs(p.x - d.x) > 48);
-          const pool = filtered.length ? filtered : perches;
-          const pick = pool[Math.floor(Math.random() * pool.length)];
+          // Avoid overlapping the other deer & avoid jumping across the whole banner
+          const valid = perches.filter(p =>
+            p.id !== d.lastPerchId &&
+            Math.abs(p.x - d.x) > 42 &&
+            !isNearOther(d, p.x, p.y)
+          );
+          const pool = valid.length ? valid : perches.filter(p => !isNearOther(d, p.x, p.y));
+          if (!pool.length) {
+            d.state = 'stand';
+            d.holdUntil = now + 3000;
+            return;
+          }
+          // Prefer closer perches so they don't zip back-and-forth frantically
+          pool.sort((a, b) => Math.hypot(a.x - d.x, a.y - d.y) - Math.hypot(b.x - d.x, b.y - d.y));
+          const topChoices = pool.slice(0, Math.min(3, pool.length));
+          const pick = topChoices[Math.floor(Math.random() * topChoices.length)];
           d.lastPerchId = pick.id;
+          d.currentPerchId = pick.id;
 
-          const speed = d.isBuddy ? 46 : 40;
-          startMove(d, pick.x, pick.y, speed, () => {
+          const speed = d.isBuddy ? 44 : 38;
+          moveToPerch(d, pick.x, pick.y, speed, () => {
             if (pick.kind === 'bulb') {
-              // Playfully reach up and boop the Christmas bulb!
               d.state = 'boop';
               d.stateTime = 0;
-              d.holdUntil = now + 2200;
+              d.holdUntil = performance.now() + 2000;
               setTimeout(() => boopBulb(pick.bulbEl), 340);
             } else if (pick.kind === 'peek') {
-              // Lean head down curiously to inspect the badge/text below
               d.state = 'peek';
               d.stateTime = 0;
-              d.holdUntil = now + 4200 + Math.random() * 2400;
+              d.holdUntil = performance.now() + 4500 + Math.random() * 2500;
             } else if (pick.kind === 'cozy') {
-              // Rest comfortably (sit or nod off to sleep!)
-              d.state = Math.random() < 0.48 ? 'nap' : 'sit';
+              d.state = Math.random() < 0.45 ? 'nap' : 'sit';
               d.stateTime = 0;
-              d.holdUntil = now + 7500 + Math.random() * 6000;
+              // Calm, unhurried resting directly on the text or focus button (9~15s)
+              d.holdUntil = performance.now() + 9000 + Math.random() * 6000;
             } else {
-              d.state = Math.random() < 0.4 ? 'sit' : 'stand';
+              d.state = Math.random() < 0.45 ? 'sit' : 'stand';
               d.stateTime = 0;
-              d.holdUntil = now + (d.state === 'sit' ? 6500 : 3200) + Math.random() * 3000;
+              d.holdUntil = performance.now() + (d.state === 'sit' ? 7500 : 3600) + Math.random() * 3500;
             }
           });
         }
 
-        function legWalkAngles(phase, isFront) {
+        function legWalkAngles(phase, isFront, amp = 1) {
           const s = Math.sin(phase);
           const lift = Math.max(0, Math.cos(phase));
           return isFront
-            ? [s * 23 - 2, -lift * 32 + (s < 0 ? 5 : 0)]
-            : [s * 21 + 3, lift * 26 - (s > 0 ? 4 : 0)];
+            ? [s * 22 * amp - 2, -lift * 30 * amp + (s < 0 ? 5 : 0)]
+            : [s * 20 * amp + 3, lift * 25 * amp - (s > 0 ? 4 : 0)];
         }
 
         function applyJoints(d, dtSec, now) {
@@ -19752,117 +19893,141 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           const breath = Math.sin(d.breathPhase);
 
           if (now >= d.nextLookAt) {
-            d.nextLookAt = now + 2400 + Math.random() * 3400;
-            d.lookTarget = (d.state === 'sit' || d.state === 'stand') ? (Math.random() * 16 - 7) : 0;
+            d.nextLookAt = now + 2600 + Math.random() * 3600;
+            d.lookTarget = (d.state === 'sit' || d.state === 'stand') ? (Math.random() * 14 - 6) : 0;
           }
-          d.lookAngle = lerp(d.lookAngle, d.lookTarget, Math.min(1, dtSec * 2.5));
+          d.lookAngle = lerp(d.lookAngle, d.lookTarget, Math.min(1, dtSec * 2.4));
 
           let tBodyY = 0, tBodyPitch = 0, tNeck = 0, tHead = 0, tTail = 0;
           let flN = [0, 0], flF = [0, 0], blN = [0, 0], blF = [0, 0];
 
-          if (d.state === 'walk') {
-            d.walkPhase += dtSec * (d.isBuddy ? 7.0 : 6.1);
-            blN = legWalkAngles(d.walkPhase, false);
-            flN = legWalkAngles(d.walkPhase - Math.PI * 0.5, true);
-            blF = legWalkAngles(d.walkPhase - Math.PI, false);
-            flF = legWalkAngles(d.walkPhase - Math.PI * 1.5, true);
-            tBodyY = -Math.abs(Math.sin(d.walkPhase)) * 1.6;
-            tBodyPitch = Math.sin(d.walkPhase) * 2.0;
-            tNeck = Math.sin(d.walkPhase - 0.5) * 4;
-            tHead = -tNeck * 0.5;
-            tTail = Math.sin(d.walkPhase * 2) * 8;
+          if (d.state === 'walk' || d.state === 'run') {
+            const fast = d.state === 'run';
+            d.walkPhase += dtSec * (fast ? 13.5 : (d.isBuddy ? 6.6 : 5.8));
+            const amp = fast ? 1.45 : 1.0;
+            blN = legWalkAngles(d.walkPhase, false, amp);
+            flN = legWalkAngles(d.walkPhase - Math.PI * (fast ? 0.35 : 0.5), true, amp);
+            blF = legWalkAngles(d.walkPhase - Math.PI, false, amp);
+            flF = legWalkAngles(d.walkPhase - Math.PI * (fast ? 1.35 : 1.5), true, amp);
+            tBodyY = -Math.abs(Math.sin(d.walkPhase)) * (fast ? 3.2 : 1.4);
+            tBodyPitch = Math.sin(d.walkPhase) * (fast ? 6.5 : 1.8);
+            tNeck = (fast ? 10 : 0) + Math.sin(d.walkPhase - 0.5) * 4;
+            tHead = -tNeck * 0.45;
+            tTail = (fast ? 16 : 0) + Math.sin(d.walkPhase * 2) * 9;
+          } else if (d.state === 'windup') {
+            // Cute crouch & rear-wiggle anticipation before jumping!
+            tBodyY = 4.2;
+            tBodyPitch = 9;
+            tNeck = -10;
+            tHead = -6;
+            tTail = Math.sin(d.stateTime * 22) * 16;
+            flN = [-24, 48]; flF = [-18, 40];
+            blN = [28, -50]; blF = [22, -42];
           } else if (d.state === 'jump') {
             const p = Math.min(1, d.moveElapsed / d.moveDur);
             const climb = 0.5 - p;
             tBodyY = -2;
-            tBodyPitch = -climb * 22;
-            tNeck = -7;
+            tBodyPitch = -climb * 24;
+            tNeck = -8;
             tHead = 5;
-            tTail = 16;
-            flN = [-32 + p * 16, 26 - p * 16];
-            flF = [-22 + p * 12, 20 - p * 12];
-            blN = [32 - p * 14, -22 + p * 12];
-            blF = [22 - p * 10, -16 + p * 10];
+            tTail = 18;
+            flN = [-34 + p * 18, 28 - p * 18];
+            flF = [-24 + p * 14, 22 - p * 14];
+            blN = [34 - p * 16, -24 + p * 12];
+            blF = [24 - p * 12, -18 + p * 10];
+          } else if (d.state === 'tumble') {
+            // Clumsy slip & fall, then cute head shake getting back up!
+            if (d.stateTime < 0.85) {
+              tBodyY = 10.5;
+              tBodyPitch = -22 + Math.sin(d.stateTime * 16) * 5;
+              tNeck = 18;
+              tHead = 12;
+              tTail = 22;
+              flN = [-52, 42]; flF = [-38, 30];
+              blN = [48, -32]; blF = [34, -22];
+            } else {
+              // Getting up & shaking head sheepishly
+              tBodyY = 2;
+              tBodyPitch = 0;
+              tNeck = Math.sin(d.stateTime * 24) * 9;
+              tHead = Math.sin(d.stateTime * 28) * 12;
+              tTail = 10;
+              flN = [-6, 8]; flF = [4, -4];
+              blN = [6, -6]; blF = [-4, 4];
+            }
           } else if (d.state === 'sit' || d.state === 'nap') {
-            // Natural tucked deer-loaf rest: knees gently forward/back, lower legs neatly tucked flat under belly!
-            tBodyY = 9.2 + breath * 0.45;
-            tBodyPitch = 2 + breath * 0.5;
-            tTail = 6 + Math.sin(d.breathPhase * 0.65) * 4;
-            flN = [-48, 134];
-            flF = [-42, 128];
-            blN = [52, -132];
-            blF = [46, -126];
+            // Cozy, natural tucked loaf-sit: belly rests right on the text/button (y=52), legs neatly folded underneath!
+            tBodyY = 10.6 + breath * 0.4;
+            tBodyPitch = 1.2 + breath * 0.45;
+            tTail = 8 + Math.sin(d.breathPhase * 0.65) * 4;
+            flN = [-52, 146];
+            flF = [-48, 142];
+            blN = [56, -144];
+            blF = [52, -140];
             if (d.state === 'nap') {
-              // Cute nodding-off cycle: head slowly droops then snaps awake with a tiny startle!
-              const cycle = d.stateTime % 3.6;
-              if (cycle < 2.6) {
-                const droop = cycle / 2.6;
+              const cycle = d.stateTime % 4.0;
+              if (cycle < 2.9) {
+                const droop = cycle / 2.9;
                 tNeck = 6 + droop * 22;
-                tHead = 4 + droop * 18;
-              } else if (cycle < 2.95) {
+                tHead = 4 + droop * 16;
+              } else if (cycle < 3.25) {
                 tNeck = -6;
                 tHead = -10;
-                tBodyY = 8.4;
+                tBodyY = 9.8;
               } else {
                 tNeck = 4;
                 tHead = 2;
               }
             } else {
-              tNeck = 2 + breath * 1.2;
+              tNeck = 1 + breath * 1.1;
               tHead = d.lookAngle * 0.9;
             }
           } else if (d.state === 'peek') {
-            // Curiously leans forward & looks down at the text/button below
             tBodyY = 1.2;
-            tBodyPitch = 9;
-            tNeck = 24 + Math.sin(d.stateTime * 2.2) * 5;
-            tHead = 16 + Math.sin(d.stateTime * 3.1) * 6;
+            tBodyPitch = 8;
+            tNeck = 22 + Math.sin(d.stateTime * 2.2) * 5;
+            tHead = 16 + Math.sin(d.stateTime * 3.1) * 5;
             tTail = 14 + Math.sin(d.stateTime * 5) * 10;
-            flN = [-10, 12]; flF = [4, -4];
-            blN = [10, -8]; blF = [-4, 4];
+            flN = [-8, 10]; flF = [4, -4];
+            blN = [8, -6]; blF = [-4, 4];
           } else if (d.state === 'boop') {
-            // Reaches nose/antlers up to playfully boop a Christmas light bulb!
             const reach = Math.sin(Math.min(Math.PI, d.stateTime * 3.6));
-            tBodyY = -reach * 5.5;
+            tBodyY = -reach * 5;
             tBodyPitch = -reach * 18;
             tNeck = -reach * 18;
             tHead = -reach * 14;
             tTail = 18;
-            flN = [-reach * 28, reach * 42];
-            flF = [-reach * 18, reach * 30];
-            blN = [reach * 12, -reach * 8];
-            blF = [reach * 8, -reach * 6];
-          } else if (d.state === 'nuzzle') {
-            // Friendly nose-to-nose greeting with happy tail wags
-            const bob = Math.sin(d.stateTime * 4.5);
-            tBodyY = 0.5 + Math.abs(bob) * 0.8;
-            tBodyPitch = 4;
-            tNeck = 14 + bob * 6;
-            tHead = 6 - bob * 5;
-            tTail = Math.sin(d.stateTime * 12) * 20;
-            flN = [-6, 6]; flF = [5, -4];
-            blN = [6, -5]; blF = [-4, 4];
+            flN = [-reach * 26, reach * 40]; flF = [-reach * 16, reach * 28];
+            blN = [reach * 12, -reach * 8]; blF = [reach * 8, -reach * 6];
+          } else if (d.state === 'poke') {
+            // Cheeky front-paw poke at Rudolph!
+            const swipe = Math.sin(Math.min(Math.PI, d.stateTime * 5.2));
+            tBodyY = -swipe * 1.5;
+            tBodyPitch = -swipe * 10;
+            tNeck = 6;
+            tHead = 4;
+            tTail = Math.sin(d.stateTime * 16) * 18;
+            flN = [-64 * swipe, 26 * swipe]; flF = [6, -4];
+            blN = [10, -8]; blF = [-4, 4];
           } else if (d.state === 'startle') {
-            // Tiny surprised hop when buddy bumps into them!
-            const hop = Math.sin(Math.min(Math.PI, d.stateTime * 6.5));
-            tBodyY = -hop * 9;
-            tBodyPitch = -hop * 12;
-            tNeck = -12;
-            tHead = -8;
-            tTail = 24;
-            flN = [-24 * hop, 28 * hop]; flF = [-16 * hop, 20 * hop];
-            blN = [24 * hop, -22 * hop]; blF = [16 * hop, -14 * hop];
+            const hop = Math.sin(Math.min(Math.PI, d.stateTime * 6.8));
+            tBodyY = -hop * 10;
+            tBodyPitch = -hop * 14;
+            tNeck = -14;
+            tHead = -10;
+            tTail = 26;
+            flN = [-26 * hop, 32 * hop]; flF = [-18 * hop, 22 * hop];
+            blN = [26 * hop, -24 * hop]; blF = [18 * hop, -16 * hop];
           } else {
-            // Calm standing & glancing around
-            tBodyY = breath * 0.4;
+            tBodyY = breath * 0.35;
             tNeck = 2 + d.lookAngle * 0.45;
             tHead = d.lookAngle * 0.75;
             tTail = Math.sin(d.breathPhase * 0.9) * 6;
-            flN = [-3, 3]; flF = [4, -3];
-            blN = [4, -3]; blF = [-3, 3];
+            flN = [-2, 2]; flF = [3, -2];
+            blN = [3, -2]; blF = [-2, 2];
           }
 
-          const k = Math.min(1, dtSec * (d.state === 'jump' || d.state === 'startle' ? 12 : 7.5));
+          const k = Math.min(1, dtSec * (d.state === 'jump' || d.state === 'startle' || d.state === 'poke' ? 13 : 8));
           const J = d.J;
           J.bodyY = lerp(J.bodyY, tBodyY, k);
           J.bodyPitch = lerp(J.bodyPitch, tBodyPitch, k);
@@ -19874,18 +20039,18 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           J.blNu = lerp(J.blNu, blN[0], k); J.blNl = lerp(J.blNl, blN[1], k);
           J.blFu = lerp(J.blFu, blF[0], k); J.blFl = lerp(J.blFl, blF[1], k);
 
-          d.body.setAttribute('transform', `translate(36 ${(28 + J.bodyY).toFixed(2)}) rotate(${J.bodyPitch.toFixed(2)})`);
-          d.neck.setAttribute('transform', `translate(11 -2) rotate(${J.neck.toFixed(2)})`);
-          d.head.setAttribute('transform', `translate(5.5 -10.5) rotate(${J.head.toFixed(2)})`);
-          d.tail.setAttribute('transform', `translate(-14 -2) rotate(${J.tail.toFixed(2)})`);
-          d.flN[0].setAttribute('transform', `translate(11 4) rotate(${J.flNu.toFixed(2)})`);
-          d.flN[1].setAttribute('transform', `translate(0 8.8) rotate(${J.flNl.toFixed(2)})`);
-          d.flF[0].setAttribute('transform', `translate(9 4) rotate(${J.flFu.toFixed(2)})`);
-          d.flF[1].setAttribute('transform', `translate(0 8.8) rotate(${J.flFl.toFixed(2)})`);
-          d.blN[0].setAttribute('transform', `translate(-9.5 4) rotate(${J.blNu.toFixed(2)})`);
-          d.blN[1].setAttribute('transform', `translate(0 8.8) rotate(${J.blNl.toFixed(2)})`);
-          d.blF[0].setAttribute('transform', `translate(-11 4) rotate(${J.blFu.toFixed(2)})`);
-          d.blF[1].setAttribute('transform', `translate(0 8.8) rotate(${J.blFl.toFixed(2)})`);
+          d.body.setAttribute('transform', `translate(35 ${(33 + J.bodyY).toFixed(2)}) rotate(${J.bodyPitch.toFixed(2)})`);
+          d.neck.setAttribute('transform', `translate(10 -2.5) rotate(${J.neck.toFixed(2)})`);
+          d.head.setAttribute('transform', `translate(4.5 -10.5) rotate(${J.head.toFixed(2)})`);
+          d.tail.setAttribute('transform', `translate(-13 -2.5) rotate(${J.tail.toFixed(2)})`);
+          d.flN[0].setAttribute('transform', `translate(9.5 4) rotate(${J.flNu.toFixed(2)})`);
+          d.flN[1].setAttribute('transform', `translate(0.5 7.4) rotate(${J.flNl.toFixed(2)})`);
+          d.flF[0].setAttribute('transform', `translate(7.5 4) rotate(${J.flFu.toFixed(2)})`);
+          d.flF[1].setAttribute('transform', `translate(0.4 7.4) rotate(${J.flFl.toFixed(2)})`);
+          d.blN[0].setAttribute('transform', `translate(-7.5 4) rotate(${J.blNu.toFixed(2)})`);
+          d.blN[1].setAttribute('transform', `translate(0.6 7.4) rotate(${J.blNl.toFixed(2)})`);
+          d.blF[0].setAttribute('transform', `translate(-9 4) rotate(${J.blFu.toFixed(2)})`);
+          d.blF[1].setAttribute('transform', `translate(0.5 7.4) rotate(${J.blFl.toFixed(2)})`);
         }
 
         function tick(now) {
@@ -19896,11 +20061,16 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           }
           if (!initialized) {
             const pR = getPerches(rudolph);
-            if (pR.length) {
-              rudolph.x = pR[0].x + 36; rudolph.y = pR[0].y;
-              buddy.x = Math.max(10, pR[0].x - 10); buddy.y = pR[0].y + 5;
-              rudolph.holdUntil = now + 1100;
-              buddy.holdUntil = now + 2600;
+            const pB = getPerches(buddy);
+            if (pR.length && pB.length) {
+              const titlePerch = pR.find(p => p.id === 'title-left') || pR[0];
+              const focusPerch = pB.find(p => p.id === 'focus-right') || pB[pB.length - 1];
+              rudolph.x = titlePerch.x; rudolph.y = titlePerch.y;
+              rudolph.state = 'sit'; rudolph.lastPerchId = titlePerch.id;
+              rudolph.holdUntil = now + 5500;
+              buddy.x = focusPerch.x; buddy.y = focusPerch.y;
+              buddy.dir = -1; buddy.state = 'stand'; buddy.lastPerchId = focusPerch.id;
+              buddy.holdUntil = now + 3200;
               initialized = true;
               herd.forEach(setDeerPos);
             }
@@ -19911,22 +20081,11 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
           lastTs = now;
           const dtSec = dt / 1000;
 
-          // Playful accidental bump when one deer walks right into a standing/peeking friend!
-          if (now - lastDuoAt > 12000 && Math.abs(rudolph.x - buddy.x) < 28 && Math.abs(rudolph.y - buddy.y) < 16) {
-            const mover = rudolph.state === 'walk' ? rudolph : (buddy.state === 'walk' ? buddy : null);
-            const still = mover === rudolph ? buddy : rudolph;
-            if (mover && (still.state === 'stand' || still.state === 'peek')) {
-              lastDuoAt = now;
-              still.state = 'startle'; still.stateTime = 0; still.holdUntil = now + 750;
-              mover.state = 'stand'; mover.stateTime = 0; mover.holdUntil = now + 1800;
-            }
-          }
-
           for (const d of herd) {
-            if (d.state === 'walk' || d.state === 'jump') {
+            if (d.state === 'walk' || d.state === 'run' || d.state === 'jump') {
               d.moveElapsed += dt;
               const rawT = Math.min(1, d.moveElapsed / d.moveDur);
-              const t = d.state === 'jump'
+              const t = (d.state === 'jump' || d.state === 'run')
                 ? rawT
                 : (rawT < 0.5 ? 2 * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 2) / 2);
               d.x = d.startX + (d.targetX - d.startX) * t;
@@ -19940,15 +20099,21 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
                 if (d.onArrive) { const fn = d.onArrive; d.onArrive = null; fn(); }
               }
             } else if (now >= d.holdUntil) {
-              if (d.state === 'sit' || d.state === 'nap') {
+              if (d.pendingJump) {
+                const fn = d.pendingJump;
+                d.pendingJump = null;
+                fn();
+              } else if (d.state === 'offscreen') {
+                reenterBanner(d, now);
+              } else if (d.state === 'sit' || d.state === 'nap' || d.state === 'tumble') {
                 d.state = 'stand';
                 d.stateTime = 0;
-                d.holdUntil = now + 750;
+                d.holdUntil = now + 800;
               } else {
                 pickNextBehavior(d, now);
               }
             }
-            applyJoints(d, dtSec, now);
+            if (d.state !== 'offscreen') applyJoints(d, dtSec, now);
           }
         }
         requestAnimationFrame(tick);
