@@ -22080,10 +22080,10 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           lastScrollY = sy; lastScrollT = now;
         }, { passive: true });
 
-        // 3) Mobile physical device shake detector (devicemotion acceleration)
+        // 3) Mobile physical device shake detector (timer snowfall only; home snow stays intact)
         let gravX = 0, gravY = 0, gravZ = 0, gravInit = false;
         window.addEventListener('devicemotion', e => {
-          if (!isSeason() || document.hidden) return;
+          if (!isSeason() || document.hidden || !timerVisible()) return;
           const acc = e.acceleration && (e.acceleration.x !== null)
             ? e.acceleration
             : e.accelerationIncludingGravity;
@@ -22099,11 +22099,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           const mag = Math.hypot(ax, ay, az);
           if (mag > 5.5) {
             const intensity = Math.min(1, (mag - 5.5) / 12.5);
-            if (timerVisible()) {shower(intensity);return;}
-            if (!homeExposed() || !mainScene.contains(document.elementFromPoint(innerWidth*.5,innerHeight*.5))) return;
-            const launchVx = Math.max(-340, Math.min(340, -ax * 26));
-            const launchVy = Math.max(-220, Math.min(120, ay * 18 - 40));
-            shakeAllSnow(intensity, launchVx, launchVy);
+            shower(intensity);
           }
         }, { passive: true });
 
