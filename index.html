@@ -4566,6 +4566,16 @@ body[data-christmas] #focus-snowfield:not([hidden]){display:block;position:relat
 #winter-dialog #winter-grade:empty,#winter-dialog .winter-face[hidden]{display:none!important}
 #winter-dialog #winter-grade:not(:empty){display:inline-block;margin:4px auto 6px}
 #winter-dialog .winter-result:empty{display:none}#winter-dialog #winter-status{line-height:1.55;text-wrap:pretty}
+#winter-dialog .winter-lp-reward{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;margin:6px auto 8px;padding:.42rem .95rem;border-radius:9999px;background:linear-gradient(135deg,#fef08a,#f59e0b);color:#1e1b08;border:1.5px solid #b45309;box-shadow:0 4px 16px rgba(245,158,11,.38),inset 0 1px 0 rgba(255,255,255,.7);font-size:.82rem;font-weight:900;letter-spacing:-.01em;animation:winterLpPop .65s cubic-bezier(.22,1.28,.36,1) both}
+#winter-dialog .winter-lp-reward[hidden]{display:none!important}
+#winter-dialog .winter-lp-delta{font-size:.74rem;font-weight:800;opacity:.85}
+@keyframes winterLpPop{0%{opacity:0;transform:translateY(12px) scale(.72)}60%{opacity:1;transform:translateY(-3px) scale(1.08)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.home-promo-progress{display:grid;gap:.38rem;padding:.55rem .72rem;border:1px solid var(--line);border-radius:.7rem;background:var(--soft)}
+.home-promo-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.76rem;font-weight:800;color:var(--ink);flex-wrap:wrap}
+.home-promo-sub{font-size:.71rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.home-promo-track{height:6px;border-radius:9999px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.home-promo-fill{height:100%;border-radius:9999px;background:linear-gradient(90deg,var(--accent,#6366f1),var(--primary,#4f46e5));transition:width 420ms cubic-bezier(.22,1,.36,1)}
+
 /* Embossed enamel medals. No infinite animation; a motif and rim distinguish each design at pill scale. */
 body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal-surface)!important;color:var(--medal-ink)!important;border:1px solid var(--medal-rim)!important;box-shadow:inset 0 0 0 1px #ffffff2e,inset 0 -2px 0 #10192c29!important;letter-spacing:-.015em}
 .medal-aurora{--medal-ink:#f2fffc;--medal-rim:#63cbb7;--medal-surface:linear-gradient(115deg,transparent 25%,#70f6c320 39%,transparent 51%),linear-gradient(112deg,#123e50,#185753 48%,#452960)}
@@ -5365,6 +5375,13 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           <div class="lp-challenge"><dt>챌린지</dt><dd id="home-lp-earned-challenge">0 LP</dd></div>
           <div><dt>기타</dt><dd id="home-lp-earned-other">0 LP</dd></div>
         </dl>
+        <div id="home-promo-progress" class="home-promo-progress">
+          <div class="home-promo-head">
+            <span id="home-promo-label">다음 승급전까지 남은 LP</span>
+            <span id="home-promo-value" class="home-promo-sub">0 LP</span>
+          </div>
+          <div class="home-promo-track" aria-hidden="true"><div id="home-promo-fill" class="home-promo-fill" style="width:0%"></div></div>
+        </div>
       </section>
       <section id="home-study-distribution" class="ed-card study-distribution" aria-labelledby="home-distribution-title">
         <div class="distribution-heading">
@@ -6719,6 +6736,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
   <span id="winter-grade"></span>
   <h2 id="winter-title">루돌프가 도착했어요!</h2>
   <span id="winter-icon" class="winter-result" aria-hidden="true"></span>
+  <div id="winter-lp-reward" class="winter-lp-reward" hidden></div>
   <p id="winter-status" role="status"></p>
   <button id="winter-close" type="button" class="winter-dismiss" hidden>확인</button>
 </dialog>
@@ -9798,6 +9816,36 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         document.getElementById('my-period-wrap').classList.toggle('hidden', isFreeDash);
         document.getElementById('schedule-list-card').classList.toggle('hidden', isFreeDash);
         renderLpSummary('home', lpRecords(me.id), t);
+        const promoProgEl = document.getElementById('home-promo-progress');
+        if (promoProgEl) {
+          const tier = getMemberTier(me);
+          const lblEl = document.getElementById('home-promo-label');
+          const valEl = document.getElementById('home-promo-value');
+          const fillEl = document.getElementById('home-promo-fill');
+          if (!tier.nextName || tier.nextMin == null) {
+            lblEl.textContent = `${tier.icon} ${tier.name} · 최고 티어 달성`;
+            valEl.textContent = `현재 ${tier.lp} LP`;
+            fillEl.style.width = '100%';
+          } else {
+            const promoTarget = Math.max(tier.min, tier.nextMin - 15);
+            const remaining = Math.max(0, promoTarget - tier.lp);
+            const span = Math.max(1, promoTarget - tier.min);
+            const pct = Math.max(0, Math.min(100, Math.round(((tier.lp - tier.min) / span) * 100)));
+            if (promotionIsActive(me)) {
+              lblEl.textContent = `🔥 ${tier.nextName} 승급전 진행 중`;
+              valEl.textContent = `현재 ${tier.lp} LP`;
+              fillEl.style.width = '100%';
+            } else if (remaining === 0) {
+              lblEl.textContent = `⚡ ${tier.nextName} 승급전 도전 가능`;
+              valEl.textContent = `현재 ${tier.lp} LP (기준 ${promoTarget} LP 달성)`;
+              fillEl.style.width = '100%';
+            } else {
+              lblEl.textContent = `${tier.icon} ${tier.nextName} 승급전까지`;
+              valEl.textContent = `${remaining} LP 남음 (${tier.lp} / ${promoTarget} LP)`;
+              fillEl.style.width = `${pct}%`;
+            }
+          }
+        }
         renderHomeDistribution(me.id, t);
         const savedTodayMins = studyMinutes(me.id);
         const todayLogMins = liveStudyMinutes(me.id);
@@ -22193,6 +22241,8 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         winterVisit = { uid, day, memberId:member.id, taps:0, busy:false, done:false };
         winterDialog.dataset.taps = '0';
         document.getElementById('winter-grade').textContent='';
+        const lpRwReset = document.getElementById('winter-lp-reward');
+        if (lpRwReset) { lpRwReset.hidden = true; lpRwReset.innerHTML = ''; }
         winterDialog.querySelector('.winter-face').hidden = false;
         document.getElementById('winter-icon').textContent = '';
         document.getElementById('winter-title').textContent = '루돌프가 도착했어요!';
@@ -22336,6 +22386,22 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           document.getElementById('winter-icon').textContent = giftIconOf(gift);
           winterDialog.querySelector('.winter-face').hidden = true;
           showGiftGrade(document.getElementById('winter-grade'), GIFT_RARITIES[gift.rarity] || GIFT_RARITIES.common);
+          const lpReason = `루돌프 크리스마스 선물 (${visit.day})`;
+          const beforeMember = (shared.members || []).find(m => m.id === visit.memberId);
+          const beforeLp = beforeMember ? (Number(beforeMember.lp) || 0) : 0;
+          const alreadyGotLp = (shared.lpHistory?.[visit.memberId] || []).some(h => h && h.reason === lpReason);
+          if (!alreadyGotLp && beforeMember) {
+            addMemberLp(visit.memberId, 50, lpReason);
+            saveSharedData();
+            renderAll();
+            renderHeaderControls();
+          }
+          const afterLp = beforeMember ? (Number(beforeMember.lp) || 0) : beforeLp + 50;
+          const lpRwEl = document.getElementById('winter-lp-reward');
+          if (lpRwEl) {
+            lpRwEl.innerHTML = `<span>👑 +50 LP</span><span class="winter-lp-delta">${beforeLp} → ${afterLp} LP</span>`;
+            lpRwEl.hidden = false;
+          }
           winterStatus.textContent = SENDABLE_GIFT_FOOTER;
           markWinterClaimedLocal(visit.uid, visit.day);
           winterClose.textContent = '확인';
