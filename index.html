@@ -6592,9 +6592,15 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-2.5">
           <h4 class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-black text-slate-900"><svg class="comm-svg-ic-sm shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span>가입자에게 다이렉트 메시지 보내기</span></h4>
           <form id="admin-dm-form" class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2" novalidate>
-            <select id="admin-dm-target" aria-label="메시지 받는 가입자" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-900"></select>
-            <div class="flex items-center gap-2">
-              <input id="admin-dm-text" type="text" maxlength="1500" placeholder="메시지 입력…" class="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="admin-dm-sender" aria-label="보내는 계정" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-900">
+                <option value="admin">🛡️ 관리자 계정</option>
+                <option value="rudolph">🦌 루돌프 계정</option>
+              </select>
+              <select id="admin-dm-target" aria-label="메시지 받는 가입자" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-900"></select>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-end gap-2">
+              <textarea id="admin-dm-text" rows="4" maxlength="2000" placeholder="메시지 입력… (줄바꿈 지원)" class="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 leading-relaxed"></textarea>
               <button type="submit" class="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-black whitespace-nowrap shrink-0 transition">보내기</button>
             </div>
           </form>
@@ -7585,8 +7591,8 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         const now = new Date();
         return { ...fields, id:key, createdAt:+now, date:koreaDateKey(now), time:new Date(+now + 9 * 3600000).toISOString().slice(11, 16), read:false };
       }
-      function addDirectMessage(memberId, text, key) {
-        const message = inboxMessage({ text }, key);
+      function addDirectMessage(memberId, text, key, sender = 'admin') {
+        const message = inboxMessage({ text, ...(sender && sender !== 'admin' ? { sender } : {}) }, key);
         const mailbox = ((shared.directMessages ||= {})[memberId] ||= {});
         mailbox[message.id] = message;
       }
@@ -12423,6 +12429,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       document.getElementById('admin-dm-form')?.addEventListener('submit', e => {
         e.preventDefault();
         if (!prefs.adminMode) { showToast('관리자 모드에서만 보낼 수 있어요.', 'warn'); return; }
+        const sender = document.getElementById('admin-dm-sender')?.value === 'rudolph' ? 'rudolph' : 'admin';
         const target = (document.getElementById('admin-dm-target')?.value || '').trim();
         const textEl = document.getElementById('admin-dm-text');
         const text = (textEl?.value || '').trim();
@@ -12430,11 +12437,12 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         if (!text) { showToast('보낼 메시지를 입력해 주세요.', 'warn'); textEl?.focus(); return; }
         const targets = (shared.members || []).filter(m => m && (target === 'all' || m.id === target));
         if (!targets.length) { showToast('받는 가입자를 찾을 수 없어요.', 'warn'); return; }
-        targets.forEach(m => addDirectMessage(m.id, text));
+        targets.forEach(m => addDirectMessage(m.id, text, undefined, sender));
         if (textEl) textEl.value = '';
         saveSharedData();
         renderAll();
-        showMessageSaveStatus(target === 'all' ? `전체 가입자(${targets.length}명)에게 메시지를 보냈어요.` : `${targets[0].name}님에게 메시지를 보냈어요.`);
+        const senderPrefix = sender === 'rudolph' ? '🦌 루돌프 계정으로 ' : '';
+        showMessageSaveStatus(target === 'all' ? `${senderPrefix}전체 가입자(${targets.length}명)에게 메시지를 보냈어요.` : `${senderPrefix}${targets[0].name}님에게 메시지를 보냈어요.`);
       });
 
       function switchAdminSubTab(targetSub) {
@@ -23120,15 +23128,18 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
 
           // Update category tabs with unread dots
           const dmList = sortedInbox(shared.directMessages?.[myId]).map(([, m]) => m);
-          const adminUnread = dmList.filter(d => !d.read).length;
+          const adminDmList = dmList.filter(d => d && d.sender !== 'rudolph');
+          const rudolphDmList = dmList.filter(d => d && d.sender === 'rudolph');
+          const adminUnread = adminDmList.filter(d => !d.read).length;
+          const rudolphUnread = rudolphDmList.filter(d => !d.read).length;
           const anonUnread = countWhisperUnread() + countMyCommunityReplyUnread();
           const praises = (shared.praises && shared.praises[myId]) || [];
           const giftsUnread = typeof countUnopenedGifts === 'function' ? countUnopenedGifts() : 0;
           const knownUnread = countKnownChatUnread() + praises.filter(p => !p.read).length + giftsUnread;
-          const totalUnread = adminUnread + anonUnread + knownUnread;
+          const totalUnread = adminUnread + rudolphUnread + anonUnread + knownUnread;
           const labels = {
             all: `전체${totalUnread ? ` ${totalUnread}` : ''}`,
-            admin: `관리자${adminUnread ? ` ${adminUnread}` : ''}`,
+            admin: `관리자${(adminUnread + rudolphUnread) ? ` ${adminUnread + rudolphUnread}` : ''}`,
             anon: `익명${anonUnread ? ` ${anonUnread}` : ''}`,
             known: `아는사람${knownUnread ? ` ${knownUnread}` : ''}`
           };
@@ -23154,11 +23165,11 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
 
           const rows = [];
 
-          // 1. Admin room row
+          // 1. Admin & Rudolph room rows
           if (ucActiveCat === 'all' || ucActiveCat === 'admin') {
             const mySuggs = sortedInbox(shared.suggestions).map(([, s]) => s).filter(s => s && (s.fromId || s.memberId) === myId);
             const allAdmin = [
-              ...dmList.map(d => ({ text: d.text, ts: Number(d.createdAt || 0) })),
+              ...adminDmList.map(d => ({ text: d.text, ts: Number(d.createdAt || 0) })),
               ...mySuggs.map(s => ({ text: s.text, ts: Number(s.createdAt || 0) }))
             ].sort((a, b) => b.ts - a.ts);
             const last = allAdmin[0];
@@ -23181,6 +23192,28 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
                 </div>
               </button>`
             });
+            if (rudolphDmList.length > 0) {
+              const lastR = rudolphDmList[0];
+              rows.push({
+                ts: Number(lastR?.createdAt || 0),
+                html: `<button type="button" data-uc-open="rudolph" class="w-full px-3.5 py-3 hover:bg-slate-50 flex items-center gap-3 text-left transition">
+                  <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 border border-rose-200 flex items-center justify-center text-lg shrink-0">🦌</div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="text-xs font-black text-slate-950 truncate">루돌프</span>
+                        <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 text-[9px] font-bold shrink-0">크리스마스</span>
+                      </div>
+                      <span class="text-[10px] text-slate-400 shrink-0">${lastR?.createdAt ? formatRelTime(lastR.createdAt) : ''}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 mt-0.5">
+                      <p class="text-[11px] text-slate-500 truncate">${escapeHtml(lastR?.text || '')}</p>
+                      ${rudolphUnread ? `<span class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black leading-none shrink-0">${rudolphUnread}</span>` : ''}
+                    </div>
+                  </div>
+                </button>`
+              });
+            }
           }
 
           // 2. Anonymous whispers + My community post replies
@@ -23327,7 +23360,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           chatForm.classList.remove('hidden');
           chatInput.placeholder = '관리자에게 메시지 보내기…';
 
-          const dmEntries = sortedInbox(shared.directMessages?.[myId]);
+          const dmEntries = sortedInbox(shared.directMessages?.[myId]).filter(([, d]) => d && d.sender !== 'rudolph');
           let changed = false;
           dmEntries.forEach(([, d]) => { if (d && !d.read) { d.read = true; changed = true; } });
           if (changed) { saveSharedData(); renderHeaderControls(); }
@@ -23345,7 +23378,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
                 return `<div class="flex flex-col ${m.mine ? 'items-end' : 'items-start'} gap-0.5">
                 ${m.mine ? '' : '<span class="text-[10px] font-bold text-indigo-600 px-1">관리자</span>'}
                 <div class="flex items-end gap-1.5 max-w-[84%] ${m.mine ? 'flex-row-reverse' : ''}">
-                  <div class="px-3 py-2 rounded-2xl text-xs leading-relaxed break-words ${m.mine ? 'bg-slate-950 text-white rounded-br-sm' : 'bg-white border border-indigo-200 text-slate-900 rounded-bl-sm'}">${escapeHtml(m.text)}</div>
+                  <div class="px-3 py-2 rounded-2xl text-xs leading-relaxed break-words whitespace-pre-wrap ${m.mine ? 'bg-slate-950 text-white rounded-br-sm' : 'bg-white border border-indigo-200 text-slate-900 rounded-bl-sm'}">${escapeHtml(m.text)}</div>
                   <div class="flex items-center gap-1 text-[10px] text-slate-400 shrink-0">
                     ${canDel ? `<button type="button" data-del-uc-admin="${escapeHtml(m.id)}" class="font-bold text-slate-400 hover:text-rose-600 transition">삭제</button>` : ''}
                     <span>${escapeHtml(m.ts ? formatClockShort(m.ts) : m.label)}</span>
@@ -23354,6 +23387,30 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
               </div>`;
               }).join('')
             : '<div class="py-12 text-center text-xs text-slate-400">관리자와 주고받은 메시지가 아직 없어요.</div>';
+          if (shouldScrollBottom) msgEl.scrollTop = msgEl.scrollHeight;
+        } else if (ucActiveRoom.type === 'rudolph') {
+          titleEl.textContent = '🦌 루돌프';
+          subEl.textContent = '산타 몰래 온 크리스마스 편지 🤫';
+          chatForm.classList.add('hidden');
+
+          const rEntries = sortedInbox(shared.directMessages?.[myId]).filter(([, d]) => d && d.sender === 'rudolph');
+          let changed = false;
+          rEntries.forEach(([, d]) => { if (d && !d.read) { d.read = true; changed = true; } });
+          if (changed) { saveSharedData(); renderHeaderControls(); }
+
+          const timeline = rEntries
+            .map(([, d]) => ({ text: d.text, ts: Number(d.createdAt || 0), label: `${d.date || ''} ${d.time || ''}`.trim() }))
+            .sort((a, b) => a.ts - b.ts);
+
+          msgEl.innerHTML = timeline.length
+            ? timeline.map(m => `<div class="flex flex-col items-start gap-0.5">
+                <span class="text-[10px] font-bold text-rose-600 px-1">🦌 루돌프</span>
+                <div class="flex items-end gap-1.5 max-w-[86%]">
+                  <div class="px-3.5 py-2.5 rounded-2xl rounded-bl-sm text-xs leading-relaxed break-words whitespace-pre-wrap bg-white border border-rose-200 text-slate-900 shadow-xs">${escapeHtml(m.text)}</div>
+                  <span class="text-[10px] text-slate-400 shrink-0">${escapeHtml(m.ts ? formatClockShort(m.ts) : m.label)}</span>
+                </div>
+              </div>`).join('')
+            : '<div class="py-12 text-center text-xs text-slate-400">루돌프에게 온 메시지가 아직 없어요.</div>';
           if (shouldScrollBottom) msgEl.scrollTop = msgEl.scrollHeight;
         } else if (ucActiveRoom.type === 'known') {
           const partner = (shared.members || []).find(m => m.id === ucActiveRoom.partnerId);
