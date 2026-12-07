@@ -21462,7 +21462,8 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         const homeExposed = () => isSeason() && !document.hidden && !timerVisible() && !mainScene.inert && !document.body.classList.contains('has-dialog-open');
         const timerExposed = () => isSeason() && !document.hidden && timerVisible() && !focusScene.inert && !document.querySelector('dialog[open]');
         const rand = (a,b) => a + Math.random() * (b-a);
-        let lastShower = -Infinity, lastCrystal = -Infinity, permissionTried = false, dustTimeout;
+        let lastShower = -Infinity, lastCrystal = -Infinity, lastTrailAt = -Infinity, permissionTried = false, dustTimeout;
+        let timerDragId = null, lastDragX = 0, lastDragY = 0;
         const motionFX = new Set();
         function flake(kind, x, y, size) {
           const el = document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -21482,24 +21483,59 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           const done = () => {motionFX.delete(run);el.remove()};
           run.onfinish=done; run.oncancel=done;
         }
+        function spawnCrystalAt(x, y, burst) {
+          const rot=rand(-24,24);
+          if (burst) {
+            const size=rand(26,36);
+            animateFlake(flake('crystal',x-size/2,y-size/2,size),[
+              {transform:`scale(.28) rotate(${rot-18}deg)`,opacity:0},
+              {transform:`scale(1) rotate(${rot}deg)`,opacity:.95,offset:.27},
+              {transform:`translateY(-10px) scale(1.17) rotate(${rot+12}deg)`,opacity:0}
+            ],{duration:620,easing:'ease-out',fill:'both'});
+            if(reduced.matches) return;
+            for(let i=0;i<5;i++){
+              const a=(i+Math.random()*.55)*Math.PI*2/5, d=rand(15,34), z=rand(5,10);
+              animateFlake(flake('crystal',x-z/2,y-z/2,z),[
+                {opacity:.8,transform:'scale(.55)'},
+                {opacity:0,transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.95) rotate(42deg)`}
+              ],{duration:rand(360,530),easing:'ease-out',fill:'both'});
+            }
+            return;
+          }
+          const size=rand(15,24), driftX=rand(-6,6), driftY=rand(6,14);
+          animateFlake(flake('crystal',x-size/2,y-size/2,size),[
+            {transform:`scale(.5) rotate(${rot-12}deg)`,opacity:0},
+            {transform:`scale(1) rotate(${rot}deg)`,opacity:.88,offset:.18},
+            {transform:`translate(${driftX}px,${driftY}px) scale(.65) rotate(${rot+18}deg)`,opacity:0}
+          ],{duration:rand(760,980),easing:'ease-out',fill:'both'});
+          if(reduced.matches) return;
+          for(let i=0;i<2;i++){
+            const z=rand(4.5,8), ox=rand(-10,10), oy=rand(-10,10);
+            animateFlake(flake('crystal',x+ox-z/2,y+oy-z/2,z),[
+              {opacity:.75,transform:'scale(.5)'},
+              {opacity:0,transform:`translate(${rand(-12,12)}px,${rand(8,18)}px) scale(.85) rotate(36deg)`}
+            ],{duration:rand(520,760),easing:'ease-out',fill:'both'});
+          }
+        }
         function crystalTap(e) {
           if (!timerExposed() || e.button > 0 || e.target.closest('button,a,input,select,textarea')) return;
-          const now=performance.now(); if(now-lastCrystal<75) return; lastCrystal=now;
-          const b=timerAir.getBoundingClientRect(), x=e.clientX-b.left, y=e.clientY-b.top;
-          const size=rand(26,36), rot=rand(-22,22);
-          animateFlake(flake('crystal',x-size/2,y-size/2,size),[
-            {transform:`scale(.28) rotate(${rot-18}deg)`,opacity:0},
-            {transform:`scale(1) rotate(${rot}deg)`,opacity:.95,offset:.27},
-            {transform:`translateY(-10px) scale(1.17) rotate(${rot+12}deg)`,opacity:0}
-          ],{duration:620,easing:'ease-out',fill:'both'});
-          if(reduced.matches) return;
-          for(let i=0;i<5;i++){
-            const a=(i+Math.random()*.55)*Math.PI*2/5, d=rand(15,34), z=rand(5,10);
-            animateFlake(flake('crystal',x-z/2,y-z/2,z),[
-              {opacity:.8,transform:'scale(.55)'},
-              {opacity:0,transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.95) rotate(42deg)`}
-            ],{duration:rand(360,530),easing:'ease-out',fill:'both'});
-          }
+          timerDragId = e.pointerId;
+          lastDragX = e.clientX; lastDragY = e.clientY;
+          const now=performance.now(); if(now-lastCrystal<75) return; lastCrystal=now; lastTrailAt=now;
+          const b=timerAir.getBoundingClientRect();
+          spawnCrystalAt(e.clientX-b.left, e.clientY-b.top, true);
+        }
+        function crystalDrag(e) {
+          if (e.pointerId !== timerDragId || !timerExposed()) return;
+          const dist = Math.hypot(e.clientX - lastDragX, e.clientY - lastDragY);
+          const now = performance.now();
+          if (dist < 14 && (now - lastTrailAt < 45 || dist < 6)) return;
+          lastDragX = e.clientX; lastDragY = e.clientY; lastTrailAt = now;
+          const b=timerAir.getBoundingClientRect();
+          spawnCrystalAt(e.clientX-b.left, e.clientY-b.top, false);
+        }
+        function endCrystalDrag(e) {
+          if (e.pointerId === timerDragId) timerDragId = null;
         }
         function shower(power=0.65) {
           if (!timerExposed()) return;
@@ -21528,6 +21564,9 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           }
         }
         focusScene.addEventListener('pointerdown',crystalTap,{passive:true});
+        focusScene.addEventListener('pointermove',crystalDrag,{passive:true});
+        focusScene.addEventListener('pointerup',endCrystalDrag,{passive:true});
+        focusScene.addEventListener('pointercancel',endCrystalDrag,{passive:true});
         function ensureMotionPermission() {
           const dm=window.DeviceMotionEvent;
           if(permissionTried || reduced.matches || typeof dm?.requestPermission!=='function') return;
@@ -21537,7 +21576,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         focusScene.addEventListener('click', ensureMotionPermission, {passive:true});
         function clearTimerWeather(){
           for(const run of motionFX)run.cancel(); motionFX.clear();timerAir.replaceChildren();
-          clearTimeout(dustTimeout);dustTimeout=null;field.classList.remove('is-dusted');lastShower=lastCrystal=-Infinity;
+          clearTimeout(dustTimeout);dustTimeout=null;timerDragId=null;field.classList.remove('is-dusted');lastShower=lastCrystal=lastTrailAt=-Infinity;
         }
 
         // --- 1. Interactive Banner Christmas Bulbs ---
