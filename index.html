@@ -550,7 +550,7 @@
     .member-badge-count { flex: none; color: var(--muted); font-size: .67rem; font-weight: 800; white-space: nowrap; }
     .member-roster-empty { grid-column: 1 / -1; margin: 0; padding: 10px 16px; color: var(--muted); font-size: .82rem; }
 
-    @media (max-width: 365px) { #group-status-grid, #group-room-members-list { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 295px) { #group-status-grid, #group-room-members-list { grid-template-columns: minmax(0, 1fr); } }
     @media (min-width: 650px) { #group-status-grid, #group-room-members-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (min-width: 1020px) { #group-status-grid, #group-room-members-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     @media (max-width: 470px) {
@@ -1475,8 +1475,6 @@
     .focus-theme-switch button { min-height:34px; padding:.35rem .65rem; font-size:.72rem; color:var(--focus-subtle); border-radius:6px; font-weight:700 }
     .focus-theme-switch button[aria-pressed="true"] { color:var(--focus-fg); background:color-mix(in srgb,var(--focus-fg) 10%,transparent); }
     .focus-top-controls {display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:.35rem}
-    #focus-native-fullscreen {min-height:38px;padding:0 .65rem;color:var(--focus-subtle);font-size:.72rem;border-radius:8px}
-    #focus-native-fullscreen:hover,#focus-native-fullscreen[aria-pressed="true"] {color:var(--focus-fg);background:color-mix(in srgb,var(--focus-fg) 10%,transparent)}
     #focus-rest-label,#focus-rest-note {color:var(--focus-subtle); font-size:clamp(.7rem,2.2vw,.85rem);font-variant-numeric:tabular-nums}
     #focus-rest-note {min-height:1.35em;line-height:1.45}
     #header-more-menu [data-just-unlocked] {outline:2px solid var(--focus-ring);outline-offset:3px;z-index:1}
@@ -3825,11 +3823,106 @@
         font-size: 0.62rem;
       }
 
-      /* 8. Members / Lounge & Group Room */
+      /* 8. Members / Lounge & Group Room (Galaxy Z Flip 2-column compact layout) */
       #group-status-grid,
       #group-room-members-list {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .member-card {
+        --member-card-padding: 7px;
+        --member-portrait-size: 26px;
+        --member-portrait-inset: 2px;
+        --member-identity-height: 40px;
+        --member-portrait-drop: 3px;
+        --member-name-inset: calc(var(--member-portrait-size) + 8px);
+      }
+      .member-card-details {
+        gap: 4px;
+        border-radius: 13px;
+      }
+      .member-card[data-has-menu] .member-identity {
+        padding-right: 20px;
+      }
+      .member-avatar {
+        border-radius: 8px;
+        font-size: 0.65rem;
+      }
+      .member-avatar-bolt {
+        width: 11px;
+        height: 11px;
+        right: -3px;
+        bottom: -3px;
+        font-size: 7px;
+      }
+      .member-portrait-flame {
+        transform: translate(-50%, -57%) scale(0.74);
+      }
+      .member-name {
+        font-size: 0.76rem;
+        line-height: 1.18;
+      }
+      .member-title {
+        font-size: 0.56rem;
+      }
+      .member-card-actions {
+        top: 5px;
+        right: 5px;
+      }
+      .member-card-menu {
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+        font-size: 0.82rem;
+      }
+      .member-rank-line {
+        min-height: 2.1em;
+        gap: 2px 5px;
+        font-size: 0.58rem;
+        line-height: 1.25;
+      }
+      .member-rank {
+        gap: 3px;
+      }
+      .member-rank::before {
+        width: 7px;
+        height: 8px;
+      }
+      .member-study {
+        gap: 2px;
+        padding: 5px 6px 6px;
+        border-radius: 9px;
+      }
+      .member-study-label {
+        gap: 4px;
+        font-size: 0.57rem;
+      }
+      .member-study-time {
+        font-size: 0.96rem;
+        letter-spacing: -0.04em;
+      }
+      .member-song-ticker {
+        padding: 1px 4px;
+        gap: 3px;
+      }
+      .member-song-marquee {
+        font-size: 0.54rem;
+      }
+      .member-badges {
+        gap: 3px;
+        min-height: 19px;
+      }
+      .member-badges .badge-pill {
+        font-size: 0.57rem;
+        padding-inline: 5px;
+      }
+      .member-badge-count {
+        font-size: 0.6rem;
+      }
+      .room-member-card {
+        padding: 8px 9px;
+        gap: 4px;
+        border-radius: 12px;
       }
       .member-roster-header {
         padding: 10px 12px;
@@ -3972,6 +4065,15 @@
       }
       #starter-clear-title {
         font-size: 1.08rem !important;
+      }
+    }
+
+    /* Ultra-narrow folded cover screen fallback (<= 295px) */
+    @media (max-width: 295px) {
+      #group-status-grid,
+      #group-room-members-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
       }
     }
 
@@ -4549,19 +4651,31 @@ body.has-dialog-open #winter-home-air{display:none}
 #focus-winter-air,#focus-snowfield{display:none}
 body[data-christmas] #focus-winter-air{display:block;position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;contain:strict}
 body[data-christmas] #focus-overlay .focus-shell{z-index:2}
+body[data-christmas] #focus-overlay .focus-top-controls,
+body[data-christmas] #focus-overlay .focus-screen,
+body[data-christmas] #focus-overlay .focus-view-switch{position:relative;z-index:2}
 body[data-christmas] #focus-panel-timer{touch-action:none}
-body[data-christmas] #focus-snowfield:not([hidden]){display:block;position:relative;flex:none;isolation:isolate;overflow:hidden;pointer-events:none;--field-max:min(29vh,48vw,246px);--field-max:min(29svh,48vw,246px);height:calc(38px + (var(--field-max) - 38px) * var(--winter-growth,0));max-width:820px;width:100%;margin:0 auto}
-#focus-snowfield .bank{position:absolute;inset:auto 0 0;width:100%;height:42%;opacity:.83}
-#focus-snowfield .friend{position:absolute;bottom:2%;height:96%;width:auto;max-width:46%;overflow:visible}
-#focus-snowfield .friend-a{left:clamp(2%,11vw,18%)}
-#focus-snowfield .friend-b{right:clamp(3%,13vw,21%);height:83%;bottom:1%}
+body[data-christmas] #focus-snowfield:not([hidden]){display:block;position:fixed;inset:0;z-index:1;isolation:isolate;overflow:hidden;pointer-events:none;width:100%;max-width:none;height:100vh;height:100svh;margin:0}
+body[data-christmas][data-dark="true"] #focus-snowfield:not([hidden]),
+body[data-christmas] #focus-overlay[data-focus-theme="home"] #focus-snowfield:not([hidden]){opacity:calc(.92 - .22 * var(--winter-growth,0))}
+body[data-christmas] #focus-timer-display,
+body[data-christmas] #focus-today-total,
+body[data-christmas] #focus-rest-label,
+body[data-christmas] #focus-rest-note{text-shadow:0 2px 14px color-mix(in srgb,var(--focus-bg) 82%,transparent),0 1px 4px color-mix(in srgb,var(--focus-bg) 68%,transparent)}
+body[data-christmas] #focus-overlay #focus-end-btn,
+body[data-christmas] #focus-overlay .focus-view-switch{background:color-mix(in srgb,var(--focus-bg) 52%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:12px}
+body[data-christmas] #focus-overlay .focus-view-switch{align-self:center;padding:.2rem .45rem}
+#focus-snowfield .bank{position:absolute;inset:auto 0 0;width:100%;height:calc(26px + (34svh - 26px) * var(--winter-growth,0));opacity:.84}
+#focus-snowfield .friend{position:absolute;width:auto;max-width:none;overflow:visible;will-change:height,transform}
+#focus-snowfield .friend-a{left:calc(clamp(4%,10vw,16%) - 16vw * var(--winter-growth,0));bottom:calc(-6svh * var(--winter-growth,0));height:calc(56px + (112svh - 56px) * var(--winter-growth,0))}
+#focus-snowfield .friend-b{right:calc(clamp(4%,10vw,16%) - 16vw * var(--winter-growth,0));bottom:calc(-5svh * var(--winter-growth,0));height:calc(48px + (98svh - 48px) * var(--winter-growth,0))}
 #focus-snowfield .cap-dust{opacity:calc(.16 + .84 * var(--winter-growth,0))}
 #focus-snowfield.is-dusted .cap-dust{animation:focus-powder 1.8s ease-out}
 @keyframes focus-powder{0%,45%{opacity:1}100%{opacity:calc(.16 + .84 * var(--winter-growth,0))}}
 #focus-winter-air svg{position:absolute;overflow:visible;color:#d9f5ff;filter:drop-shadow(0 0 1px #417295);pointer-events:none}
 #focus-winter-air .powder{position:absolute;top:-12px;border-radius:100%;background:#e9f7ff;box-shadow:inset -.6px -1px 1px #93bad0,0 0 1px #57819a;pointer-events:none}
 #focus-winter-air .crystal{color:#effbff;filter:drop-shadow(0 0 1px #39708e) drop-shadow(0 1px 2px #5595b977)}
-@media(max-height:530px){body[data-christmas] #focus-snowfield:not([hidden]){--field-max:min(15vh,92px);height:calc(25px + (var(--field-max) - 25px) * var(--winter-growth,0))}}
+@media(max-height:530px){#focus-snowfield .friend-a{height:calc(42px + (108svh - 42px) * var(--winter-growth,0))}#focus-snowfield .friend-b{height:calc(36px + (94svh - 36px) * var(--winter-growth,0))}}
 @media(prefers-reduced-motion:reduce){#focus-snowfield.is-dusted .cap-dust{animation:none}}
 #winter-dialog #winter-grade:empty,#winter-dialog .winter-face[hidden]{display:none!important}
 #winter-dialog #winter-grade:not(:empty){display:inline-block;margin:4px auto 6px}
@@ -4583,6 +4697,316 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
 .medal-constellation{--medal-ink:#fff1b6;--medal-rim:#d0aa65;--medal-surface:radial-gradient(circle at 18% 22%,#fff9ce 0 .65px,transparent 1.2px),radial-gradient(circle at 80% 76%,#d7c1ff 0 .8px,transparent 1.4px),linear-gradient(110deg,#1c213e,#40315d 60%,#1b2244)}
 .medal-glacier{--medal-ink:#143857;--medal-rim:#69aabc;--medal-surface:linear-gradient(132deg,transparent 21%,#fff9 21% 28%,transparent 28% 64%,#87c9d94d 64% 76%,transparent 76%),linear-gradient(115deg,#e5faff,#b7e7e9 50%,#dcdcf6)}
 #custom-badge-sample{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+
+    /* === 2X LP BURNING EVENT (Warm Gold, Christmas & Dark Mode Harmonized) === */
+    @keyframes burningBreath {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.34), 0 6px 18px -6px rgba(217, 119, 6, 0.38); }
+      50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.08), 0 10px 24px -6px rgba(245, 158, 11, 0.52); }
+    }
+    @keyframes burningShimmer {
+      0% { background-position: -180% 0; }
+      100% { background-position: 180% 0; }
+    }
+    .burning-event-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 13px;
+      border-radius: 16px;
+      border: 1px solid rgba(217, 119, 6, 0.36);
+      background: linear-gradient(115deg, #fffbeb 0%, #fef3c7 52%, #fff7ed 100%);
+      color: #78350f;
+      box-shadow: 0 6px 16px -12px rgba(180, 83, 9, 0.45);
+      overflow: hidden;
+    }
+    .burning-event-bar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+      background-size: 220% 100%;
+      animation: burningShimmer 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    body[data-dark="true"] .burning-event-bar {
+      border-color: rgba(251, 191, 36, 0.38);
+      background: linear-gradient(115deg, rgba(120, 53, 15, 0.34) 0%, rgba(146, 64, 14, 0.24) 55%, rgba(30, 41, 59, 0.72) 100%);
+      color: #fde68a;
+      box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.65);
+    }
+    body[data-dark="true"] .burning-event-bar::before {
+      background: linear-gradient(110deg, transparent 30%, rgba(253, 230, 138, 0.12) 50%, transparent 70%);
+      background-size: 220% 100%;
+    }
+    body[data-christmas] .burning-event-bar {
+      border-color: rgba(217, 155, 62, 0.48);
+    }
+    .burning-event-left {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .burning-emblem {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      background: linear-gradient(145deg, #f59e0b, #d97706);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 8px -2px rgba(217, 119, 6, 0.5);
+    }
+    .burning-emblem svg { width: 15px; height: 15px; }
+    .burning-event-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 1px;
+    }
+    .burning-event-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .burning-event-title {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: #78350f;
+    }
+    body[data-dark="true"] .burning-event-title { color: #fef3c7; }
+    .burning-event-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #92400e;
+      opacity: 0.9;
+    }
+    body[data-dark="true"] .burning-event-sub { color: #fcd34d; opacity: 0.85; }
+    .burning-x2-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      color: #ffffff;
+      line-height: 1.5;
+    }
+    .burning-event-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: none;
+    }
+    .burning-dday-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(217, 119, 6, 0.32);
+      color: #92400e;
+      white-space: nowrap;
+    }
+    body[data-dark="true"] .burning-dday-chip {
+      background: rgba(15, 23, 42, 0.55);
+      border-color: rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+    }
+    .burning-info-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #92400e;
+      color: #fffbeb;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 140ms ease, background 140ms ease;
+      white-space: nowrap;
+    }
+    .burning-info-btn:hover { background: #78350f; transform: translateY(-0.5px); }
+    body[data-dark="true"] .burning-info-btn {
+      background: #f59e0b;
+      color: #1c1917;
+    }
+    body[data-dark="true"] .burning-info-btn:hover { background: #fbbf24; }
+
+    /* Focus Start Button x2 Chip */
+    body[data-burning="true"] #btn-open-focus {
+      animation: burningBreath 3.2s ease-in-out infinite;
+      white-space: nowrap;
+      gap: 5px;
+    }
+    body[data-burning="true"] #btn-open-focus > span:first-of-type {
+      white-space: nowrap;
+    }
+    .burning-btn-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: 1px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 900;
+      line-height: 1.35;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #1c1917;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      flex: none;
+      vertical-align: middle;
+    }
+    #btn-open-focus .burning-btn-chip svg {
+      width: 10px !important;
+      height: 10px !important;
+      background: none !important;
+      color: currentColor !important;
+      flex: none;
+    }
+    .burning-btn-chip::after { content: attr(data-mult); }
+
+    /* Focus Overlay Burning Status Pill */
+    .focus-burning-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 auto 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(217, 119, 6, 0.42);
+      color: #92400e;
+      backdrop-filter: blur(8px);
+    }
+    .focus-burning-pill svg { width: 13px; height: 13px; color: #d97706; flex: none; }
+    body[data-dark="true"] .focus-burning-pill,
+    #focus-overlay[data-focus-theme="home"] .focus-burning-pill {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(251, 191, 36, 0.48);
+      color: #fde68a;
+    }
+    body[data-dark="true"] .focus-burning-pill svg,
+    #focus-overlay[data-focus-theme="home"] .focus-burning-pill svg {
+      color: #fbbf24;
+    }
+    /* Burning Event Info Modal (Light & Dark harmonized) */
+    .burning-modal-hero {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      background: rgba(254, 243, 199, 0.65);
+      color: #78350f;
+    }
+    .burning-modal-hero-sub { font-size: 11px; font-weight: 600; color: #92400e; }
+    .burning-modal-box {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+    }
+    .burning-modal-val { color: #b45309; font-weight: 800; }
+    body[data-dark="true"] .burning-modal-hero {
+      border-color: rgba(251, 191, 36, 0.38);
+      background: rgba(120, 53, 15, 0.34);
+      color: #fef3c7;
+    }
+    body[data-dark="true"] .burning-modal-hero-sub { color: #fcd34d; }
+    body[data-dark="true"] .burning-modal-box {
+      border-color: #334155;
+      background: rgba(15, 23, 42, 0.72);
+      color: #e2e8f0;
+    }
+    body[data-dark="true"] .burning-modal-val { color: #fbbf24; }
+
+    /* Home LP Card & Study Cell Gold Accent during Burning Event */
+    body[data-burning="true"] #home-lp-panel {
+      border-color: rgba(217, 119, 6, 0.42);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.12), 0 10px 24px -18px rgba(217, 119, 6, 0.55);
+    }
+    body[data-burning="true"][data-dark="true"] #home-lp-panel {
+      border-color: rgba(251, 191, 36, 0.36);
+    }
+    .burning-mini-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: 4px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 900;
+      line-height: 1.5;
+      background: rgba(245, 158, 11, 0.18);
+      color: #b45309;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      vertical-align: middle;
+    }
+    .burning-mini-tag svg { width: 9px; height: 9px; flex: none; }
+    body[data-dark="true"] .burning-mini-tag {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+    body[data-burning="true"] #home-lp-panel .lp-study {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: linear-gradient(180deg, rgba(254, 243, 199, 0.42), rgba(255, 251, 235, 0.15));
+    }
+    body[data-burning="true"][data-dark="true"] #home-lp-panel .lp-study {
+      border-color: rgba(251, 191, 36, 0.38);
+      background: linear-gradient(180deg, rgba(180, 83, 9, 0.24), rgba(120, 53, 15, 0.1));
+    }
+    .lp-entry-burning-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 900;
+      background: rgba(245, 158, 11, 0.18);
+      color: #b45309;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+    .lp-entry-burning-tag svg { width: 9px; height: 9px; flex: none; }
+    body[data-dark="true"] .lp-entry-burning-tag {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .burning-event-bar::before,
+      body[data-burning="true"] #btn-open-focus {
+        animation: none !important;
+      }
+    }
 </style>
 </head>
 <body data-theme="white" class="bg-white text-slate-950 min-h-screen antialiased">
@@ -4741,10 +5165,13 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           <button type="button" data-focus-theme-choice="plain" aria-pressed="true">기본</button>
           <button type="button" data-focus-theme-choice="home" aria-pressed="false">홈 테마</button>
         </div>
-        <button id="focus-native-fullscreen" type="button" aria-pressed="false" class="hidden">전체 화면</button>
       </div>
       <section class="focus-screen" id="focus-panel-timer" aria-labelledby="focus-view-timer">
         <div class="focus-time-stage">
+          <div id="focus-burning-pill" class="focus-burning-pill hidden" aria-live="polite">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 2.4c.5 2.7-.6 4.7-2 6.2-1.2 1.3-2.3 2.5-2.3 4.3 0 2 1.5 3.6 3.5 3.6 2.1 0 3.7-1.6 3.7-3.8 0-1.2-.5-2.3-1.2-3.2 2.4 1.1 4.2 3.5 4.2 6.4 0 3.8-3 6.8-6.7 6.8s-6.7-3-6.7-6.8c0-3.3 1.9-5.8 4-8.1 1.6-1.7 3.1-3.3 3.5-5.4Z"/></svg>
+            <span>LP 2배 버닝 적립 중 · 시간당 +6 LP</span>
+          </div>
           <p id="focus-rest-label" class="hidden">남은 휴식</p>
           <div id="focus-timer-display">00:00:00</div>
           <p id="focus-today-total">공부 시간 누적 00:00:00</p>
@@ -5298,6 +5725,24 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       <button type="button" id="winter-resume" hidden>루돌프 출석 선물 받기</button>
       <button type="button" id="season-replay" hidden>크리스마스 카드 보기</button>
     </div>
+    <section id="burning-event-bar" class="burning-event-bar hidden" aria-label="LP 2배 버닝 이벤트">
+      <div class="burning-event-left">
+        <span class="burning-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 2.4c.5 2.7-.6 4.7-2 6.2-1.2 1.3-2.3 2.5-2.3 4.3 0 2 1.5 3.6 3.5 3.6 2.1 0 3.7-1.6 3.7-3.8 0-1.2-.5-2.3-1.2-3.2 2.4 1.1 4.2 3.5 4.2 6.4 0 3.8-3 6.8-6.7 6.8s-6.7-3-6.7-6.8c0-3.3 1.9-5.8 4-8.1 1.6-1.7 3.1-3.3 3.5-5.4Z"/></svg>
+        </span>
+        <div class="burning-event-copy">
+          <div class="burning-event-title-row">
+            <span class="burning-event-title">공부 LP 2배 버닝 이벤트</span>
+            <span class="burning-x2-pill">×2</span>
+          </div>
+          <span class="burning-event-sub">공부시간 · 교시 출석 LP가 2배로 적립돼요</span>
+        </div>
+      </div>
+      <div class="burning-event-right">
+        <span id="burning-dday-chip" class="burning-dday-chip">12/19까지</span>
+        <button id="burning-info-btn" type="button" class="burning-info-btn">안내</button>
+      </div>
+    </section>
     <!-- Promotion Series Banner -->
     <section id="promo-action-bar" class="hidden rounded-2xl border border-amber-400 bg-amber-50/90 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <div class="space-y-0.5 min-w-0">
@@ -5328,7 +5773,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           <div class="study-home-content">
             <div class="study-home-actions">
               <button id="btn-open-focus" type="button" class="ed-btn-accent rounded-xl font-black" aria-haspopup="dialog">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 10v4l2.5 1.5M9 2h6m4 4-1.6 1.6"/></svg><span>집중 시작하기</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 10v4l2.5 1.5M9 2h6m4 4-1.6 1.6"/></svg><span>집중 시작하기</span><span id="focus-burning-badge" class="burning-btn-chip hidden" data-mult="×2" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 2.4c.5 2.7-.6 4.7-2 6.2-1.2 1.3-2.3 2.5-2.3 4.3 0 2 1.5 3.6 3.5 3.6 2.1 0 3.7-1.6 3.7-3.8 0-1.2-.5-2.3-1.2-3.2 2.4 1.1 4.2 3.5 4.2 6.4 0 3.8-3 6.8-6.7 6.8s-6.7-3-6.7-6.8c0-3.3 1.9-5.8 4-8.1 1.6-1.7 3.1-3.3 3.5-5.4Z"/></svg></span>
               </button>
             </div>
             <div class="study-today-stat">
@@ -5371,7 +5816,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           <button id="home-open-lp-history" type="button" class="planner-button">LP 기록 보기</button>
         </div>
         <dl class="lp-summary">
-          <div class="lp-study"><dt>공부시간</dt><dd id="home-lp-earned-study">0 LP</dd></div>
+          <div class="lp-study"><dt>공부시간<span id="home-lp-burning-tag" class="burning-mini-tag hidden"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 2.4c.5 2.7-.6 4.7-2 6.2-1.2 1.3-2.3 2.5-2.3 4.3 0 2 1.5 3.6 3.5 3.6 2.1 0 3.7-1.6 3.7-3.8 0-1.2-.5-2.3-1.2-3.2 2.4 1.1 4.2 3.5 4.2 6.4 0 3.8-3 6.8-6.7 6.8s-6.7-3-6.7-6.8c0-3.3 1.9-5.8 4-8.1 1.6-1.7 3.1-3.3 3.5-5.4Z"/></svg>×2</span></dt><dd id="home-lp-earned-study">0 LP</dd></div>
           <div class="lp-challenge"><dt>챌린지</dt><dd id="home-lp-earned-challenge">0 LP</dd></div>
           <div><dt>기타</dt><dd id="home-lp-earned-other">0 LP</dd></div>
         </dl>
@@ -7591,8 +8036,8 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         const now = new Date();
         return { ...fields, id:key, createdAt:+now, date:koreaDateKey(now), time:new Date(+now + 9 * 3600000).toISOString().slice(11, 16), read:false };
       }
-      function addDirectMessage(memberId, text, key, sender = 'admin') {
-        const message = inboxMessage({ text, ...(sender && sender !== 'admin' ? { sender } : {}) }, key);
+      function addDirectMessage(memberId, text, key, sender = 'admin', extra = null) {
+        const message = inboxMessage({ text, ...(sender && sender !== 'admin' ? { sender } : {}), ...(extra && typeof extra === 'object' ? extra : {}) }, key);
         const mailbox = ((shared.directMessages ||= {})[memberId] ||= {});
         mailbox[message.id] = message;
       }
@@ -8262,11 +8707,174 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         }
       }
 
+      function safeReadStateKey(raw) {
+        return String(raw || '').replace(/%/g, '%25').replace(/\./g, '%2E').replace(/#/g, '%23').replace(/\$/g, '%24').replace(/\//g, '%2F').replace(/\[/g, '%5B').replace(/\]/g, '%5D');
+      }
+      function createEmptyCloudReadState() {
+        return { adminSeenSurveys: {}, knownChats: {}, postReplyAt: 0, communitySeenAt: 0, readDmIds: {}, readPraiseIds: {}, guideRead: false };
+      }
+      let cloudReadState = createEmptyCloudReadState();
+      function resetCloudReadState() {
+        cloudReadState = createEmptyCloudReadState();
+      }
+      function writeCloudReadStatePatch(patch) {
+        if (filePreview || !privateRef || !currentAuthUser || !patch || !Object.keys(patch).length) return;
+        privateRef.child('readState').update(patch).catch(() => {});
+      }
+      function isAdminSurveySeen(surveyKey) {
+        if (!surveyKey) return false;
+        if (Array.isArray(prefs.adminSeenSurveys) && prefs.adminSeenSurveys.includes(surveyKey)) return true;
+        return !!cloudReadState.adminSeenSurveys?.[safeReadStateKey(surveyKey)];
+      }
+      function markAdminSurveysSeen(keys) {
+        const list = (Array.isArray(keys) ? keys : [keys]).filter(Boolean);
+        if (!list.length) return false;
+        const seen = new Set(prefs.adminSeenSurveys || []);
+        const patch = {};
+        let changed = false;
+        for (const k of list) {
+          const sk = safeReadStateKey(k);
+          if (!seen.has(k)) { seen.add(k); changed = true; }
+          if (!cloudReadState.adminSeenSurveys[sk]) {
+            cloudReadState.adminSeenSurveys[sk] = k;
+            patch[`adminSeenSurveys/${sk}`] = k;
+            changed = true;
+          }
+        }
+        if (changed) {
+          prefs.adminSeenSurveys = [...seen];
+          savePrefs();
+          writeCloudReadStatePatch(patch);
+        }
+        return changed;
+      }
+      function isDmRead(d, key) {
+        if (!d) return true;
+        if (d.read) return true;
+        const k = key || d.id;
+        return !!(k && cloudReadState.readDmIds?.[safeReadStateKey(k)]);
+      }
+      function markDmIdsRead(keys) {
+        const list = (Array.isArray(keys) ? keys : [keys]).filter(Boolean);
+        if (!list.length) return false;
+        const patch = {};
+        for (const k of list) {
+          const sk = safeReadStateKey(k);
+          if (!cloudReadState.readDmIds[sk]) {
+            cloudReadState.readDmIds[sk] = true;
+            patch[`readDmIds/${sk}`] = true;
+          }
+        }
+        if (Object.keys(patch).length) {
+          writeCloudReadStatePatch(patch);
+          return true;
+        }
+        return false;
+      }
+      function isPraiseRead(p) {
+        if (!p) return true;
+        if (p.read) return true;
+        return !!(p.id && cloudReadState.readPraiseIds?.[safeReadStateKey(p.id)]);
+      }
+      function markPraiseIdsRead(ids) {
+        const list = (Array.isArray(ids) ? ids : [ids]).filter(Boolean);
+        if (!list.length) return false;
+        const patch = {};
+        for (const id of list) {
+          const sk = safeReadStateKey(id);
+          if (!cloudReadState.readPraiseIds[sk]) {
+            cloudReadState.readPraiseIds[sk] = true;
+            patch[`readPraiseIds/${sk}`] = true;
+          }
+        }
+        if (Object.keys(patch).length) {
+          writeCloudReadStatePatch(patch);
+          return true;
+        }
+        return false;
+      }
+      function syncCloudReadStateFromRecord(record) {
+        const rs = (record && record.readState && typeof record.readState === 'object') ? record.readState : {};
+        const backfill = {};
+        // 1. Admin seen surveys (union of cloud + local)
+        const cloudSurveys = (rs.adminSeenSurveys && typeof rs.adminSeenSurveys === 'object') ? rs.adminSeenSurveys : {};
+        const mergedSurveySet = new Set(prefs.adminSeenSurveys || []);
+        for (const [sk, val] of Object.entries(cloudSurveys)) {
+          if (!val) continue;
+          cloudReadState.adminSeenSurveys[sk] = val;
+          if (typeof val === 'string') mergedSurveySet.add(val);
+        }
+        for (const localKey of (prefs.adminSeenSurveys || [])) {
+          if (!localKey) continue;
+          const sk = safeReadStateKey(localKey);
+          if (!cloudSurveys[sk]) {
+            cloudReadState.adminSeenSurveys[sk] = localKey;
+            backfill[`adminSeenSurveys/${sk}`] = localKey;
+          }
+        }
+        if (mergedSurveySet.size !== (prefs.adminSeenSurveys || []).length) {
+          prefs.adminSeenSurveys = [...mergedSurveySet];
+          savePrefs();
+        }
+        // 2. Known 1:1 chats read timestamps (max per pairKey)
+        const cloudKnown = (rs.knownChats && typeof rs.knownChats === 'object') ? rs.knownChats : {};
+        let localKnown = {};
+        try { localKnown = JSON.parse(localStorage.getItem(storageScope + 'iluvstudy_seen_known_chat_map') || '{}') || {}; } catch {}
+        let localKnownChanged = false;
+        for (const [pk, ts] of Object.entries(cloudKnown)) {
+          const n = Number(ts || 0);
+          if (n > Number(cloudReadState.knownChats[pk] || 0)) cloudReadState.knownChats[pk] = n;
+          if (n > Number(localKnown[pk] || 0)) { localKnown[pk] = n; localKnownChanged = true; }
+        }
+        for (const [pk, ts] of Object.entries(localKnown)) {
+          const n = Number(ts || 0);
+          if (n > Number(cloudKnown[pk] || 0)) {
+            cloudReadState.knownChats[pk] = n;
+            backfill[`knownChats/${safeReadStateKey(pk)}`] = n;
+          }
+        }
+        if (localKnownChanged) {
+          try { localStorage.setItem(storageScope + 'iluvstudy_seen_known_chat_map', JSON.stringify(localKnown)); } catch {}
+        }
+        // 3. My community post reply read timestamp
+        const cloudPostReply = Number(rs.postReplyAt || 0);
+        let localPostReply = 0;
+        try { localPostReply = Number(localStorage.getItem(storageScope + 'iluvstudy_seen_post_reply_at') || 0); } catch {}
+        const mergedPostReply = Math.max(cloudPostReply, localPostReply, Number(cloudReadState.postReplyAt || 0));
+        cloudReadState.postReplyAt = mergedPostReply;
+        if (mergedPostReply > localPostReply) {
+          try { localStorage.setItem(storageScope + 'iluvstudy_seen_post_reply_at', String(mergedPostReply)); } catch {}
+        }
+        if (mergedPostReply > cloudPostReply) backfill.postReplyAt = mergedPostReply;
+        // 4. Community feed seen timestamp
+        const cloudCommSeen = Number(rs.communitySeenAt || 0);
+        let localCommSeen = 0;
+        try { localCommSeen = Number(localStorage.getItem(storageScope + 'iluvstudy_seen_community_at') || 0); } catch {}
+        const mergedCommSeen = Math.max(cloudCommSeen, localCommSeen, Number(cloudReadState.communitySeenAt || 0));
+        cloudReadState.communitySeenAt = mergedCommSeen;
+        if (mergedCommSeen > localCommSeen) {
+          try { localStorage.setItem(storageScope + 'iluvstudy_seen_community_at', String(mergedCommSeen)); } catch {}
+        }
+        if (mergedCommSeen > cloudCommSeen) backfill.communitySeenAt = mergedCommSeen;
+        // 5. Read DM & praise IDs
+        const cloudDms = (rs.readDmIds && typeof rs.readDmIds === 'object') ? rs.readDmIds : {};
+        for (const [sk, v] of Object.entries(cloudDms)) { if (v) cloudReadState.readDmIds[sk] = true; }
+        const cloudPraises = (rs.readPraiseIds && typeof rs.readPraiseIds === 'object') ? rs.readPraiseIds : {};
+        for (const [sk, v] of Object.entries(cloudPraises)) { if (v) cloudReadState.readPraiseIds[sk] = true; }
+        // 6. Guide read state
+        if (rs.guideRead) {
+          cloudReadState.guideRead = true;
+          if (prefs.guideHintUnread) { prefs.guideHintUnread = false; savePrefs(); }
+        }
+        if (Object.keys(backfill).length) writeCloudReadStatePatch(backfill);
+      }
+
       function listenToPrivatePlanner(ref) {
         plannerReadFailed = false;
         ref.on('value', snap => {
           if (privateRef !== ref || currentAuthUser?.uid !== ref.key) return;
           const record = snap.val() || {};
+          syncCloudReadStateFromRecord(record);
           if (record.status === 'withdrawn' && withdrawingUid !== ref.key) {
             plannerFlight = null;
             pendingPlannerDays = {};
@@ -8282,6 +8890,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           if (!plannerFailures) plannerSyncError = '';
           updateCloudPill();
           renderAll();
+          if (typeof updateWhisperBadges === 'function') updateWhisperBadges();
           flushPlannerDays();
         }, err => {
           if (privateRef !== ref) return;
@@ -8340,6 +8949,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       function detachPrivateDb() {
         if (privateRef) { try { privateRef.off(); } catch (e) {} privateRef = null; }
         if (allPrivateRef) { try { allPrivateRef.off(); } catch (e) {} allPrivateRef = null; }
+        resetCloudReadState();
         myPrivateData = { onboardingSurvey: null, motemote: {} };
         allPrivateData = {};
         clearTimeout(plannerRetryTimer);
@@ -8767,9 +9377,11 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           if (!shared.periodLpRewarded[dateStr][memberId]) shared.periodLpRewarded[dateStr][memberId] = {};
           if (!shared.periodLpRewarded[dateStr][memberId][pid]) {
             shared.periodLpRewarded[dateStr][memberId][pid] = true;
-            if (status === 'present') addMemberLp(memberId, 3, '교시 출석');
-            else if (status === 'exempt') addMemberLp(memberId, 1, '수업 면제');
-            else if (status === 'late') addMemberLp(memberId, 1, '교시 지각');
+            const mult = getStudyLpMultiplier(dateStr);
+            const suffix = mult > 1 ? ' (2배 버닝)' : '';
+            if (status === 'present') addMemberLp(memberId, 3 * mult, '교시 출석' + suffix);
+            else if (status === 'exempt') addMemberLp(memberId, 1 * mult, '수업 면제' + suffix);
+            else if (status === 'late') addMemberLp(memberId, 1 * mult, '교시 지각' + suffix);
           }
           if (status === 'present' && (pid === 'p9' || pid === 'p10')) {
             const p9Done = getMemberDayStatus(memberId, dateStr, 'p9') === 'present';
@@ -9113,6 +9725,58 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         });
       }
 
+      const BURNING_EVENT_START = '2026-12-12';
+      const BURNING_EVENT_END = '2026-12-19';
+      const BURNING_FLAME_SVG = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 2.4c.5 2.7-.6 4.7-2 6.2-1.2 1.3-2.3 2.5-2.3 4.3 0 2 1.5 3.6 3.5 3.6 2.1 0 3.7-1.6 3.7-3.8 0-1.2-.5-2.3-1.2-3.2 2.4 1.1 4.2 3.5 4.2 6.4 0 3.8-3 6.8-6.7 6.8s-6.7-3-6.7-6.8c0-3.3 1.9-5.8 4-8.1 1.6-1.7 3.1-3.3 3.5-5.4Z"/></svg>';
+      function isBurningLpEventActive(dateOrKey = new Date()) {
+        const dayKey = typeof dateOrKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateOrKey)
+          ? dateOrKey
+          : koreaDateKey(dateOrKey instanceof Date ? dateOrKey : new Date(dateOrKey));
+        return dayKey >= BURNING_EVENT_START && dayKey <= BURNING_EVENT_END;
+      }
+      function getStudyLpMultiplier(dateOrKey = new Date()) {
+        return isBurningLpEventActive(dateOrKey) ? 2 : 1;
+      }
+      function renderBurningEventUi() {
+        const now = new Date();
+        const active = isBurningLpEventActive(now);
+        document.body.toggleAttribute('data-burning', active);
+        const bar = document.getElementById('burning-event-bar');
+        const chip = document.getElementById('burning-dday-chip');
+        const focusBadge = document.getElementById('focus-burning-badge');
+        const focusPill = document.getElementById('focus-burning-pill');
+        const homeTag = document.getElementById('home-lp-burning-tag');
+        if (bar) bar.classList.toggle('hidden', !active);
+        if (focusBadge) focusBadge.classList.toggle('hidden', !active);
+        if (focusPill) focusPill.classList.toggle('hidden', !active);
+        if (homeTag) homeTag.classList.toggle('hidden', !active);
+        if (active && chip) {
+          const daysLeft = Math.max(0, daysDiff(koreaDateKey(now), BURNING_EVENT_END));
+          chip.textContent = daysLeft === 0 ? '12/19 오늘 마감' : `12/19까지 · D-${daysLeft}`;
+        }
+      }
+      function openBurningEventModal() {
+        const daysLeft = Math.max(0, daysDiff(koreaDateKey(new Date()), BURNING_EVENT_END));
+        const ddayLabel = daysLeft === 0 ? '오늘(12/19) 자정 마감' : `12월 19일까지 (D-${daysLeft})`;
+        openModal('공부 LP 2배 버닝 이벤트', `
+          <div class="space-y-3 text-xs">
+            <div class="burning-modal-hero">
+              <span class="burning-emblem" aria-hidden="true">${BURNING_FLAME_SVG}</span>
+              <div class="min-w-0">
+                <p class="font-black text-sm">일주일간 공부 LP 2배 적립</p>
+                <p class="burning-modal-hero-sub">${escapeHtml(ddayLabel)}</p>
+              </div>
+            </div>
+            <div class="burning-modal-box space-y-1.5">
+              <div class="flex items-center justify-between"><span>공부시간 누적 (1시간당)</span><strong class="burning-modal-val">3 LP → 6 LP (×2)</strong></div>
+              <div class="flex items-center justify-between"><span>울트라집중 교시 출석</span><strong class="burning-modal-val">3 LP → 6 LP (×2)</strong></div>
+              <div class="flex items-center justify-between"><span>울트라집중 지각 · 수업 면제</span><strong class="burning-modal-val">1 LP → 2 LP (×2)</strong></div>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">이벤트 기간 동안 공부로 획득한 LP는 자동으로 2배 적립되며, 12월 20일부터는 기본 적립률로 자동 복귀됩니다.</p>
+          </div>
+        `);
+      }
+
       function addMemberLp(memberId, delta, reason, earnedAt) {
         const member = shared.members.find(item => item.id === memberId);
         if (!member || !delta) return;
@@ -9321,10 +9985,9 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           if (record?.status === 'withdrawn' || record?.surveyHidden) surveys.delete(uid);
           else if (record?.onboardingSurvey) surveys.set(uid, record.onboardingSurvey);
         }
-        const seen = new Set(prefs.adminSeenSurveys || []);
         for (const [uid, survey] of surveys) {
           const key = adminSurveyKey(uid, survey);
-          if (key && !seen.has(key)) pending.get('surveys').push(key);
+          if (key && !isAdminSurveySeen(key)) pending.get('surveys').push(key);
         }
         return pending;
       }
@@ -9538,14 +10201,15 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         }
 
         const myPraises = (shared.praises && shared.praises[prefs.currentUserId]) || [];
-        const myDms = Object.values(shared.directMessages?.[prefs.currentUserId] || {});
+        const myDmEntries = Object.entries(shared.directMessages?.[prefs.currentUserId] || {});
         const unopenedGiftsCnt = typeof countUnopenedGifts === 'function' ? countUnopenedGifts() : 0;
         const whisperUnreadCnt = typeof countWhisperUnread === 'function' ? countWhisperUnread() : 0;
         const knownUnreadCnt = typeof countKnownChatUnread === 'function' ? countKnownChatUnread() : 0;
         const myPostReplyUnreadCnt = typeof countMyCommunityReplyUnread === 'function' ? countMyCommunityReplyUnread() : 0;
-        const unreadCnt = myPraises.filter(p => !p.read).length + myDms.filter(d => !d.read).length + unopenedGiftsCnt + whisperUnreadCnt + knownUnreadCnt + myPostReplyUnreadCnt;
+        const unreadCnt = myPraises.filter(p => !isPraiseRead(p)).length + myDmEntries.filter(([k, d]) => !isDmRead(d, k)).length + unopenedGiftsCnt + whisperUnreadCnt + knownUnreadCnt + myPostReplyUnreadCnt;
         const mbBadge = document.getElementById('mailbox-badge');
         mbBadge.classList.toggle('hidden', unreadCnt === 0);
+        if (typeof renderBurningEventUi === 'function') renderBurningEventUi();
         if (!isRenderingUcModal && shown(document.getElementById('unified-chat-modal')) && typeof renderUnifiedChatModal === 'function') {
           if (!ucActiveRoom || ucActiveRoom.type === 'admin' || ucActiveRoom.type === 'known' || ucActiveRoom.type === 'gifts') renderUnifiedChatModal();
         }
@@ -9669,10 +10333,11 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         if (phase.type === 'break' && lastNotifiedPhaseId !== phase.id) {
           lastNotifiedPhaseId = phase.id;
           const myP = (shared.praises && shared.praises[prefs.currentUserId]) || [];
-          const unread = myP.filter(p => !p.read);
+          const unread = myP.filter(p => !isPraiseRead(p));
           if (unread.length && !prefs.muteAllAlerts) {
             showToast(`💌 ${unread[unread.length - 1].msg}`, 'success');
             unread.forEach(p => { p.read = true; });
+            markPraiseIdsRead(unread.map(p => p.id));
             saveSharedData();
             renderHeaderControls();
           }
@@ -10754,9 +11419,10 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         const markup = rows.map(record => {
           const amount = Number(record.delta) || 0;
           const type = lpSource(record);
+          const isBurningRec = String(record.reason || '').includes('2배 버닝');
           return `<li class="lp-entry">
             <div class="lp-entry-main">
-              <div class="lp-entry-meta"><span class="lp-entry-tag lp-${type}">${LP_SOURCE_LABELS[type]}</span><span>${escapeHtml(record.date || '')} ${escapeHtml(record.time || '')}</span></div>
+              <div class="lp-entry-meta"><span class="lp-entry-tag lp-${type}">${LP_SOURCE_LABELS[type]}</span>${isBurningRec ? `<span class="lp-entry-burning-tag">${BURNING_FLAME_SVG}×2 버닝</span>` : ''}<span>${escapeHtml(record.date || '')} ${escapeHtml(record.time || '')}</span></div>
               <span class="lp-entry-reason">${escapeHtml(record.reason || 'LP 기록')}</span>
             </div>
             <strong class="lp-entry-amount ${amount < 0 ? 'is-negative' : ''}">${amount > 0 ? '+' : ''}${formatLp(amount)}</strong>
@@ -11345,21 +12011,27 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         if (repListEl) {
           const repList = sortedInbox(shared.reports);
           repListEl.innerHTML = repList.length
-            ? repList.map(([key, rp]) => `<div class="flex items-start justify-between gap-2 ${rp.read ? 'bg-slate-50 border-slate-200' : 'bg-rose-50 border-rose-300'} border rounded-xl p-2.5 text-xs">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="font-black ${rp.read ? 'text-slate-700' : 'text-rose-700'}">대상: ${escapeHtml(rp.targetName)}</span>
-                    <span class="text-slate-500">· 신고자: ${escapeHtml(rp.reporterName)} (${escapeHtml(rp.date)} ${escapeHtml(rp.time)})</span>
-                    ${rp.read ? '<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px] font-bold">읽음</span>' : '<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-black">미확인</span>'}
+            ? repList.map(([key, rp]) => {
+                const isRead = !!(rp.read || rp.replied);
+                return `<div class="rounded-xl border ${isRead ? 'bg-slate-50 border-slate-200' : 'bg-rose-50 border-rose-300'} p-2.5 text-xs space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="font-black ${isRead ? 'text-slate-700' : 'text-rose-700'}">대상: ${escapeHtml(rp.targetName)}</span>
+                      <span class="text-slate-500">· 신고자: ${escapeHtml(rp.reporterName)} (${escapeHtml(rp.date)} ${escapeHtml(rp.time)})</span>
+                      ${isRead ? '<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px] font-bold">읽음</span>' : '<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-black">미확인</span>'}
+                    </div>
+                    <p class="text-slate-800 mt-0.5 break-words">${escapeHtml(rp.reason)}</p>
                   </div>
-                  <p class="text-slate-800 mt-0.5 break-words">${escapeHtml(rp.reason)}</p>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${!isRead ? `<button type="button" data-read-report="${escapeHtml(key)}" class="text-[10px] px-2 py-1 rounded bg-slate-900 text-white font-bold whitespace-nowrap">✓ 읽음</button>` : ''}
+                    ${rp.replied ? '<span class="text-[10px] text-emerald-700 font-bold">답장 완료</span>' : inboxReplyButton('reports', key, rp.reporterId)}
+                    <button type="button" data-del-report="${escapeHtml(key)}" class="text-[10px] px-2 py-1 rounded bg-rose-600 text-white font-bold whitespace-nowrap">삭제</button>
+                  </div>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  ${!rp.read ? `<button type="button" data-read-report="${escapeHtml(key)}" class="text-[10px] px-2 py-1 rounded bg-slate-900 text-white font-bold whitespace-nowrap">✓ 읽음</button>` : ''}
-                  ${rp.replied ? '<span class="text-[10px] text-emerald-700">답장 완료</span>' : inboxReplyButton('reports', key, rp.reporterId)}
-                  <button type="button" data-del-report="${escapeHtml(key)}" class="text-[10px] px-2 py-1 rounded bg-rose-600 text-white font-bold whitespace-nowrap">삭제</button>
-                </div>
-              </div>`).join('')
+                ${rp.replied && rp.replyText ? `<div class="rounded-lg bg-white border border-emerald-200 px-2.5 py-1.5 text-[11px] text-emerald-800 font-semibold break-words whitespace-pre-wrap">✓ 답장 완료: ${escapeHtml(rp.replyText)}</div>` : ''}
+              </div>`;
+              }).join('')
             : '<p class="text-xs text-slate-400">접수된 신고가 없습니다.</p>';
         }
         const encListEl = document.getElementById('admin-encouragements-list');
@@ -11393,15 +12065,19 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         }
         const sugList = sortedInbox(shared.suggestions);
         document.getElementById('admin-suggestions-list').innerHTML = sugList.length
-          ? sugList.map(([key, sg]) => `<div class="rounded-xl border ${sg.read ? 'border-slate-200 bg-slate-50' : 'border-indigo-200 bg-indigo-50/70'} p-2.5 text-xs space-y-1.5">
+          ? sugList.map(([key, sg]) => {
+              const isRead = !!(sg.read || sg.replied);
+              return `<div class="rounded-xl border ${isRead ? 'border-slate-200 bg-slate-50' : 'border-indigo-200 bg-indigo-50/70'} p-2.5 text-xs space-y-1.5">
               <div class="flex items-center gap-2 flex-wrap"><span class="font-bold text-slate-900">${escapeHtml(sg.fromName || sg.memberName || '부원')}</span><span class="text-[10px] text-slate-400">${escapeHtml(sg.date)} ${escapeHtml(sg.time)}</span></div>
               <p class="text-slate-700 break-words whitespace-pre-wrap">${escapeHtml(sg.text)}</p>
+              ${sg.replied && sg.replyText ? `<div class="rounded-lg bg-white border border-emerald-200 px-2.5 py-1.5 text-[11px] text-emerald-800 font-semibold break-words whitespace-pre-wrap">✓ 답장 완료: ${escapeHtml(sg.replyText)}</div>` : ''}
               <div class="flex justify-end items-center gap-2">
-                ${sg.read ? '<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px] font-bold">읽음</span>' : `<button type="button" data-read-sug="${escapeHtml(key)}" class="text-[10px] px-2 py-1 rounded bg-slate-900 text-white font-bold">✓ 읽음</button>`}
-                ${sg.replied ? '<span class="text-[10px] text-emerald-700">답장 완료</span>' : inboxReplyButton('suggestions', key, sg.fromId || sg.memberId)}
+                ${isRead ? '<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px] font-bold">읽음</span>' : `<button type="button" data-read-sug="${escapeHtml(key)}" class="text-[10px] px-2 py-1 rounded bg-slate-900 text-white font-bold">✓ 읽음</button>`}
+                ${sg.replied ? '<span class="text-[10px] text-emerald-700 font-bold">답장 완료</span>' : inboxReplyButton('suggestions', key, sg.fromId || sg.memberId)}
                 <button type="button" data-del-sug="${escapeHtml(key)}" class="text-[10px] px-2 py-1 rounded text-rose-600 font-bold">삭제</button>
               </div>
-            </div>`).join('')
+            </div>`;
+            }).join('')
           : '<p class="text-xs text-slate-400">들어온 건의사항이 없습니다.</p>';
 
         // Signup mode buttons & Join requests inbox
@@ -11484,7 +12160,6 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
             return 0;
           };
           obRows.sort((a, b) => surveySortKey(b) - surveySortKey(a));
-          const seenSurveys = new Set(prefs.adminSeenSurveys || []);
           obListEl.innerHTML = obRows.length
             ? obRows.map(item => {
                 const sv = item.survey || {};
@@ -11497,7 +12172,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                       ${sv.agreedAt ? `<span class="text-[10px] text-slate-400">${escapeHtml(sv.agreedAt)}</span>` : ''}
-                      ${surveyKey ? (seenSurveys.has(surveyKey) ? '<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px] font-bold">읽음</span>' : `<button type="button" data-read-survey="${escapeHtml(surveyKey)}" class="px-2 py-1 rounded bg-slate-950 text-white text-[10px] font-bold">✓ 읽음</button>`) : ''}
+                      ${surveyKey ? (isAdminSurveySeen(surveyKey) ? '<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px] font-bold">읽음</span>' : `<button type="button" data-read-survey="${escapeHtml(surveyKey)}" class="px-2 py-1 rounded bg-slate-950 text-white text-[10px] font-bold">✓ 읽음</button>`) : ''}
                       ${item.withdrawn && item.uid ? `<button type="button" data-del-archive="${escapeHtml(item.uid)}" class="text-[10px] font-bold text-rose-600 hover:underline">보관 삭제</button>` : (item.uid ? `<button type="button" data-del-survey="${escapeHtml(item.uid)}" class="text-[10px] font-bold text-rose-600 hover:underline">삭제</button>` : '')}
                     </div>
                   </div>
@@ -11572,6 +12247,10 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         }
         if (tab === 'guide') {
           if (prefs.guideHintUnread) prefs.guideHintUnread = false;
+          if (!cloudReadState.guideRead) {
+            cloudReadState.guideRead = true;
+            writeCloudReadStatePatch({ guideRead: true });
+          }
           if (prefs.currentUserId && !prefs.adminMode) {
             const doneIds = shared.memberChallenges?.[prefs.currentUserId] || [];
             const guideChs = (shared.challenges || []).filter(c => isGuideChallenge(c) && !doneIds.includes(c.id));
@@ -12339,8 +13018,23 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         });
       }
       document.getElementById('encourage-menu-btn').addEventListener('click', openEncourageModal);
+      document.getElementById('burning-info-btn')?.addEventListener('click', openBurningEventModal);
 
       const inboxLabels = { reports:'신고', suggestions:'건의', encouragements:'격려 요청' };
+      function getInboxQuestionSummary(inbox, row) {
+        if (!row || typeof row !== 'object') return '';
+        if (inbox === 'suggestions') return String(row.text || '').trim();
+        if (inbox === 'reports') {
+          const target = row.targetName ? `[대상: ${row.targetName}] ` : '';
+          return `${target}${String(row.reason || '').trim()}`.trim();
+        }
+        if (inbox === 'encouragements') {
+          const tags = [row.type, row.mood].filter(Boolean).join(' · ');
+          const note = String(row.note || '').trim();
+          return [tags ? `[${tags}]` : '', note].filter(Boolean).join(' ').trim();
+        }
+        return '';
+      }
       function inboxReplyButton(inbox, key, recipientId) {
         if (!recipientId || !shared.members.some(m => m.id === recipientId)) return '';
         return `<button type="button" data-reply-inbox="${inbox}" data-reply-key="${escapeHtml(key)}" class="text-[10px] px-2 py-1 rounded bg-indigo-600 text-white font-bold">답장</button>`;
@@ -12359,9 +13053,18 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         const memberId = row?.reporterId || row?.fromId || row?.memberId;
         const recipient = shared.members.find(m => m.id === memberId);
         if (!row || row.replied || !recipient) return;
+        const origSummary = getInboxQuestionSummary(inbox, row);
+        const origWhen = [row.date, row.time].filter(Boolean).join(' ');
         openModal(`${inboxLabels[inbox]} 답장`, `
           <form id="admin-inbox-reply-form" class="space-y-3">
-            <p class="text-xs text-slate-500">${escapeHtml(recipient.name)}님의 우편함으로 보냅니다.</p>
+            <div class="rounded-xl border border-indigo-200 bg-indigo-50/70 p-2.5 text-xs space-y-1">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-extrabold text-indigo-800">원본 ${escapeHtml(inboxLabels[inbox])} · ${escapeHtml(recipient.name)}</span>
+                ${origWhen ? `<span class="text-slate-400 shrink-0">${escapeHtml(origWhen)}</span>` : ''}
+              </div>
+              <p class="text-slate-800 break-words whitespace-pre-wrap leading-relaxed">${escapeHtml(origSummary || '(내용 없음)')}</p>
+            </div>
+            <p class="text-xs text-slate-500">${escapeHtml(recipient.name)}님의 우편함으로 원본 내용과 함께 답장을 보냅니다.</p>
             <textarea id="admin-inbox-reply-text" aria-label="답장 내용" rows="3" maxlength="1500" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" required></textarea>
             <button type="submit" class="w-full py-2.5 rounded-xl ed-btn-accent text-xs font-bold">답장 보내기</button>
           </form>
@@ -12376,10 +13079,17 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
             showToast('이미 처리됐거나 받는 부원을 찾을 수 없어요.', 'warn');
             return;
           }
+          const latestSummary = getInboxQuestionSummary(inbox, latest);
           latest.read = true;
           latest.replied = true;
           latest.replyText = text;
-          addDirectMessage(memberId, `[${inboxLabels[inbox]} 답장] ${text}`, `reply_${inbox}_${key}`);
+          addDirectMessage(
+            memberId,
+            `[${inboxLabels[inbox]} 답장] ${text}`,
+            `reply_${inbox}_${key}`,
+            'admin',
+            { replyToText: latestSummary, replyToInbox: inboxLabels[inbox], replyToKey: key }
+          );
           saveSharedData();
           closeModal();
           showMessageSaveStatus(`${recipient.name}님의 우편함으로 답장을 보내고 있어요.`);
@@ -12474,16 +13184,8 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         for (const req of shared.joinRequests || []) {
           if (req?.status === 'pending' && !req.read) { req.read = true; sharedChanged = true; }
         }
-        const seen = new Set(prefs.adminSeenSurveys || []);
         const pendingSurveys = getAdminPendingNotices().get('surveys') || [];
-        let prefsChanged = false;
-        for (const key of pendingSurveys) {
-          if (!seen.has(key)) { seen.add(key); prefsChanged = true; }
-        }
-        if (prefsChanged) {
-          prefs.adminSeenSurveys = [...seen];
-          savePrefs();
-        }
+        if (pendingSurveys.length) markAdminSurveysSeen(pendingSurveys);
         if (sharedChanged) saveSharedData();
         showToast('모든 미확인 알림을 읽음 처리했습니다. 기록은 그대로 유지됩니다.', 'success');
         renderAll();
@@ -15195,40 +15897,8 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       });
       setFocusTheme(prefs.focusTheme);
 
-      const focusFullscreenButton = document.getElementById('focus-native-fullscreen');
-      let focusOwnsFullscreen = false;
-      function syncFocusFullscreenButton() {
-        focusFullscreenButton.setAttribute('aria-pressed', String(focusOwnsFullscreen));
-        focusFullscreenButton.textContent = focusOwnsFullscreen ? '전체 화면 해제' : '전체 화면';
-      }
       function leaveFocusFullscreen() {
-        if (!focusOwnsFullscreen) return;
-        focusOwnsFullscreen = false;
-        syncFocusFullscreenButton();
         if (document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {});
-      }
-      if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
-        focusFullscreenButton.classList.remove('hidden');
-        focusFullscreenButton.addEventListener('click', async () => {
-          if (focusOwnsFullscreen) { leaveFocusFullscreen(); return; }
-          if (document.fullscreenElement || !focusInterval) return;
-          const timer = focusInterval;
-          focusFullscreenButton.disabled = true;
-          try {
-            await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
-            focusOwnsFullscreen = document.fullscreenElement === document.documentElement;
-            if (focusInterval !== timer || !shown(document.getElementById('focus-overlay'))) leaveFocusFullscreen();
-            else syncFocusFullscreenButton();
-          } catch {
-            showToast('이 브라우저에서는 전체 화면을 열 수 없어요.', 'info');
-          } finally {
-            focusFullscreenButton.disabled = false;
-          }
-        });
-        document.addEventListener('fullscreenchange', () => {
-          if (!document.fullscreenElement) focusOwnsFullscreen = false;
-          syncFocusFullscreenButton();
-        });
       }
 
       function restRechargeStudyMs(now = Date.now()) {
@@ -15277,7 +15947,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         const screen = document.getElementById('focus-overlay');
         screen.dataset.resting = String(focusPaused);
         // Same session clock as the stopwatch: pauses freeze growth and restores preserve it.
-        const snowProgress = Math.max(0, Math.min(1, focusElapsedSecs / 18000));
+        const snowProgress = Math.max(0, Math.min(1, focusElapsedSecs / 10800));
         const growth = (snowProgress * (1.45 - .45 * snowProgress)).toFixed(5);
         if (screen.style.getPropertyValue('--winter-growth') !== growth) screen.style.setProperty('--winter-growth', growth);
         const restLabel = document.getElementById('focus-rest-label');
@@ -15402,7 +16072,13 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         const earnedHours = Math.min(8, Math.floor(totals[id] / 60));
         if (earnedHours > priorHours) {
           rewarded[id] = earnedHours;
-          addMemberLp(id, (earnedHours - priorHours) * 3, '누적 공부시간 보상', date);
+          const baseLp = (earnedHours - priorHours) * 3;
+          const mult = getStudyLpMultiplier(date);
+          const totalLp = baseLp * mult;
+          addMemberLp(id, totalLp, mult > 1 ? '누적 공부시간 보상 (2배 버닝)' : '누적 공부시간 보상', date);
+          if (mult > 1 && id === prefs.currentUserId && !prefs.muteAllAlerts) {
+            showToast(`LP 2배 버닝 적용 · 기본 +${baseLp} LP → +${totalLp} LP 획득`, 'success');
+          }
         }
         recordMemberActivityForStreak(member, day);
         checkStarterChallenge(id);
@@ -16394,10 +17070,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         if (!prefs.adminMode || !isAdminUser()) return;
         const readSurvey = e.target.closest('[data-read-survey]');
         if (readSurvey) {
-          const seen = new Set(prefs.adminSeenSurveys || []);
-          seen.add(readSurvey.dataset.readSurvey);
-          prefs.adminSeenSurveys = [...seen];
-          savePrefs();
+          markAdminSurveysSeen(readSurvey.dataset.readSurvey);
           renderAdminNotices();
           renderAdminTab();
           return;
@@ -17423,6 +18096,9 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       }
       let catalogReady = false;
       function refreshSocialFeed() {
+        if (prefs.activeTab === 'community' && notifSourceReady.posts && !document.hidden && typeof markCommunitySeen === 'function') {
+          markCommunitySeen();
+        }
         updateWhisperBadges();
         if (prefs.activeTab === 'community') renderCommunityTab();
         if (shown(document.getElementById('whisper-modal'))) renderWhisperModal();
@@ -17906,6 +18582,9 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         if (approvedOv && approvedOv.classList.contains('is-active')) return true;
         if (document.body.classList.contains('is-entering')) return true;
         if (joinGuideDlg && joinGuideDlg.open) return true;
+        if (typeof winterDialog !== 'undefined' && winterDialog?.open) return true;
+        if (typeof seasonFilm !== 'undefined' && seasonFilm?.open) return true;
+        if (typeof xmasOpening !== 'undefined' && xmasOpening?.open) return true;
         if (isTimerBlockingNotice()) return true;
         if (shown(document.getElementById('promotion-overlay'))) return true;
         if (shown(document.getElementById('starter-clear-overlay'))) return true;
@@ -17987,9 +18666,18 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         if (e.target.id === 'app-notice-popup') closeAppNoticePopup({ hideToday: false });
       });
 
+      document.getElementById('admin-app-notice-start')?.addEventListener('change', e => {
+        const endEl = document.getElementById('admin-app-notice-end');
+        const startVal = (e.target?.value || '').trim();
+        if (endEl && startVal) {
+          endEl.min = startVal;
+          if (!endEl.value || endEl.value < startVal) endEl.value = startVal;
+        }
+      });
+
       document.getElementById('admin-app-notice-form')?.addEventListener('submit', e => {
         e.preventDefault();
-        if (!prefs.adminMode) return;
+        if (!prefs.adminMode || (!filePreview && !isAdminUser())) return;
         const titleEl = document.getElementById('admin-app-notice-title');
         const bodyEl = document.getElementById('admin-app-notice-body');
         const startEl = document.getElementById('admin-app-notice-start');
@@ -18032,6 +18720,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         }
         const delBtn = e.target.closest('[data-del-app-notice]');
         if (delBtn) {
+          if (!prefs.adminMode || (!filePreview && !isAdminUser())) return;
           const nid = delBtn.dataset.delAppNotice;
           if (!shared.appNotices?.[nid]) return;
           const ok = await openActionConfirm({
@@ -18853,6 +19542,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       // 100% ANONYMOUS COMMUNITY LOGIC (커뮤니티 · 펼침 피드 · 인라인 댓글 · 쪽지)
       // =========================================================================
       function onEnterCommunityTab() {
+        if (typeof markCommunitySeen === 'function') markCommunitySeen();
         updateWhisperBadges();
       }
 
@@ -19544,8 +20234,9 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       function updateWhisperBadges() {
         if (typeof updateGroupNavBadge === 'function') updateGroupNavBadge();
         const cnt = countUnreadWhispers();
+        const hasNewComm = typeof hasUnreadCommunityActivity === 'function' && hasUnreadCommunityActivity();
         const dot = document.getElementById('community-whisper-nav-dot');
-        if (dot) dot.classList.toggle('hidden', cnt === 0);
+        if (dot) dot.classList.toggle('hidden', cnt === 0 && !hasNewComm);
         if (typeof renderHeaderControls === 'function') renderHeaderControls();
         if (!isRenderingUcModal && shown(document.getElementById('unified-chat-modal')) && typeof renderUnifiedChatModal === 'function') renderUnifiedChatModal();
       }
@@ -22464,16 +23155,23 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         return g?.displayIcon || g?.emoji || '🎁';
       }
 
-      function pickWeightedGiftId() {
-        const roll = Math.random() * 100;
-        let acc = 0;
-        let chosenRarity = 'common';
-        for (const [key, info] of Object.entries(GIFT_RARITIES)) {
-          acc += info.weight;
-          if (roll < acc) { chosenRarity = key; break; }
+      function cryptoRandomInt(max) {
+        if (max <= 1) return 0;
+        if (globalThis.crypto && typeof globalThis.crypto.getRandomValues === 'function') {
+          const limit = Math.floor(0x100000000 / max) * max;
+          const buf = new Uint32Array(1);
+          let val = 0;
+          do {
+            globalThis.crypto.getRandomValues(buf);
+            val = buf[0];
+          } while (val >= limit);
+          return val % max;
         }
-        const pool = GIFT_CATALOG.filter(g => g.rarity === chosenRarity);
-        return pool[Math.floor(Math.random() * pool.length)].id;
+        return Math.floor(Math.random() * max);
+      }
+
+      function pickWeightedGiftId() {
+        return GIFT_CATALOG[cryptoRandomInt(GIFT_CATALOG.length)].id;
       }
 
       const LP_PER_GIFT_BOX = 30;
@@ -22517,9 +23215,14 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         const bag = giftsData.bags?.[uid];
         if (bag && bag.starterGranted) return;
         const inv = { ...(bag?.inventory || {}) };
-        // Starter pack: 4 random gift types ×10 each right away
-        for (let i = 0; i < 4; i++) {
-          const gid = pickWeightedGiftId();
+        // Starter pack: 4 distinct 100% uniformly random gift types ×10 each right away
+        const shuffledCatalog = GIFT_CATALOG.slice();
+        for (let i = shuffledCatalog.length - 1; i > 0; i--) {
+          const j = cryptoRandomInt(i + 1);
+          [shuffledCatalog[i], shuffledCatalog[j]] = [shuffledCatalog[j], shuffledCatalog[i]];
+        }
+        for (let i = 0; i < Math.min(4, shuffledCatalog.length); i++) {
+          const gid = shuffledCatalog[i].id;
           inv[gid] = (Number(inv[gid]) || 0) + 10;
         }
         const newBag = {
@@ -22865,15 +23568,55 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       let ucForceScrollBottom = false;
       const UC_SEEN_POST_REPLY_KEY = storageScope + 'iluvstudy_seen_post_reply_at';
       const UC_SEEN_KNOWN_CHAT_KEY = storageScope + 'iluvstudy_seen_known_chat_map';
+      const UC_SEEN_COMMUNITY_KEY = storageScope + 'iluvstudy_seen_community_at';
       const notifSeenIds = new Set();
       const notifSourceReady = { study: false, posts: false, whispers: false, gifts: false };
       const notifSourceSeeded = { study: false, posts: false, whispers: false, gifts: false };
 
       function getSeenPostReplyAt() {
-        try { return Number(localStorage.getItem(UC_SEEN_POST_REPLY_KEY) || 0); } catch { return 0; }
+        let localTs = 0;
+        try { localTs = Number(localStorage.getItem(UC_SEEN_POST_REPLY_KEY) || 0); } catch {}
+        return Math.max(localTs, Number(cloudReadState?.postReplyAt || 0));
       }
       function setSeenPostReplyAt(ts) {
-        try { localStorage.setItem(UC_SEEN_POST_REPLY_KEY, String(ts)); } catch {}
+        const next = Math.max(getSeenPostReplyAt(), Number(ts || 0));
+        cloudReadState.postReplyAt = next;
+        try { localStorage.setItem(UC_SEEN_POST_REPLY_KEY, String(next)); } catch {}
+        writeCloudReadStatePatch({ postReplyAt: next });
+      }
+      function getSeenCommunityAt() {
+        let localTs = 0;
+        try { localTs = Number(localStorage.getItem(UC_SEEN_COMMUNITY_KEY) || 0); } catch {}
+        return Math.max(localTs, Number(cloudReadState?.communitySeenAt || 0));
+      }
+      function getLatestCommunityActivityAt(excludeMine = true) {
+        const myUid = typeof anonId === 'function' ? anonId() : '';
+        let latest = 0;
+        Object.values(communityData?.posts || {}).filter(Boolean).forEach(p => {
+          const pTs = Number(p.createdAt || 0);
+          if (pTs > latest && (!excludeMine || !myUid || p.authorUid !== myUid)) latest = pTs;
+          Object.values(p.comments || {}).filter(Boolean).forEach(c => {
+            const cTs = Number(c.createdAt || 0);
+            if (cTs > latest && (!excludeMine || !myUid || c.authorUid !== myUid)) latest = cTs;
+          });
+        });
+        return latest;
+      }
+      function markCommunitySeen(ts = Date.now()) {
+        const latestAll = getLatestCommunityActivityAt(false);
+        const prev = getSeenCommunityAt();
+        const next = Math.max(prev, Number(ts || 0), latestAll);
+        if (next <= prev) return false;
+        cloudReadState.communitySeenAt = next;
+        try { localStorage.setItem(UC_SEEN_COMMUNITY_KEY, String(next)); } catch {}
+        writeCloudReadStatePatch({ communitySeenAt: next });
+        return true;
+      }
+      function hasUnreadCommunityActivity() {
+        if (prefs.activeTab === 'community') return false;
+        const latestOther = getLatestCommunityActivityAt(true);
+        if (!latestOther) return false;
+        return latestOther > getSeenCommunityAt();
       }
 
       function dispatchAppNotification(title, body, tag = 'iluvstudy-chat') {
@@ -22901,7 +23644,14 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       }
 
       function getSeenKnownChatMap() {
-        try { return JSON.parse(localStorage.getItem(UC_SEEN_KNOWN_CHAT_KEY) || '{}') || {}; } catch { return {}; }
+        let localMap = {};
+        try { localMap = JSON.parse(localStorage.getItem(UC_SEEN_KNOWN_CHAT_KEY) || '{}') || {}; } catch {}
+        const merged = { ...localMap };
+        for (const [k, v] of Object.entries(cloudReadState?.knownChats || {})) {
+          const n = Number(v || 0);
+          if (n > Number(merged[k] || 0)) merged[k] = n;
+        }
+        return merged;
       }
 
       function markKnownChatSeen(pairKey, ts = Date.now()) {
@@ -22910,7 +23660,9 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         const next = Math.max(prev, Number(ts || 0));
         if (next <= prev) return false;
         map[pairKey] = next;
+        cloudReadState.knownChats[pairKey] = next;
         try { localStorage.setItem(UC_SEEN_KNOWN_CHAT_KEY, JSON.stringify(map)); } catch {}
+        writeCloudReadStatePatch({ [`knownChats/${safeReadStateKey(pairKey)}`]: next });
         return true;
       }
 
@@ -23020,7 +23772,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         const studyItems = [];
         const viewingAdmin = ucOpen && ucActiveRoom?.type === 'admin';
         Object.entries(shared.directMessages?.[myId] || {}).forEach(([k, d]) => {
-          if (d && !d.read) studyItems.push({ key: 'dm:' + k, title: '🛡️ 관리자', body: d.text || '새 메시지가 도착했어요.', tag: 'uc-admin', suppress: viewingAdmin });
+          if (d && !isDmRead(d, k)) studyItems.push({ key: 'dm:' + k, title: '🛡️ 관리자', body: d.text || '새 메시지가 도착했어요.', tag: 'uc-admin', suppress: viewingAdmin });
         });
         const seenKnownMap = getSeenKnownChatMap();
         getMyKnownChatRooms().forEach(r => {
@@ -23123,15 +23875,17 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           subEl.textContent = '관리자 · 익명 · 아는사람';
 
           // Update category tabs with unread dots
-          const dmList = sortedInbox(shared.directMessages?.[myId]).map(([, m]) => m);
-          const adminDmList = dmList.filter(d => d && d.sender !== 'rudolph');
-          const rudolphDmList = dmList.filter(d => d && d.sender === 'rudolph');
-          const adminUnread = adminDmList.filter(d => !d.read).length;
-          const rudolphUnread = rudolphDmList.filter(d => !d.read).length;
+          const dmEntryList = sortedInbox(shared.directMessages?.[myId]);
+          const adminDmEntries = dmEntryList.filter(([, d]) => d && d.sender !== 'rudolph');
+          const rudolphDmEntries = dmEntryList.filter(([, d]) => d && d.sender === 'rudolph');
+          const adminDmList = adminDmEntries.map(([, d]) => d);
+          const rudolphDmList = rudolphDmEntries.map(([, d]) => d);
+          const adminUnread = adminDmEntries.filter(([k, d]) => !isDmRead(d, k)).length;
+          const rudolphUnread = rudolphDmEntries.filter(([k, d]) => !isDmRead(d, k)).length;
           const anonUnread = countWhisperUnread() + countMyCommunityReplyUnread();
           const praises = (shared.praises && shared.praises[myId]) || [];
           const giftsUnread = typeof countUnopenedGifts === 'function' ? countUnopenedGifts() : 0;
-          const knownUnread = countKnownChatUnread() + praises.filter(p => !p.read).length + giftsUnread;
+          const knownUnread = countKnownChatUnread() + praises.filter(p => !isPraiseRead(p)).length + giftsUnread;
           const totalUnread = adminUnread + rudolphUnread + anonUnread + knownUnread;
           const labels = {
             all: `전체${totalUnread ? ` ${totalUnread}` : ''}`,
@@ -23274,7 +24028,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           if (ucActiveCat === 'all' || ucActiveCat === 'known') {
             const giftUid = typeof getMySocialUid === 'function' ? getMySocialUid() : '';
             const parcels = Object.values(giftsData.parcels?.[giftUid] || {}).filter(Boolean);
-            const giftPraiseUnread = giftsUnread + praises.filter(p => !p.read).length;
+            const giftPraiseUnread = giftsUnread + praises.filter(p => !isPraiseRead(p)).length;
             if (parcels.length || praises.length) {
               const latestParcel = parcels.slice().sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))[0];
               const latestPraise = praises[praises.length - 1];
@@ -23358,23 +24112,48 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
 
           const dmEntries = sortedInbox(shared.directMessages?.[myId]).filter(([, d]) => d && d.sender !== 'rudolph');
           let changed = false;
-          dmEntries.forEach(([, d]) => { if (d && !d.read) { d.read = true; changed = true; } });
-          if (changed) { saveSharedData(); renderHeaderControls(); }
+          const newlyReadDmKeys = [];
+          dmEntries.forEach(([k, d]) => {
+            if (d && !isDmRead(d, k)) newlyReadDmKeys.push(k);
+            if (d && !d.read) { d.read = true; changed = true; }
+          });
+          const cloudDmMarked = newlyReadDmKeys.length ? markDmIdsRead(newlyReadDmKeys) : false;
+          if (changed) saveSharedData();
+          if (changed || cloudDmMarked) renderHeaderControls();
+
+          const resolveReplyContext = (k, d) => {
+            if (d?.replyToText) return { label: d.replyToInbox || '원본 문의', text: d.replyToText };
+            const rawId = String(d?.id || k || '');
+            const match = rawId.match(/^reply_(suggestions|reports|encouragements)_(.+)$/);
+            if (match) {
+              const [, inbox, origKey] = match;
+              const origRow = shared[inbox]?.[origKey];
+              const summary = getInboxQuestionSummary(inbox, origRow);
+              if (summary) return { label: inboxLabels[inbox] || '원본 문의', text: summary };
+            }
+            return null;
+          };
 
           const mySuggs = sortedInbox(shared.suggestions).filter(([, s]) => s && (s.fromId || s.memberId) === myId);
           const timeline = [
-            ...dmEntries.map(([, d]) => ({ mine: false, id: '', text: d.text, ts: Number(d.createdAt || 0), label: `${d.date || ''} ${d.time || ''}`.trim() })),
-            ...mySuggs.map(([k, s]) => ({ mine: true, id: k, text: s.text, ts: Number(s.createdAt || 0), label: `${s.date || ''} ${s.time || ''}`.trim() }))
+            ...dmEntries.map(([k, d]) => {
+              const replyCtx = resolveReplyContext(k, d);
+              return { mine: false, id: '', text: d.text, replyCtx, ts: Number(d.createdAt || 0), label: `${d.date || ''} ${d.time || ''}`.trim() };
+            }),
+            ...mySuggs.map(([k, s]) => ({ mine: true, id: k, text: s.text, replyCtx: null, ts: Number(s.createdAt || 0), label: `${s.date || ''} ${s.time || ''}`.trim() }))
           ].sort((a, b) => a.ts - b.ts);
           const nowAdminMs = Date.now();
 
           msgEl.innerHTML = timeline.length
             ? timeline.map(m => {
                 const canDel = m.mine && m.id && canSelfDeleteChat(m.ts, nowAdminMs);
+                const quoteHtml = (!m.mine && m.replyCtx && m.replyCtx.text)
+                  ? `<div class="mb-1.5 px-2 py-1 rounded-lg bg-indigo-50/80 border-l-2 border-indigo-400 text-[11px] text-slate-600 break-words whitespace-pre-wrap"><span class="font-bold text-indigo-700">${escapeHtml(m.replyCtx.label)}</span>: ${escapeHtml(m.replyCtx.text)}</div>`
+                  : '';
                 return `<div class="flex flex-col ${m.mine ? 'items-end' : 'items-start'} gap-0.5">
                 ${m.mine ? '' : '<span class="text-[10px] font-bold text-indigo-600 px-1">관리자</span>'}
                 <div class="flex items-end gap-1.5 max-w-[84%] ${m.mine ? 'flex-row-reverse' : ''}">
-                  <div class="px-3 py-2 rounded-2xl text-xs leading-relaxed break-words whitespace-pre-wrap ${m.mine ? 'bg-slate-950 text-white rounded-br-sm' : 'bg-white border border-indigo-200 text-slate-900 rounded-bl-sm'}">${escapeHtml(m.text)}</div>
+                  <div class="px-3 py-2 rounded-2xl text-xs leading-relaxed break-words whitespace-pre-wrap ${m.mine ? 'bg-slate-950 text-white rounded-br-sm' : 'bg-white border border-indigo-200 text-slate-900 rounded-bl-sm'}">${quoteHtml}${escapeHtml(m.text)}</div>
                   <div class="flex items-center gap-1 text-[10px] text-slate-400 shrink-0">
                     ${canDel ? `<button type="button" data-del-uc-admin="${escapeHtml(m.id)}" class="font-bold text-slate-400 hover:text-rose-600 transition">삭제</button>` : ''}
                     <span>${escapeHtml(m.ts ? formatClockShort(m.ts) : m.label)}</span>
@@ -23391,8 +24170,14 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
 
           const rEntries = sortedInbox(shared.directMessages?.[myId]).filter(([, d]) => d && d.sender === 'rudolph');
           let changed = false;
-          rEntries.forEach(([, d]) => { if (d && !d.read) { d.read = true; changed = true; } });
-          if (changed) { saveSharedData(); renderHeaderControls(); }
+          const newlyReadRKeys = [];
+          rEntries.forEach(([k, d]) => {
+            if (d && !isDmRead(d, k)) newlyReadRKeys.push(k);
+            if (d && !d.read) { d.read = true; changed = true; }
+          });
+          const cloudRMarked = newlyReadRKeys.length ? markDmIdsRead(newlyReadRKeys) : false;
+          if (changed) saveSharedData();
+          if (changed || cloudRMarked) renderHeaderControls();
 
           const timeline = rEntries
             .map(([, d]) => ({ text: d.text, ts: Number(d.createdAt || 0), label: `${d.date || ''} ${d.time || ''}`.trim() }))
@@ -23444,8 +24229,14 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           chatForm.classList.add('hidden');
           const praises = (shared.praises && shared.praises[myId]) || [];
           let changed = false;
-          praises.forEach(p => { if (!p.read) { p.read = true; changed = true; } });
-          if (changed) { saveSharedData(); renderHeaderControls(); }
+          const newlyReadPIds = [];
+          praises.forEach(p => {
+            if (p && !isPraiseRead(p) && p.id) newlyReadPIds.push(p.id);
+            if (p && !p.read) { p.read = true; changed = true; }
+          });
+          const cloudPMarked = newlyReadPIds.length ? markPraiseIdsRead(newlyReadPIds) : false;
+          if (changed) saveSharedData();
+          if (changed || cloudPMarked) renderHeaderControls();
           const giftsHtml = typeof renderMailboxGiftsHtml === 'function' ? renderMailboxGiftsHtml() : '';
           const praiseHtml = praises.length
             ? `<div class="space-y-2"><div class="text-[11px] font-black text-amber-700">👏 받은 리스펙</div>${praises.slice().reverse().map(p => `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs"><p class="font-bold text-slate-900">💌 ${escapeHtml(p.msg)}</p><span class="text-[10px] text-slate-500">${escapeHtml(p.time || '')}</span></div>`).join('')}</div>`
