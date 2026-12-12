@@ -22384,12 +22384,20 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
 
         function pickFleeSpot(d, avoidX) {
           const br = banner.getBoundingClientRect();
+          const other = d.isBuddy ? rudolph : buddy;
           const perches = getPerches(d).filter(p => p.kind !== 'bulb');
           if (!perches.length) return null;
+          const isClearOfOther = p => {
+            if (!other || other.state === 'offscreen') return true;
+            if (boxesOverlap(p.x, p.y, d.W, d.H, other.x, other.y, other.W, other.H, 24)) return false;
+            if (other.reservedX !== null && boxesOverlap(p.x, p.y, d.W, d.H, other.reservedX, other.reservedY, other.W, other.H, 24)) return false;
+            return Math.hypot(p.x - other.x, p.y - other.y) >= 72;
+          };
           const goRight = avoidX < br.width * 0.5;
-          const opp = perches.filter(p => (goRight ? p.x > br.width * 0.46 : p.x < br.width * 0.54) && !isNearOther(d, p.x, p.y));
-          const pool = opp.length ? opp : perches.filter(p => !isNearOther(d, p.x, p.y));
-          const candidates = pool.length ? pool : perches;
+          const oppClear = perches.filter(p => (goRight ? p.x > br.width * 0.46 : p.x < br.width * 0.54) && isClearOfOther(p));
+          const anyClear = perches.filter(isClearOfOther);
+          const fallback = perches.filter(p => !isNearOther(d, p.x, p.y));
+          const candidates = oppClear.length ? oppClear : (anyClear.length ? anyClear : (fallback.length ? fallback : perches));
           candidates.sort((a, b) => Math.abs(b.x - avoidX) - Math.abs(a.x - avoidX));
           const top = candidates.slice(0, Math.min(3, candidates.length));
           return top[Math.floor(Math.random() * top.length)];
@@ -22467,57 +22475,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
             }, true, false);
           };
 
-          // Partner deer briefly hesitates with a mini startle hop, then scatters to a well-separated perch so they never overlap!
-          const partner = d.isBuddy ? rudolph : buddy;
-          if (partner && partner.state !== 'offscreen' && partner.state !== 'startle' && now >= (partner.startleCooldownUntil || 0)) {
-            partner.startleCooldownUntil = now + 700;
-            partner.el.classList.remove('is-flying');
-            partner.onAirPerch = false;
-            partner.onArrive = null;
-            partner.pendingJump = null;
-            partner.reservedX = null;
-            partner.reservedY = null;
-            partner.dir = d.x >= partner.x ? 1 : -1;
-            setDeerPos(partner);
-            partner.state = 'scout';
-            partner.stateTime = 0;
-            partner.holdUntil = now + 380;
 
-            const refX = fleeSpot ? fleeSpot.x : d.x;
-            const refY = fleeSpot ? fleeSpot.y : d.y;
-            const allPartnerPerches = getPerches(partner).filter(p => p.kind !== 'bulb');
-            const wellApart = allPartnerPerches.filter(p =>
-              Math.hypot(p.x - refX, p.y - refY) >= 95 &&
-              !boxesOverlap(p.x, p.y, partner.W, partner.H, refX, refY, d.W, d.H, 24) &&
-              Math.hypot(p.x - partner.x, p.y - partner.y) >= 48
-            );
-            const fallbackApart = allPartnerPerches.filter(p =>
-              !boxesOverlap(p.x, p.y, partner.W, partner.H, refX, refY, d.W, d.H, 16)
-            );
-            const pPool = wellApart.length ? wellApart : (fallbackApart.length ? fallbackApart : allPartnerPerches);
-            const scatterSpot = pPool.length ? pPool[Math.floor(Math.random() * pPool.length)] : null;
-            if (scatterSpot) {
-              partner.reservedX = scatterSpot.x;
-              partner.reservedY = scatterSpot.y;
-            }
-
-            partner.pendingJump = () => {
-              if (partner.state === 'offscreen') return;
-              if (!scatterSpot) {
-                pickNextBehavior(partner, performance.now());
-                return;
-              }
-              partner.lastPerchId = scatterSpot.id;
-              spawnHoofPuff(partner);
-              moveToPerch(partner, scatterSpot.x, scatterSpot.y, partner.isBuddy ? 84 : 78, scatterSpot.ignoreSel || '', () => {
-                partner.reservedX = null; partner.reservedY = null;
-                partner.perchIgnoreSel = scatterSpot.ignoreSel || '';
-                partner.state = 'stand';
-                partner.stateTime = 0;
-                partner.holdUntil = performance.now() + 2400 + Math.random() * 1800;
-              }, true, false);
-            };
-          }
         }
 
         banner.addEventListener('pointerdown', e => {
