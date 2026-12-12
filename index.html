@@ -4660,28 +4660,20 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
 body.has-dialog-open #winter-home-air{display:none}
 #focus-winter-air,#focus-snowfield{display:none}
 body[data-christmas] #focus-winter-air{display:block;position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;contain:strict}
-#focus-winter-air .timer-sleigh{position:absolute;left:0;top:0;width:138px;height:50px;overflow:visible;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 4px 10px rgba(15,23,42,.22));transition:filter 160ms ease}
-#focus-winter-air .timer-sleigh.is-turbo{filter:drop-shadow(0 0 22px rgba(251,191,36,.95)) drop-shadow(0 0 8px rgba(255,107,74,.75)) drop-shadow(0 4px 10px rgba(15,23,42,.3))}
-#focus-winter-air .timer-sleigh .ts-speedlines{opacity:0;transition:opacity 120ms ease}
-#focus-winter-air .timer-sleigh.is-turbo .ts-speedlines{opacity:1;animation:hs-speed-flicker .1s linear infinite alternate}
-#focus-winter-air .timer-sleigh .ts-booster-flame{opacity:0;transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(.3);transition:opacity 120ms ease,transform 120ms ease}
-#focus-winter-air .timer-sleigh.is-turbo .ts-booster-flame{opacity:1;transform:scaleX(1);animation:ts-flame-jet .12s ease-in-out infinite alternate}
-@keyframes ts-flame-jet{from{transform:scaleX(.86) scaleY(.92)}to{transform:scaleX(1.24) scaleY(1.12)}}
-#focus-winter-air .timer-sleigh .ts-nose-glow{opacity:.26;transform-box:fill-box;transform-origin:center;transition:opacity 120ms ease,transform 120ms ease}
-#focus-winter-air .timer-sleigh.is-turbo .ts-nose-glow{opacity:1;transform:scale(2.45)}
+#focus-winter-air .timer-sleigh{--boost:0;position:absolute;left:0;top:0;width:138px;height:50px;overflow:visible;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 4px 10px rgba(15,23,42,.22));transition:filter 340ms ease,opacity 220ms ease}
+#focus-winter-air .timer-sleigh.is-turbo{filter:drop-shadow(0 0 22px rgba(251,191,36,.92)) drop-shadow(0 0 9px rgba(255,107,74,.7)) drop-shadow(0 4px 10px rgba(15,23,42,.28))}
+#focus-winter-air .timer-sleigh .ts-speedlines{opacity:clamp(0,calc((var(--boost,0) - .22) * 1.38),1);animation:hs-speed-flicker .11s linear infinite alternate}
+#focus-winter-air .timer-sleigh .ts-booster-flame{opacity:clamp(0,calc((var(--boost,0) - .06) * 1.2),1);transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(calc(.22 + var(--boost,0) * .98)) scaleY(calc(.72 + var(--boost,0) * .36))}
+#focus-winter-air .timer-sleigh .ts-flame-flicker{transform-box:fill-box;transform-origin:100% 50%;animation:ts-flame-jet .12s ease-in-out infinite alternate}
+@keyframes ts-flame-jet{from{transform:scaleX(.86) scaleY(.92)}to{transform:scaleX(1.22) scaleY(1.12)}}
+#focus-winter-air .timer-sleigh .ts-nose-glow{opacity:calc(.26 + var(--boost,0) * .74);transform-box:fill-box;transform-origin:center;transform:scale(calc(1 + var(--boost,0) * 1.45))}
 #focus-winter-air .timer-sleigh .ts-leg{transform-origin:0 0}
-#focus-winter-air .timer-sleigh .ts-bl1{animation:hs-turbo-back .46s linear infinite}
-#focus-winter-air .timer-sleigh .ts-bl2{animation:hs-turbo-back .46s linear -.23s infinite}
-#focus-winter-air .timer-sleigh .ts-fl1{animation:hs-turbo-front .46s linear -.11s infinite}
-#focus-winter-air .timer-sleigh .ts-fl2{animation:hs-turbo-front .46s linear -.34s infinite}
-#focus-winter-air .timer-sleigh.is-turbo .ts-bl1{animation-duration:.12s}
-#focus-winter-air .timer-sleigh.is-turbo .ts-bl2{animation-duration:.12s;animation-delay:-.06s}
-#focus-winter-air .timer-sleigh.is-turbo .ts-fl1{animation-duration:.12s;animation-delay:-.03s}
-#focus-winter-air .timer-sleigh.is-turbo .ts-fl2{animation-duration:.12s;animation-delay:-.09s}
+#focus-winter-air .timer-sleigh .ts-bl1{animation:hs-turbo-back .44s linear infinite}
+#focus-winter-air .timer-sleigh .ts-bl2{animation:hs-turbo-back .44s linear -.22s infinite}
+#focus-winter-air .timer-sleigh .ts-fl1{animation:hs-turbo-front .44s linear -.11s infinite}
+#focus-winter-air .timer-sleigh .ts-fl2{animation:hs-turbo-front .44s linear -.33s infinite}
 #focus-winter-air .timer-sleigh .ts-hat{transform-origin:47px 14px;animation:hs-hat-whip .42s ease-in-out infinite alternate}
-#focus-winter-air .timer-sleigh.is-turbo .ts-hat{animation-duration:.14s}
-#focus-winter-air .timer-sleigh .ts-gift-bag{transform-origin:32px 24px;animation:hs-gift-bounce .5s ease-in-out infinite}
-#focus-winter-air .timer-sleigh.is-turbo .ts-gift-bag{animation-duration:.18s}
+#focus-winter-air .timer-sleigh .ts-gift-bag{transform-origin:32px 24px;animation:hs-gift-bounce .48s ease-in-out infinite}
 #focus-winter-air .ts-spark{position:absolute;border-radius:50%;pointer-events:none;will-change:transform,opacity}
 #focus-winter-air .ts-gift-drop{position:absolute;width:24px;height:24px;pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 6px rgba(15,23,42,.28));will-change:transform,opacity}
 #focus-snowfield .friend .face-grimace{display:none}
@@ -22299,9 +22291,11 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           svg.setAttribute('class', 'timer-sleigh');
           svg.innerHTML = `
             <g class="ts-booster-flame">
-              <path d="M16 34C-4 28 -18 33 -34 38C-16 42 -2 46 16 42Z" fill="#f97316" opacity=".82"/>
-              <path d="M16 35C2 32 -8 35 -20 38C-7 41 3 43 16 40Z" fill="#fde047"/>
-              <path d="M16 36.5C8 35 2 37 -6 38.2C2 39.8 8 40.5 16 39.2Z" fill="#ffffff"/>
+              <g class="ts-flame-flicker">
+                <path d="M16 34C-4 28 -18 33 -34 38C-16 42 -2 46 16 42Z" fill="#f97316" opacity=".82"/>
+                <path d="M16 35C2 32 -8 35 -20 38C-7 41 3 43 16 40Z" fill="#fde047"/>
+                <path d="M16 36.5C8 35 2 37 -6 38.2C2 39.8 8 40.5 16 39.2Z" fill="#ffffff"/>
+              </g>
             </g>
             <g class="ts-speedlines" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round">
               <line x1="-30" y1="16" x2="8" y2="16"/><line x1="-42" y1="26" x2="10" y2="26"/><line x1="-26" y1="46" x2="10" y2="46"/><line x1="-36" y1="53" x2="4" y2="53"/>
@@ -22377,28 +22371,33 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           snowmanGrimaceTimers.set(friend, tid);
         }
 
-        function spawnSleighSpark(x, y, vx, vy, turbo) {
+        function spawnSleighSpark(x, y, vx, vy, boost, angle) {
           if (reduced.matches) return;
           const sp = document.createElement('span');
           sp.className = 'ts-spark';
-          const size = turbo ? rand(4.2, 8.2) : rand(1.8, 3.4);
-          const palette = turbo ? ['#ffffff', '#fef08a', '#fbbf24', '#fb923c'] : ['#e0f2fe', '#fef3c7'];
+          const b = Math.max(0, Math.min(1, Number(boost) || 0));
+          const isHot = b > 0.42;
+          const size = rand(1.8 + b * 2.4, 3.4 + b * 4.8);
+          const palette = isHot ? ['#ffffff', '#fef08a', '#fbbf24', '#fb923c'] : ['#e0f2fe', '#fef3c7', '#fde68a'];
           const color = palette[Math.floor(Math.random() * palette.length)];
+          const stretch = 1 + b * 1.05;
+          const deg = (angle * 180 / Math.PI).toFixed(1);
           Object.assign(sp.style, {
-            left: (x - size / 2) + 'px',
+            left: (x - (size * stretch) / 2) + 'px',
             top: (y - size / 2) + 'px',
-            width: (turbo ? size * 1.9 : size) + 'px',
-            height: size + 'px',
-            borderRadius: turbo ? '999px' : '50%',
+            width: (size * stretch).toFixed(1) + 'px',
+            height: size.toFixed(1) + 'px',
+            borderRadius: '999px',
             background: color,
-            boxShadow: `0 0 ${turbo ? 12 : 4}px ${color}`
+            boxShadow: `0 0 ${Math.round(4 + b * 9)}px ${color}`
           });
-          const dx = -vx * (turbo ? 0.14 : 0.05) + rand(-16, 16);
-          const dy = -vy * (turbo ? 0.08 : 0.04) + rand(6, 22);
+          const jetScale = 0.05 + b * 0.11;
+          const dx = -vx * jetScale + rand(-14, 14);
+          const dy = -vy * jetScale + rand(-10, 14);
           animateFlake(sp, [
-            { transform: 'translate3d(0,0,0) scale(1)', opacity: turbo ? 1 : 0.52 },
-            { transform: `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) scale(0.12)`, opacity: 0 }
-          ], { duration: turbo ? rand(300, 480) : rand(420, 620), easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' });
+            { transform: `translate3d(0,0,0) rotate(${deg}deg) scale(1)`, opacity: (0.48 + b * 0.52).toFixed(2) },
+            { transform: `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) rotate(${deg}deg) scale(0.12)`, opacity: 0 }
+          ], { duration: Math.round(rand(420 - b * 110, 620 - b * 140)), easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' });
         }
 
         function spawnGrazeSnow(x, y) {
@@ -22516,15 +22515,21 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           ], { duration: dur, easing: 'cubic-bezier(.32,.04,.74,.92)', fill: 'both' });
         }
 
-        // Sleigh flight state machine: 'idle' | 'drag' | 'coast' | 'flyby'
+        // Sleigh flight state machine: 'idle' | 'drag' | 'coast' | 'flyby' (360° omnidirectional)
         const sleigh = {
           mode: 'idle',
           x: 0, y: 0,
           pointerX: 0, pointerY: 0,
+          lastPtrX: 0, lastPtrY: 0,
+          ptrVx: 0, ptrVy: 0,
           vx: 0, vy: 0,
+          angle: 0,
+          flipY: 1,
+          targetFlipY: 1,
           facing: 1,
-          pitch: 0,
+          boost: 0,
           boostScale: 1,
+          turboGlow: false,
           baseY: 0,
           flybyDropX: 0,
           flybyDropped: false,
@@ -22533,11 +22538,30 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           rafId: 0
         };
 
+        function shortestAngleDiff(from, to) {
+          return Math.atan2(Math.sin(to - from), Math.cos(to - from));
+        }
+
+        function syncSleighAnimRate(el, boost) {
+          if (!el || typeof el.getAnimations !== 'function') return;
+          const rate = 1 + boost * 2.55;
+          const anims = el.getAnimations({ subtree: true });
+          for (let i = 0; i < anims.length; i++) {
+            const a = anims[i];
+            if (a && a.playbackRate !== undefined) {
+              try { a.playbackRate = rate; } catch {}
+            }
+          }
+        }
+
         function stopSleighLoop() {
           if (sleigh.rafId) { cancelAnimationFrame(sleigh.rafId); sleigh.rafId = 0; }
           sleigh.mode = 'idle';
+          sleigh.boost = 0;
+          sleigh.turboGlow = false;
           if (sleighEl) {
             sleighEl.style.opacity = '0';
+            sleighEl.style.setProperty('--boost', '0');
             sleighEl.classList.remove('is-turbo');
           }
         }
@@ -22546,10 +22570,11 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           const el = ensureSleighEl();
           const tx = sleigh.x - SLEIGH_W * 0.5;
           const ty = sleigh.y - SLEIGH_H * 0.5;
-          const sx = sleigh.facing * sleigh.boostScale;
-          const sy = 1 / Math.sqrt(sleigh.boostScale);
+          const sx = sleigh.boostScale;
+          const sy = (1 / Math.sqrt(sleigh.boostScale)) * sleigh.flipY;
+          const deg = sleigh.angle * 180 / Math.PI;
           el.style.opacity = '1';
-          el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)}) rotate(${sleigh.pitch.toFixed(1)}deg)`;
+          el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${deg.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
         }
 
         function stepSleigh(now) {
@@ -22562,20 +22587,53 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
 
           if (sleigh.mode === 'drag') {
             const prevX = sleigh.x, prevY = sleigh.y;
-            // Keep finger leading right in front of Rudolph's nose so hand never hides the sleigh
-            const desiredX = sleigh.pointerX - sleigh.facing * (SLEIGH_W * 0.62);
-            const desiredY = sleigh.pointerY - 14;
-            const follow = 1 - Math.exp(-15 * dt);
+            const rawPtrVx = (sleigh.pointerX - sleigh.lastPtrX) / dt;
+            const rawPtrVy = (sleigh.pointerY - sleigh.lastPtrY) / dt;
+            const pAlpha = 1 - Math.exp(-15 * dt);
+            sleigh.ptrVx += (rawPtrVx - sleigh.ptrVx) * pAlpha;
+            sleigh.ptrVy += (rawPtrVy - sleigh.ptrVy) * pAlpha;
+            sleigh.lastPtrX = sleigh.pointerX;
+            sleigh.lastPtrY = sleigh.pointerY;
+
+            // Smooth 360° steering combining pointer movement & tether vector
+            const toX = sleigh.pointerX - sleigh.x;
+            const toY = sleigh.pointerY - sleigh.y;
+            const toDist = Math.hypot(toX, toY);
+            const ptrSpeed = Math.hypot(sleigh.ptrVx, sleigh.ptrVy);
+            if (ptrSpeed > 24 || toDist > SLEIGH_W * 0.62) {
+              const tetherWeight = toDist > 18 ? 3.1 : 0;
+              const steerX = sleigh.ptrVx * 0.72 + toX * tetherWeight;
+              const steerY = sleigh.ptrVy * 0.72 + toY * tetherWeight;
+              if (Math.hypot(steerX, steerY) > 10) {
+                const targetAngle = Math.atan2(steerY, steerX);
+                const turnAlpha = 1 - Math.exp(-10.5 * dt);
+                sleigh.angle += shortestAngleDiff(sleigh.angle, targetAngle) * turnAlpha;
+              }
+            }
+
+            // Keep finger leading right in front of Rudolph's nose in ANY direction (360°)
+            const leadDist = SLEIGH_W * 0.56;
+            const desiredX = sleigh.pointerX - Math.cos(sleigh.angle) * leadDist;
+            const desiredY = sleigh.pointerY - Math.sin(sleigh.angle) * leadDist;
+            const follow = 1 - Math.exp(-10.5 * dt);
             sleigh.x += (desiredX - sleigh.x) * follow;
             sleigh.y += (desiredY - sleigh.y) * follow;
+
             const instVx = (sleigh.x - prevX) / dt;
             const instVy = (sleigh.y - prevY) / dt;
-            sleigh.vx = sleigh.vx * 0.6 + instVx * 0.4;
-            sleigh.vy = sleigh.vy * 0.6 + instVy * 0.4;
+            const vAlpha = 1 - Math.exp(-10 * dt);
+            sleigh.vx += (instVx - sleigh.vx) * vAlpha;
+            sleigh.vy += (instVy - sleigh.vy) * vAlpha;
           } else if (sleigh.mode === 'coast') {
             sleigh.x += sleigh.vx * dt;
             sleigh.y += sleigh.vy * dt;
-            sleigh.vy -= 95 * dt;
+            // Gentle magical lift mostly on horizontal flight so vertical flicks glide naturally
+            const horizFactor = Math.abs(Math.cos(sleigh.angle));
+            sleigh.vy -= 72 * horizFactor * dt;
+            if (Math.hypot(sleigh.vx, sleigh.vy) > 30) {
+              const coastAngle = Math.atan2(sleigh.vy, sleigh.vx);
+              sleigh.angle += shortestAngleDiff(sleigh.angle, coastAngle) * (1 - Math.exp(-9 * dt));
+            }
             if (sleigh.x < -SLEIGH_W - 60 || sleigh.x > b.width + SLEIGH_W + 60 || sleigh.y < -SLEIGH_H - 80 || sleigh.y > b.height + SLEIGH_H + 80) {
               stopSleighLoop();
               return;
@@ -22586,9 +22644,11 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
             const prevY = sleigh.y;
             sleigh.y = sleigh.baseY + wave;
             sleigh.vy = (sleigh.y - prevY) / dt;
+            const flyAngle = Math.atan2(sleigh.vy, sleigh.vx);
+            sleigh.angle += shortestAngleDiff(sleigh.angle, flyAngle) * (1 - Math.exp(-12 * dt));
             if (!sleigh.flybyDropped && ((sleigh.facing > 0 && sleigh.x >= sleigh.flybyDropX) || (sleigh.facing < 0 && sleigh.x <= sleigh.flybyDropX))) {
               sleigh.flybyDropped = true;
-              dropTinyGift(sleigh.x - sleigh.facing * 26, sleigh.y + 12, sleigh.vx);
+              dropTinyGift(sleigh.x - Math.cos(sleigh.angle) * 24, sleigh.y - Math.sin(sleigh.angle) * 24 + 8, sleigh.vx);
             }
             if ((sleigh.facing > 0 && sleigh.x > b.width + SLEIGH_W + 40) || (sleigh.facing < 0 && sleigh.x < -SLEIGH_W - 40)) {
               stopSleighLoop();
@@ -22596,29 +22656,47 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
             }
           }
 
-          if (sleigh.mode !== 'drag' && Math.abs(sleigh.vx) > 22) {
-            sleigh.facing = sleigh.vx >= 0 ? 1 : -1;
-          }
+          // Smooth upright banking roll with deadzone near vertical so straight up/down never jitters
+          const cosA = Math.cos(sleigh.angle);
+          if (cosA > 0.16) sleigh.targetFlipY = 1;
+          else if (cosA < -0.16) sleigh.targetFlipY = -1;
+          sleigh.flipY += (sleigh.targetFlipY - sleigh.flipY) * (1 - Math.exp(-12.5 * dt));
+          sleigh.facing = sleigh.targetFlipY;
+
+          // Continuous smooth booster ramp (no abrupt binary snap)
           const speed = Math.hypot(sleigh.vx, sleigh.vy);
-          const isTurbo = speed > 440 || sleigh.mode === 'flyby';
-          const targetBoostScale = isTurbo ? Math.min(1.12, 1.05 + (speed - 440) / 5000) : 1;
-          sleigh.boostScale += (targetBoostScale - sleigh.boostScale) * Math.min(1, dt * 12);
-          const rawPitch = Math.max(-26, Math.min(26, (sleigh.vy / 20) * sleigh.facing)) + (isTurbo ? -13 : 0);
-          sleigh.pitch += (rawPitch - sleigh.pitch) * Math.min(1, dt * 12);
+          const rawBoost = sleigh.mode === 'flyby' ? 1 : Math.max(0, Math.min(1, (speed - 210) / 430));
+          const boostRate = rawBoost > sleigh.boost ? 6.5 : 3.6;
+          sleigh.boost += (rawBoost - sleigh.boost) * (1 - Math.exp(-boostRate * dt));
+          const targetBoostScale = 1 + sleigh.boost * 0.13;
+          sleigh.boostScale += (targetBoostScale - sleigh.boostScale) * (1 - Math.exp(-8.5 * dt));
+
+          if (!sleigh.turboGlow && sleigh.boost > 0.52) sleigh.turboGlow = true;
+          else if (sleigh.turboGlow && sleigh.boost < 0.34) sleigh.turboGlow = false;
 
           const el = ensureSleighEl();
-          el.classList.toggle('is-turbo', isTurbo);
+          el.style.setProperty('--boost', sleigh.boost.toFixed(3));
+          el.classList.toggle('is-turbo', sleigh.turboGlow);
+          syncSleighAnimRate(el, sleigh.boost);
           renderSleighFrame();
 
-          const sparkInterval = isTurbo ? 18 : 88;
-          if (speed > 40 && now - sleigh.lastSparkAt >= sparkInterval) {
+          const sparkInterval = Math.round(92 - sleigh.boost * 72);
+          if (speed > 38 && now - sleigh.lastSparkAt >= sparkInterval) {
             sleigh.lastSparkAt = now;
-            const tailX = sleigh.x - sleigh.facing * (SLEIGH_W * 0.44);
-            const tailY = sleigh.y + 10 + rand(-5, 5);
-            spawnSleighSpark(tailX, tailY, sleigh.vx, sleigh.vy, isTurbo);
-            if (isTurbo) {
-              spawnSleighSpark(tailX - sleigh.facing * 10, tailY + rand(-7, 7), sleigh.vx, sleigh.vy, true);
-              spawnSleighSpark(tailX - sleigh.facing * 20, tailY + rand(-8, 8), sleigh.vx, sleigh.vy, true);
+            const backX = -Math.cos(sleigh.angle);
+            const backY = -Math.sin(sleigh.angle);
+            const perpX = -backY, perpY = backX;
+            const tailX = sleigh.x + backX * (SLEIGH_W * 0.44);
+            const tailY = sleigh.y + backY * (SLEIGH_W * 0.44);
+            const jitter1 = rand(-5, 5);
+            spawnSleighSpark(tailX + perpX * jitter1, tailY + perpY * jitter1, sleigh.vx, sleigh.vy, sleigh.boost, sleigh.angle);
+            if (sleigh.boost > 0.45) {
+              const j2 = rand(-8, 8);
+              spawnSleighSpark(tailX + backX * 10 + perpX * j2, tailY + backY * 10 + perpY * j2, sleigh.vx, sleigh.vy, sleigh.boost, sleigh.angle);
+            }
+            if (sleigh.boost > 0.76) {
+              const j3 = rand(-9, 9);
+              spawnSleighSpark(tailX + backX * 20 + perpX * j3, tailY + backY * 20 + perpY * j3, sleigh.vx, sleigh.vy, sleigh.boost, sleigh.angle);
             }
           }
 
@@ -22636,7 +22714,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           if (!b.width || !b.height) return;
           if (reduced.matches) {
             ensureSleighEl();
-            sleigh.x = tapX; sleigh.y = tapY; sleigh.facing = 1; sleigh.pitch = -4; sleigh.boostScale = 1;
+            sleigh.x = tapX; sleigh.y = tapY; sleigh.angle = -0.06; sleigh.flipY = 1; sleigh.targetFlipY = 1; sleigh.facing = 1; sleigh.boost = 0; sleigh.boostScale = 1;
             renderSleighFrame();
             setTimeout(() => { if (sleigh.mode === 'idle' && sleighEl) sleighEl.style.opacity = '0'; }, 700);
             return;
@@ -22646,13 +22724,17 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           const speed = Math.max(580, Math.min(860, b.width * 1.2));
           sleigh.mode = 'flyby';
           sleigh.facing = dir;
+          sleigh.targetFlipY = dir;
+          sleigh.flipY = dir;
+          sleigh.angle = dir > 0 ? 0 : Math.PI;
           sleigh.x = dir > 0 ? -SLEIGH_W * 0.65 : b.width + SLEIGH_W * 0.65;
           sleigh.baseY = Math.max(54, Math.min(b.height - 54, tapY));
           sleigh.y = sleigh.baseY;
           sleigh.vx = dir * speed;
           sleigh.vy = 0;
-          sleigh.pitch = -10;
-          sleigh.boostScale = 1.07;
+          sleigh.boost = 0.85;
+          sleigh.boostScale = 1.09;
+          sleigh.turboGlow = true;
           sleigh.flybyDropX = Math.max(44, Math.min(b.width - 44, tapX));
           sleigh.flybyDropped = false;
           startSleighLoop();
@@ -22677,21 +22759,32 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           const px = e.clientX - b.left;
           const py = e.clientY - b.top;
           if (!hasDragged) {
-            if (Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY) < 10) return;
+            const initDx = e.clientX - dragStartX;
+            const initDy = e.clientY - dragStartY;
+            if (Math.hypot(initDx, initDy) < 10) return;
             hasDragged = true;
-            const startDir = (e.clientX - dragStartX) >= 0 ? 1 : -1;
-            sleigh.facing = startDir;
+            const startAngle = Math.atan2(initDy, initDx);
+            const startFlip = Math.cos(startAngle) >= 0 ? 1 : -1;
             if (sleigh.mode === 'idle') {
-              sleigh.x = px - startDir * (SLEIGH_W * 0.72);
-              sleigh.y = py - 14;
-              sleigh.vx = startDir * 140;
-              sleigh.vy = 0;
-              sleigh.pitch = 0;
+              sleigh.angle = startAngle;
+              sleigh.flipY = startFlip;
+              sleigh.targetFlipY = startFlip;
+              sleigh.facing = startFlip;
+              sleigh.x = px - Math.cos(startAngle) * (SLEIGH_W * 0.58);
+              sleigh.y = py - Math.sin(startAngle) * (SLEIGH_W * 0.58);
+              sleigh.vx = Math.cos(startAngle) * 140;
+              sleigh.vy = Math.sin(startAngle) * 140;
+              sleigh.boost = 0;
               sleigh.boostScale = 1;
+              sleigh.turboGlow = false;
             }
             sleigh.mode = 'drag';
             sleigh.pointerX = px;
             sleigh.pointerY = py;
+            sleigh.lastPtrX = px;
+            sleigh.lastPtrY = py;
+            sleigh.ptrVx = Math.cos(startAngle) * 160;
+            sleigh.ptrVy = Math.sin(startAngle) * 160;
             lastDragPtrX = e.clientX;
             lastDragPtrY = e.clientY;
             startSleighLoop();
@@ -22699,11 +22792,10 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           }
           const stepDx = e.clientX - lastDragPtrX;
           const stepDy = e.clientY - lastDragPtrY;
-          if (Math.abs(stepDx) > 4) sleigh.facing = stepDx > 0 ? 1 : -1;
           dragGiftAccum += Math.hypot(stepDx, stepDy);
           if (dragGiftAccum >= 260) {
             dragGiftAccum = 0;
-            dropTinyGift(sleigh.x - sleigh.facing * 26, sleigh.y + 12, sleigh.vx);
+            dropTinyGift(sleigh.x - Math.cos(sleigh.angle) * 24, sleigh.y - Math.sin(sleigh.angle) * 24 + 8, sleigh.vx);
           }
           lastDragPtrX = e.clientX;
           lastDragPtrY = e.clientY;
@@ -22726,11 +22818,12 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           }
           if (sleigh.mode === 'drag') {
             sleigh.mode = 'coast';
-            const minExit = 460;
-            if (Math.abs(sleigh.vx) < minExit) {
-              sleigh.vx = sleigh.facing * minExit;
+            const spd = Math.hypot(sleigh.vx, sleigh.vy);
+            const minExit = 440;
+            if (spd < minExit) {
+              sleigh.vx = Math.cos(sleigh.angle) * minExit;
+              sleigh.vy = Math.sin(sleigh.angle) * minExit;
             }
-            sleigh.vy = Math.max(-360, Math.min(180, sleigh.vy - 40));
             startSleighLoop();
           }
         }
