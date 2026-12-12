@@ -4012,12 +4012,6 @@
       #gift-send-picker {
         gap: 0.35rem;
       }
-      #gift-send-qty-wrap {
-        padding: 0.5rem 0.6rem;
-      }
-      #gift-send-qty-wrap > div {
-        flex-wrap: wrap;
-      }
       #group-create-form .gc-type-btn {
         padding: 0.6rem;
       }
@@ -7147,15 +7141,6 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         <button type="button" data-close-modal="gift-send-modal" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-500 font-bold shrink-0">✕</button>
       </div>
       <div id="gift-send-picker" class="grid grid-cols-3 gap-2"></div>
-      <div id="gift-send-qty-wrap" class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
-        <label for="gift-send-qty" class="text-[11px] font-bold text-slate-700">보낼 개수</label>
-        <div class="flex items-center gap-1.5">
-          <button type="button" data-gift-qty-preset="1" class="px-2 py-1 rounded-lg border border-slate-200 bg-white text-[11px] font-bold text-slate-700 hover:bg-slate-100">1개</button>
-          <button type="button" data-gift-qty-preset="10" class="px-2 py-1 rounded-lg border border-slate-200 bg-white text-[11px] font-bold text-slate-700 hover:bg-slate-100">10개</button>
-          <button type="button" data-gift-qty-preset="max" class="px-2 py-1 rounded-lg border border-slate-200 bg-white text-[11px] font-bold text-slate-700 hover:bg-slate-100">전부</button>
-          <input id="gift-send-qty" type="number" min="1" max="999" step="1" value="1" class="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-mono font-bold text-center text-slate-900" />
-        </div>
-      </div>
       <div>
         <label for="gift-send-note" class="block text-[11px] font-bold text-slate-700 mb-1">짧은 한마디 <span class="text-slate-400 font-normal">(선택)</span></label>
         <input id="gift-send-note" type="text" maxlength="60" placeholder="예: 시험 화이팅! 상자 열어봐" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-900" />
@@ -24303,23 +24288,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
             </button>`;
           }).join('');
         }
-        syncGiftSendQtyBounds(true);
         openSimpleModal('gift-send-modal');
-      }
-
-      function syncGiftSendQtyBounds(preferTen = true) {
-        const qtyInput = document.getElementById('gift-send-qty');
-        const qtyWrap = document.getElementById('gift-send-qty-wrap');
-        if (!qtyInput || !qtyWrap) return;
-        const bag = getMyGiftBag();
-        const maxCnt = selectedGiftId ? Math.max(0, Math.floor(Number(bag.inventory[selectedGiftId] || 0))) : 0;
-        qtyWrap.classList.toggle('hidden', maxCnt <= 0);
-        if (maxCnt <= 0) return;
-        qtyInput.max = String(maxCnt);
-        const curVal = Math.floor(Number(qtyInput.value) || 0);
-        if (preferTen || curVal < 1 || curVal > maxCnt) {
-          qtyInput.value = String(maxCnt >= 10 ? 10 : maxCnt);
-        }
       }
 
       document.getElementById('gift-send-picker')?.addEventListener('click', e => {
@@ -24333,18 +24302,6 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           x.classList.toggle('scale-[1.02]', on);
           x.classList.toggle('opacity-85', !on);
         });
-        syncGiftSendQtyBounds(true);
-      });
-
-      document.getElementById('gift-send-qty-wrap')?.addEventListener('click', e => {
-        const pBtn = e.target.closest('[data-gift-qty-preset]');
-        if (!pBtn || !selectedGiftId) return;
-        const bag = getMyGiftBag();
-        const maxCnt = Math.max(1, Math.floor(Number(bag.inventory[selectedGiftId] || 0)));
-        const qtyInput = document.getElementById('gift-send-qty');
-        if (!qtyInput) return;
-        const preset = pBtn.dataset.giftQtyPreset;
-        qtyInput.value = String(preset === 'max' ? maxCnt : Math.min(maxCnt, Math.max(1, Number(preset) || 1)));
       });
 
       let giftSendInFlight = false;
@@ -24356,12 +24313,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         const bag = getMyGiftBag();
         const curCnt = Math.floor(Number(bag.inventory[selectedGiftId] || 0));
         if (curCnt <= 0) { showToast('선택한 선물이 부족해요.', 'warn'); return; }
-        const qtyInput = document.getElementById('gift-send-qty');
-        const qty = Math.floor(Number(qtyInput?.value) || 1);
-        if (!Number.isInteger(qty) || qty < 1 || qty > curCnt) {
-          showToast(`보낼 개수는 1~${curCnt}개 사이로 입력해 주세요.`, 'warn');
-          return;
-        }
+        const qty = 1;
         const submitBtn = document.getElementById('btn-gift-send-submit');
         giftSendInFlight = true;
         if (submitBtn) submitBtn.disabled = true;
@@ -24403,7 +24355,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           if (grantedBirthdayLp) {
             showToast(`${targetSnap.name}님 생일 축하 선물 전달 완료! 보너스 +${BIRTHDAY_GIFT_LP} LP가 적립되었어요.`, 'success');
           } else {
-            showToast(`${targetSnap.name}님에게 [${giftIconOf(g)} ${g.name}${qty > 1 ? ` ×${qty}` : ''}] 선물을 보냈어요!`, 'success');
+            showToast(`${targetSnap.name}님에게 [${giftIconOf(g)} ${g.name}] 선물을 보냈어요!`, 'success');
           }
         } finally {
           giftSendInFlight = false;
@@ -25367,7 +25319,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       }
 
       document.getElementById('admin-gift-member')?.addEventListener('change', renderAdminGiftsPanel);
-      ['gift-send-qty', 'admin-gift-qty', 'admin-streak-input'].forEach(id => {
+      ['admin-gift-qty', 'admin-streak-input'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.addEventListener('keydown', e => {
