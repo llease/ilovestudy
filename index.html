@@ -21445,7 +21445,8 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         }
 
         function setDeerPos(d) {
-          d.el.style.transform = `translate3d(${d.x.toFixed(1)}px, ${d.y.toFixed(1)}px, 0) scaleX(${d.dir})`;
+          const jy = d.startleJumpY || 0;
+          d.el.style.transform = `translate3d(${d.x.toFixed(1)}px, ${(d.y + jy).toFixed(1)}px, 0) scaleX(${d.dir})`;
         }
 
         function boxesOverlap(x1, y1, w1, h1, x2, y2, w2, h2, pad = 8) {
@@ -22130,50 +22131,57 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
             blN = [10, -8]; blF = [-4, 4];
           } else if (d.state === 'startle') {
             const v = d.startleVariant || 'leap';
+            let jumpOffset = 0;
             if (v === 'freeze_bolt') {
-              // Stiff deer-in-headlights freeze with micro-tremble before bolting
+              // Stiff deer-in-headlights freeze with micro-tremble + mini pop before bolting
               const jitter = Math.sin(d.stateTime * 58) * 1.4;
+              const miniPop = d.stateTime > 0.2 ? Math.sin(Math.min(Math.PI, (d.stateTime - 0.2) / 0.16 * Math.PI)) : 0;
+              jumpOffset = -miniPop * 10;
               tBodyY = -2.2 + Math.abs(jitter) * 0.4;
-              tBodyPitch = -6 + jitter;
+              tBodyPitch = -6 + jitter - miniPop * 10;
               tNeck = -24 + jitter * 1.2;
               tHead = -18 - jitter;
               tTail = 34;
-              flN = [-10, 8]; flF = [-6, 6];
-              blN = [10, -8]; blF = [6, -6];
+              flN = [-10 - 18 * miniPop, 8 + 20 * miniPop]; flF = [-6 - 12 * miniPop, 6 + 14 * miniPop];
+              blN = [10 + 18 * miniPop, -8 - 14 * miniPop]; blF = [6 + 12 * miniPop, -6 - 10 * miniPop];
             } else if (v === 'rear') {
-              // Rears up high on hind legs, pawing the air
+              // Rears up high on hind legs with a springy hop
               const lift = Math.sin(Math.min(Math.PI, d.stateTime * 7.2));
-              tBodyY = -6 * lift;
-              tBodyPitch = -34 * lift;
-              tNeck = -20 * lift;
+              jumpOffset = -lift * 14;
+              tBodyY = -4 * lift;
+              tBodyPitch = -36 * lift;
+              tNeck = -22 * lift;
               tHead = 10 * lift;
-              tTail = 28 * lift;
-              flN = [-64 * lift, 58 * lift]; flF = [-46 * lift, 46 * lift];
-              blN = [22 * lift, -18 * lift]; blF = [16 * lift, -14 * lift];
+              tTail = 30 * lift;
+              flN = [-66 * lift, 60 * lift]; flF = [-48 * lift, 48 * lift];
+              blN = [24 * lift, -20 * lift]; blF = [18 * lift, -16 * lift];
             } else if (v === 'double_hop') {
-              // Two quick startled mini-hops in place
-              const hop2 = Math.abs(Math.sin(Math.min(Math.PI * 2, d.stateTime * 13.2)));
-              tBodyY = -hop2 * 11;
-              tBodyPitch = -hop2 * 12;
+              // Two crisp startled hops in place
+              const hop2 = Math.abs(Math.sin(Math.min(Math.PI * 2, d.stateTime * 13.0)));
+              jumpOffset = -hop2 * 19;
+              tBodyY = -hop2 * 5;
+              tBodyPitch = -hop2 * 14;
               tNeck = -16 + Math.sin(d.stateTime * 22) * 5;
               tHead = -10;
-              tTail = 30;
-              flN = [-30 * hop2, 36 * hop2]; flF = [-22 * hop2, 28 * hop2];
-              blN = [28 * hop2, -26 * hop2]; blF = [20 * hop2, -18 * hop2];
+              tTail = 32;
+              flN = [-34 * hop2, 40 * hop2]; flF = [-24 * hop2, 32 * hop2];
+              blN = [32 * hop2, -28 * hop2]; blF = [22 * hop2, -20 * hop2];
             } else if (v === 'stumble') {
-              // Quick startled pop into a tiny comic slip-crouch before recovering
-              if (d.stateTime < 0.22) {
-                const p = Math.sin((d.stateTime / 0.22) * Math.PI);
-                tBodyY = -9 * p;
-                tBodyPitch = -16 * p;
+              // High startled leap into a comic slip-crouch before recovering
+              if (d.stateTime < 0.26) {
+                const p = Math.sin((d.stateTime / 0.26) * Math.PI);
+                jumpOffset = -p * 20;
+                tBodyY = -5 * p;
+                tBodyPitch = -18 * p;
                 tNeck = -18 * p;
                 tHead = -12 * p;
-                tTail = 30;
-                flN = [-34 * p, 24 * p]; flF = [-24 * p, 18 * p];
-                blN = [30 * p, -20 * p]; blF = [22 * p, -14 * p];
+                tTail = 32;
+                flN = [-38 * p, 30 * p]; flF = [-28 * p, 22 * p];
+                blN = [34 * p, -24 * p]; blF = [24 * p, -18 * p];
               } else {
-                const shake = Math.sin((d.stateTime - 0.22) * 32);
-                tBodyY = 7.2;
+                const shake = Math.sin((d.stateTime - 0.26) * 32);
+                jumpOffset = 0;
+                tBodyY = 7.4;
                 tBodyPitch = 12 + shake * 4;
                 tNeck = 14 + shake * 6;
                 tHead = 10 - shake * 8;
@@ -22182,16 +22190,19 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
                 blN = [38, -28]; blF = [28, -22];
               }
             } else {
-              // 'leap': crisp high vertical startled jump
-              const hop = Math.sin(Math.min(Math.PI, d.stateTime * 6.8));
-              tBodyY = -hop * 14.5;
-              tBodyPitch = -hop * 16;
-              tNeck = -18;
-              tHead = -12;
-              tTail = 32;
-              flN = [-34 * hop, 40 * hop]; flF = [-24 * hop, 30 * hop];
-              blN = [34 * hop, -30 * hop]; blF = [24 * hop, -20 * hop];
+              // 'leap': big energetic startled vertical leap ('펄쩍!')
+              const hop = Math.sin(Math.min(Math.PI, d.stateTime * 7.2));
+              jumpOffset = -hop * 26;
+              tBodyY = -hop * 6;
+              tBodyPitch = -hop * 20;
+              tNeck = -20;
+              tHead = -14;
+              tTail = 36;
+              flN = [-42 * hop, 48 * hop]; flF = [-30 * hop, 36 * hop];
+              blN = [40 * hop, -34 * hop]; blF = [28 * hop, -24 * hop];
             }
+            d.startleJumpY = jumpOffset;
+            setDeerPos(d);
           } else {
             tBodyY = breath * 0.35;
             tNeck = 2 + d.lookAngle * 0.45;
@@ -22353,6 +22364,10 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
               }
               }
             }
+            if (d.state !== 'startle' && d.startleJumpY) {
+              d.startleJumpY = 0;
+              setDeerPos(d);
+            }
             if (d.state !== 'offscreen') applyJoints(d, dtSec, now);
           }
         }
@@ -22426,7 +22441,13 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           }
 
           const fleeSpot = pickFleeSpot(d, d.x);
+          if (fleeSpot) {
+            d.reservedX = fleeSpot.x;
+            d.reservedY = fleeSpot.y;
+          }
           d.pendingJump = () => {
+            d.startleJumpY = 0;
+            setDeerPos(d);
             if (d.state === 'offscreen') return;
             const spot = fleeSpot || pickFleeSpot(d, d.x);
             if (!spot) {
@@ -22446,7 +22467,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
             }, true, false);
           };
 
-          // Partner deer briefly hesitates in alert stance, then follows to the same side!
+          // Partner deer briefly hesitates with a mini startle hop, then scatters to a well-separated perch so they never overlap!
           const partner = d.isBuddy ? rudolph : buddy;
           if (partner && partner.state !== 'offscreen' && partner.state !== 'startle' && now >= (partner.startleCooldownUntil || 0)) {
             partner.startleCooldownUntil = now + 700;
@@ -22460,24 +22481,40 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
             setDeerPos(partner);
             partner.state = 'scout';
             partner.stateTime = 0;
-            partner.holdUntil = now + 420;
+            partner.holdUntil = now + 380;
+
+            const refX = fleeSpot ? fleeSpot.x : d.x;
+            const refY = fleeSpot ? fleeSpot.y : d.y;
+            const allPartnerPerches = getPerches(partner).filter(p => p.kind !== 'bulb');
+            const wellApart = allPartnerPerches.filter(p =>
+              Math.hypot(p.x - refX, p.y - refY) >= 95 &&
+              !boxesOverlap(p.x, p.y, partner.W, partner.H, refX, refY, d.W, d.H, 24) &&
+              Math.hypot(p.x - partner.x, p.y - partner.y) >= 48
+            );
+            const fallbackApart = allPartnerPerches.filter(p =>
+              !boxesOverlap(p.x, p.y, partner.W, partner.H, refX, refY, d.W, d.H, 16)
+            );
+            const pPool = wellApart.length ? wellApart : (fallbackApart.length ? fallbackApart : allPartnerPerches);
+            const scatterSpot = pPool.length ? pPool[Math.floor(Math.random() * pPool.length)] : null;
+            if (scatterSpot) {
+              partner.reservedX = scatterSpot.x;
+              partner.reservedY = scatterSpot.y;
+            }
+
             partner.pendingJump = () => {
               if (partner.state === 'offscreen') return;
-              const targetRefX = fleeSpot ? fleeSpot.x : d.x;
-              const pPerches = getPerches(partner).filter(p => p.kind !== 'bulb' && !isNearOther(partner, p.x, p.y));
-              if (!pPerches.length) {
+              if (!scatterSpot) {
                 pickNextBehavior(partner, performance.now());
                 return;
               }
-              pPerches.sort((a, b) => Math.abs(a.x - targetRefX) - Math.abs(b.x - targetRefX));
-              const followSpot = pPerches[0];
-              partner.lastPerchId = followSpot.id;
-              moveToPerch(partner, followSpot.x, followSpot.y, partner.isBuddy ? 82 : 76, followSpot.ignoreSel || '', () => {
+              partner.lastPerchId = scatterSpot.id;
+              spawnHoofPuff(partner);
+              moveToPerch(partner, scatterSpot.x, scatterSpot.y, partner.isBuddy ? 84 : 78, scatterSpot.ignoreSel || '', () => {
                 partner.reservedX = null; partner.reservedY = null;
-                partner.perchIgnoreSel = followSpot.ignoreSel || '';
+                partner.perchIgnoreSel = scatterSpot.ignoreSel || '';
                 partner.state = 'stand';
                 partner.stateTime = 0;
-                partner.holdUntil = performance.now() + 2600 + Math.random() * 2000;
+                partner.holdUntil = performance.now() + 2400 + Math.random() * 1800;
               }, true, false);
             };
           }
