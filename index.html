@@ -3328,6 +3328,64 @@
     .gift-pill-badge {
       background: var(--gr-bg); border: 1px solid var(--gr-border); color: var(--gr-text);
     }
+    .gift-pick-card {
+      position: relative;
+      opacity: 0.78;
+      cursor: pointer;
+    }
+    .gift-pick-card:hover {
+      opacity: 0.96;
+    }
+    .gift-pick-card.is-selected {
+      opacity: 1;
+      transform: scale(1.03);
+      box-shadow: 0 0 0 2.5px #0f172a, 0 8px 18px -8px rgba(15, 23, 42, 0.35);
+    }
+    body[data-dark="true"] .gift-pick-card.is-selected {
+      box-shadow: 0 0 0 2.5px #f8fafc, 0 8px 20px -8px rgba(248, 250, 252, 0.28);
+    }
+    .gift-pick-check {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 1px 6px;
+      border-radius: 9999px;
+      font-size: 9.5px;
+      font-weight: 900;
+      line-height: 1.35;
+      background: #0f172a;
+      color: #ffffff;
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      pointer-events: none;
+    }
+    .gift-pick-card.is-selected .gift-pick-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+    body[data-dark="true"] .gift-pick-check {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .gift-send-qty-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    body[data-dark="true"] .gift-send-qty-pill {
+      background: #f8fafc;
+      color: #0f172a;
+    }
     @keyframes giftRevealPop {
       0% { transform: scale(0.35); opacity: 0; }
       65% { transform: scale(1.14); opacity: 1; }
@@ -4425,7 +4483,24 @@ body[data-christmas][data-dark=true] .noel-header-weather{color:#fff6db}
 .noel-header-weather i{position:absolute;top:-5px;left:var(--x);width:3px;height:3px;background:currentColor;border-radius:50%;animation:head-flurry var(--d) var(--t) linear infinite}
 .noel-header-weather i:nth-child(3n){width:2px;height:2px}
 @keyframes head-flurry{0%{top:-5%;opacity:0}18%,77%{opacity:.42}100%{top:102%;transform:translateX(9px);opacity:0}}
-.header-sleigh{position:absolute;top:8px;left:0;width:clamp(100px,11.5vw,136px);height:auto;overflow:visible;opacity:0;will-change:transform;animation:head-sleigh-turbo 24s linear 1.8s infinite;filter:drop-shadow(0 2px 3px rgba(15,23,42,.16))}
+.header-sleigh{position:absolute;top:8px;left:0;width:clamp(100px,11.5vw,136px);height:auto;overflow:visible;opacity:0;will-change:transform;animation:head-sleigh-turbo 24s linear 1.8s infinite;filter:drop-shadow(0 2px 3px rgba(15,23,42,.16));pointer-events:auto;cursor:pointer;touch-action:manipulation}
+.header-sleigh.is-crashed{visibility:hidden!important;pointer-events:none!important}
+#header-sleigh-crash-layer{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.hs-crash-sleigh{position:fixed;left:0;top:0;overflow:visible;will-change:transform,opacity;filter:drop-shadow(0 6px 10px rgba(15,23,42,.26));pointer-events:none}
+.hs-crash-particle{position:fixed;left:0;top:0;font-size:18px;line-height:1;will-change:transform,opacity;user-select:none;pointer-events:none}
+.hs-crash-ring{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:9999px;border:3px solid #f97316;box-shadow:0 0 14px rgba(249,115,22,.55);animation:hs-ring-pop .44s cubic-bezier(.16,1,.3,1) forwards;pointer-events:none}
+@keyframes hs-ring-pop{0%{transform:scale(.4);opacity:.95}100%{transform:scale(2.8);opacity:0}}
+.hs-speech-bubble{position:fixed;left:0;top:0;max-width:min(240px,calc(100vw - 24px));padding:7px 12px;border-radius:14px;background:#ffffff;color:#0f172a;border:2px solid #0f172a;box-shadow:0 8px 20px -6px rgba(15,23,42,.28);font-size:12px;font-weight:800;line-height:1.35;white-space:nowrap;pointer-events:none;animation:hs-bubble-pop 1.75s cubic-bezier(.22,1,.36,1) forwards}
+.hs-speech-bubble::after{content:'';position:absolute;left:50%;top:-7px;width:10px;height:10px;background:#ffffff;border-left:2px solid #0f172a;border-top:2px solid #0f172a;transform:translateX(-50%) rotate(45deg)}
+body[data-dark=true] .hs-speech-bubble{background:#1e293b;color:#fef3c7;border-color:#f8fafc;box-shadow:0 10px 24px -6px rgba(0,0,0,.55)}
+body[data-dark=true] .hs-speech-bubble::after{background:#1e293b;border-left-color:#f8fafc;border-top-color:#f8fafc}
+.hs-speech-speaker{display:inline-block;margin-right:4px;font-weight:900;color:#e11d48}
+body[data-dark=true] .hs-speech-speaker{color:#fda4af}
+@keyframes hs-bubble-pop{0%{opacity:0;transform:translate(-50%,6px) scale(.75)}12%{opacity:1;transform:translate(-50%,0) scale(1.04)}20%{transform:translate(-50%,0) scale(1)}80%{opacity:1;transform:translate(-50%,-5px) scale(1)}100%{opacity:0;transform:translate(-50%,-14px) scale(.96)}}
+.hs-combo-badge{position:fixed;left:0;top:0;padding:4px 11px;border-radius:9999px;font-size:12px;font-weight:900;letter-spacing:.02em;color:#ffffff;background:linear-gradient(135deg,#f59e0b,#ef4444);box-shadow:0 6px 16px -4px rgba(239,68,68,.5);border:1.5px solid rgba(255,255,255,.75);white-space:nowrap;pointer-events:none;animation:hs-combo-pop 1.35s cubic-bezier(.22,1,.36,1) forwards}
+.hs-combo-badge.tier-mid{background:linear-gradient(135deg,#ec4899,#8b5cf6);box-shadow:0 6px 18px -4px rgba(139,92,246,.55)}
+.hs-combo-badge.tier-high{background:linear-gradient(135deg,#f59e0b,#ec4899,#6366f1);box-shadow:0 8px 22px -4px rgba(245,158,11,.65);font-size:13px}
+@keyframes hs-combo-pop{0%{opacity:0;transform:translate(-50%,10px) scale(.5) rotate(-6deg)}16%{opacity:1;transform:translate(-50%,-4px) scale(1.16) rotate(2deg)}28%{transform:translate(-50%,-6px) scale(1) rotate(0deg)}78%{opacity:1;transform:translate(-50%,-12px) scale(1)}100%{opacity:0;transform:translate(-50%,-22px) scale(.9)}}
 .header-sleigh .hs-sled{transform-origin:112px 38px;animation:hs-sled-wheelie .26s ease-in-out infinite}
 .header-sleigh .hs-santa{transform-origin:114px 27px;animation:hs-santa-panic .22s ease-in-out infinite}
 .header-sleigh .hs-arm{transform-origin:116px 22px;animation:hs-arm-flail .18s ease-in-out infinite alternate}
@@ -7141,13 +7216,20 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         <button type="button" data-close-modal="gift-send-modal" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-500 font-bold shrink-0">✕</button>
       </div>
       <div id="gift-send-picker" class="grid grid-cols-3 gap-2"></div>
+      <div id="gift-send-selected-summary" class="hidden flex items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
+        <div class="flex items-center gap-1.5 min-w-0 text-xs font-bold text-slate-800">
+          <span class="text-[11px] font-extrabold text-slate-500 shrink-0">선택됨</span>
+          <span id="gift-send-selected-name" class="truncate"></span>
+        </div>
+        <span class="gift-send-qty-pill">1개</span>
+      </div>
       <div>
         <label for="gift-send-note" class="block text-[11px] font-bold text-slate-700 mb-1">짧은 한마디 <span class="text-slate-400 font-normal">(선택)</span></label>
         <input id="gift-send-note" type="text" maxlength="60" placeholder="예: 시험 화이팅! 상자 열어봐" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-900" />
       </div>
       <div class="flex items-center justify-end gap-2 pt-1">
         <button type="button" data-close-modal="gift-send-modal" class="px-3.5 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">취소</button>
-        <button id="btn-gift-send-submit" type="submit" class="px-4 py-2 rounded-xl ed-btn-accent text-xs font-black">선물 보내기 🎁</button>
+        <button id="btn-gift-send-submit" type="submit" class="px-4 py-2 rounded-xl ed-btn-accent text-xs font-black">선물 1개 보내기 🎁</button>
       </div>
     </form>
   </div>
@@ -20498,27 +20580,36 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       }
       const GIFT_RARITY_ORDER = { legendary: 0, epic: 1, rare: 2, common: 3 };
       const GIFT_CATALOG = [
-        { id: 'aplus',       emoji: '🅰️', name: 'A+',           rarity: 'legendary' },
-        { id: 'gradeL',      emoji: '🇱', name: 'L',            rarity: 'legendary', displayIcon: '𝐋' },
-        { id: 'poop',        emoji: '💩', name: '똥',            rarity: 'legendary' },
-        { id: 'chamisul',    emoji: '🍾', name: '참이슬',        rarity: 'legendary' },
-        { id: 'clover',      emoji: '🍀', name: '네잎클로버',    rarity: 'epic' },
-        { id: 'heart',       emoji: '❤️', name: '내 마음',       rarity: 'epic' },
-        { id: 'chicken',     emoji: '🍗', name: '치킨',          rarity: 'epic' },
-        { id: 'gradef',      emoji: '📉', name: 'F',             rarity: 'epic' },
-        { id: 'duzzonku',    emoji: '🍫', name: '두쫀쿠',        rarity: 'epic' },
-        { id: 'mycookie',    emoji: '🍪', name: '내가만든쿠키',  rarity: 'epic' },
-        { id: 'cat',         emoji: '🐱', name: '고양이',        rarity: 'epic' },
-        { id: 'scholarship', emoji: '💎', name: '장학금',        rarity: 'rare' },
-        { id: 'endterm',     emoji: '🎉', name: '종강',          rarity: 'rare' },
-        { id: 'bomb',        emoji: '💣', name: '폭탄',          rarity: 'rare' },
-        { id: 'ghost',       emoji: '👻', name: '유령',          rarity: 'rare' },
-        { id: 'snowball',    emoji: '❄️', name: '눈덩이',        rarity: 'rare' },
-        { id: 'banana',      emoji: '🍌', name: '바나나',        rarity: 'common' },
-        { id: 'brick',       emoji: '🧱', name: '벽돌',          rarity: 'common' },
-        { id: 'homework',    emoji: '📝', name: '과제',          rarity: 'common' },
-        { id: 'tissue',      emoji: '🧻', name: '휴지',          rarity: 'common' },
-        { id: 'tangerine',   emoji: '🍊', name: '귤',            rarity: 'common' }
+        { id: 'aplus',            emoji: '🅰️', name: 'A+',           rarity: 'legendary' },
+        { id: 'gradeL',           emoji: '🇱', name: 'L',            rarity: 'legendary', displayIcon: '𝐋' },
+        { id: 'poop',             emoji: '💩', name: '똥',            rarity: 'legendary' },
+        { id: 'chamisul',         emoji: '🍾', name: '참이슬',        rarity: 'legendary' },
+        { id: 'rose',             emoji: '🌹', name: '장미',          rarity: 'legendary' },
+        { id: 'mygrade',          emoji: '💯', name: '내 성적',       rarity: 'legendary' },
+        { id: 'ballot',           emoji: '🗳️', name: '투표용지',      rarity: 'legendary' },
+        { id: 'clover',           emoji: '🍀', name: '네잎클로버',    rarity: 'epic' },
+        { id: 'heart',            emoji: '❤️', name: '내 마음',       rarity: 'epic' },
+        { id: 'chicken',          emoji: '🍗', name: '치킨',          rarity: 'epic' },
+        { id: 'gradef',           emoji: '📉', name: 'F',             rarity: 'epic' },
+        { id: 'duzzonku',         emoji: '🍫', name: '두쫀쿠',        rarity: 'epic' },
+        { id: 'mycookie',         emoji: '🍪', name: '내가만든쿠키',  rarity: 'epic' },
+        { id: 'cat',              emoji: '🐱', name: '고양이',        rarity: 'epic' },
+        { id: 'boar',             emoji: '🐗', name: '멧돼지',        rarity: 'epic' },
+        { id: 'anchovy',          emoji: '🐟', name: '멸치',          rarity: 'epic' },
+        { id: 'challenge_letter', emoji: '📜', name: '도전장',        rarity: 'epic' },
+        { id: 'nunchi',           emoji: '👀', name: '눈치',          rarity: 'epic' },
+        { id: 'scholarship',      emoji: '💎', name: '장학금',        rarity: 'rare' },
+        { id: 'endterm',          emoji: '🎉', name: '종강',          rarity: 'rare' },
+        { id: 'bomb',             emoji: '💣', name: '폭탄',          rarity: 'rare' },
+        { id: 'ghost',            emoji: '👻', name: '유령',          rarity: 'rare' },
+        { id: 'snowball',         emoji: '❄️', name: '눈덩이',        rarity: 'rare' },
+        { id: 'jokbal',           emoji: '🍖', name: '족발',          rarity: 'rare' },
+        { id: 'crocodile',        emoji: '🐊', name: '악어',          rarity: 'rare' },
+        { id: 'banana',           emoji: '🍌', name: '바나나',        rarity: 'common' },
+        { id: 'brick',            emoji: '🧱', name: '벽돌',          rarity: 'common' },
+        { id: 'homework',         emoji: '📝', name: '과제',          rarity: 'common' },
+        { id: 'tissue',           emoji: '🧻', name: '휴지',          rarity: 'common' },
+        { id: 'tangerine',        emoji: '🍊', name: '귤',            rarity: 'common' }
       ];
       const GIFT_MAP = Object.fromEntries(GIFT_CATALOG.map(g => [g.id, g]));
       const GIFT_PREVIEW_KEY = storageScope + 'iluvstudy_gifts_v2';
@@ -23774,7 +23865,8 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         if (base.winterClaims?.[day]) return;
         return { ...base,
           inventory:{ ...(base.inventory || {}), [giftId]:(Number(base.inventory?.[giftId]) || 0) + 3 },
-          winterClaims:{ ...(base.winterClaims || {}), [day]:giftId }
+          winterClaims:{ ...(base.winterClaims || {}), [day]:giftId },
+          drawnHistory:{ ...(base.drawnHistory || {}), [giftId]:(Number(base.drawnHistory?.[giftId]) || 0) + 1 }
         };
       }
       async function receiveWinterGift(uid, day, giftId) {
@@ -23934,7 +24026,27 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       }
 
       function pickWeightedGiftId() {
-        return GIFT_CATALOG[cryptoRandomInt(GIFT_CATALOG.length)].id;
+        const bag = getMyGiftBag();
+        const winterClaimedSet = new Set(Object.values(bag.winterClaims || {}).filter(Boolean));
+        let totalWeight = 0;
+        const weighted = GIFT_CATALOG.map(g => {
+          const histCnt = Math.max(0, Math.floor(Number(bag.drawnHistory?.[g.id] || 0)));
+          const hasEver = histCnt > 0
+            || Number(bag.inventory?.[g.id] || 0) > 0
+            || Number(bag.received?.[g.id] || 0) > 0
+            || winterClaimedSet.has(g.id);
+          const seenCount = hasEver ? Math.max(1, histCnt) : 0;
+          const weight = seenCount === 0 ? 100 : Math.max(3, Math.round(15 / seenCount));
+          totalWeight += weight;
+          return { id: g.id, weight };
+        });
+        if (totalWeight <= 0) return GIFT_CATALOG[cryptoRandomInt(GIFT_CATALOG.length)].id;
+        let roll = cryptoRandomInt(totalWeight);
+        for (const item of weighted) {
+          roll -= item.weight;
+          if (roll < 0) return item.id;
+        }
+        return weighted[weighted.length - 1].id;
       }
 
       const LP_PER_GIFT_BOX = 30;
@@ -23948,7 +24060,9 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           lpGiftProgress: Math.max(0, Number(bag.lpGiftProgress || 0)),
           gachaBoxes: Number(bag.gachaBoxes || 0),
           inventory: { ...(bag.inventory || {}) },
-          received: { ...(bag.received || {}) }
+          received: { ...(bag.received || {}) },
+          winterClaims: { ...(bag.winterClaims || {}) },
+          drawnHistory: { ...(bag.drawnHistory || {}) }
         };
       }
 
@@ -23984,9 +24098,11 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           const j = cryptoRandomInt(i + 1);
           [shuffledCatalog[i], shuffledCatalog[j]] = [shuffledCatalog[j], shuffledCatalog[i]];
         }
+        const drawnHist = { ...(bag?.drawnHistory || {}) };
         for (let i = 0; i < Math.min(4, shuffledCatalog.length); i++) {
           const gid = shuffledCatalog[i].id;
           inv[gid] = (Number(inv[gid]) || 0) + 10;
+          drawnHist[gid] = (Number(drawnHist[gid]) || 0) + 1;
         }
         const newBag = {
           ...bag,
@@ -23996,7 +24112,8 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           lpGiftProgress: Number(bag?.lpGiftProgress || 0),
           gachaBoxes: Number(bag?.gachaBoxes || 0),
           inventory: inv,
-          received: { ...(bag?.received || {}) }
+          received: { ...(bag?.received || {}) },
+          drawnHistory: drawnHist
         };
         if (!giftsData.bags) giftsData.bags = {};
         giftsData.bags[uid] = newBag;
@@ -24280,7 +24397,8 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
             const cnt = Number(bag.inventory[g.id] || 0);
             const r = GIFT_RARITIES[g.rarity] || GIFT_RARITIES.common;
             const active = g.id === selectedGiftId;
-            return `<button type="button" data-pick-gift="${g.id}" class="p-2.5 rounded-xl border text-center space-y-0.5 transition gift-pill-badge ${r.cls} ${active ? 'ring-2 ring-slate-900 scale-[1.02]' : 'opacity-85 hover:opacity-100'}">
+            return `<button type="button" data-pick-gift="${g.id}" aria-pressed="${active ? 'true' : 'false'}" class="gift-pick-card p-2.5 rounded-xl border text-center space-y-0.5 transition gift-pill-badge ${r.cls} ${active ? 'is-selected' : ''}">
+              <span class="gift-pick-check" aria-hidden="true">✓ 1개</span>
               <div class="text-[9px] font-black opacity-80">${r.label}</div>
               <div class="text-2xl">${giftIconOf(g)}</div>
               <div class="text-xs font-black">${escapeHtml(g.name)}</div>
@@ -24288,20 +24406,34 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
             </button>`;
           }).join('');
         }
+        syncGiftSendSelectionUI();
         openSimpleModal('gift-send-modal');
+      }
+
+      function syncGiftSendSelectionUI() {
+        const summaryEl = document.getElementById('gift-send-selected-summary');
+        const nameEl = document.getElementById('gift-send-selected-name');
+        const g = selectedGiftId ? GIFT_MAP[selectedGiftId] : null;
+        document.querySelectorAll('[data-pick-gift]').forEach(x => {
+          const on = x.dataset.pickGift === selectedGiftId;
+          x.classList.toggle('is-selected', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        if (!summaryEl || !nameEl) return;
+        if (!g) {
+          summaryEl.classList.add('hidden');
+          nameEl.textContent = '';
+          return;
+        }
+        summaryEl.classList.remove('hidden');
+        nameEl.textContent = `${giftIconOf(g)} ${g.name}`;
       }
 
       document.getElementById('gift-send-picker')?.addEventListener('click', e => {
         const btn = e.target.closest('[data-pick-gift]');
         if (!btn) return;
         selectedGiftId = btn.dataset.pickGift;
-        document.querySelectorAll('[data-pick-gift]').forEach(x => {
-          const on = x.dataset.pickGift === selectedGiftId;
-          x.classList.toggle('ring-2', on);
-          x.classList.toggle('ring-slate-900', on);
-          x.classList.toggle('scale-[1.02]', on);
-          x.classList.toggle('opacity-85', !on);
-        });
+        syncGiftSendSelectionUI();
       });
 
       let giftSendInFlight = false;
@@ -25563,8 +25695,10 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           const bag = getMyGiftBag();
           if (bag.gachaBoxes > 0) {
             const nextInv = (Number(bag.inventory[g.id]) || 0) + revealQty;
+            const nextHist = (Number(bag.drawnHistory?.[g.id]) || 0) + 1;
             await giftWrite(`bags/${uid}/gachaBoxes`, bag.gachaBoxes - 1);
             await giftWrite(`bags/${uid}/inventory/${g.id}`, nextInv);
+            await giftWrite(`bags/${uid}/drawnHistory/${g.id}`, nextHist);
           }
         }
 
@@ -27435,6 +27569,261 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       window.addEventListener('pageshow', update);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
       window.setInterval(update, 60000);
+
+      // Header sleigh tap-to-crash Easter egg (physics fall + gift scatter + combo + comic speech bubbles)
+      const headerEl = document.getElementById('study-header');
+      const sleighEl = headerEl?.querySelector('.header-sleigh');
+      if (headerEl && sleighEl) {
+        let crashLayer = null;
+        let combo = 0;
+        let crashSeq = 0;
+        let lastLine = '';
+        let comboResetTimer = null;
+        let respawnTimer = null;
+        let activeBubble = null;
+        let activeComboBadge = null;
+
+        const LINES_T1 = [
+          ['산타', '으악!! 브레이크가 없어!!'],
+          ['루돌프', '어?! 누가 눌렀어?!'],
+          ['산타', '선물 다 쏟는다아아—!'],
+          ['루돌프', '죄송해요 사장님!!']
+        ];
+        const LINES_T2 = [
+          ['산타', '또?! 공부 안 하고 나만 치네!'],
+          ['루돌프', '코가 핑 돌아요… 💫'],
+          ['산타', '야! 배송 지연된다고!!'],
+          ['산타', '잠깐만 나 좀 내려줘!!']
+        ];
+        const LINES_T3 = [
+          ['산타', '이쯤 되면 고의지?!'],
+          ['루돌프', '퇴사할게요 진짜로…'],
+          ['산타', '올해 선물 목록에서 뺀다?!'],
+          ['산타', '어지러워… 공부 좀 해!!']
+        ];
+        const LINES_T4 = [
+          ['산타', '살려줘… 공부해 제발!! 😭'],
+          ['루돌프', '119 불러주세요… 🚑'],
+          ['산타', '전설의 산타 사냥꾼이 나타났다!'],
+          ['산타', '알았어 A+ 줄게 그만 눌러!!']
+        ];
+
+        function pickDialogue(c) {
+          const pool = c >= 7 ? LINES_T4 : c >= 4 ? LINES_T3 : c >= 2 ? LINES_T2 : LINES_T1;
+          let chosen = pool[Math.floor(Math.random() * pool.length)];
+          if (pool.length > 1 && chosen[1] === lastLine) {
+            chosen = pool[(pool.indexOf(chosen) + 1) % pool.length];
+          }
+          lastLine = chosen[1];
+          return chosen;
+        }
+
+        function getCrashLayer() {
+          if (crashLayer && crashLayer.isConnected) return crashLayer;
+          crashLayer = document.createElement('div');
+          crashLayer.id = 'header-sleigh-crash-layer';
+          crashLayer.setAttribute('aria-hidden', 'true');
+          document.body.appendChild(crashLayer);
+          return crashLayer;
+        }
+
+        function spawnCrashEffect(rect, facingLeft, curCombo) {
+          const layer = getCrashLayer();
+          const cx = rect.left + rect.width * 0.5;
+          const cy = rect.top + rect.height * 0.5;
+
+          // 1. Impact ring
+          const ring = document.createElement('div');
+          ring.className = 'hs-crash-ring';
+          ring.style.left = cx + 'px';
+          ring.style.top = cy + 'px';
+          layer.appendChild(ring);
+          setTimeout(() => ring.remove(), 480);
+
+          // 2. Tumbling sleigh + Rudolph clone with gravity physics
+          const clone = sleighEl.cloneNode(true);
+          clone.classList.remove('header-sleigh', 'is-crashed');
+          clone.classList.add('hs-crash-sleigh');
+          clone.style.width = rect.width + 'px';
+          clone.style.height = rect.height + 'px';
+          clone.style.animation = 'none';
+          clone.style.opacity = '1';
+          layer.appendChild(clone);
+
+          const dirSign = facingLeft ? -1 : 1;
+          let x = rect.left;
+          let y = rect.top;
+          let vx = dirSign * (95 + Math.random() * 75);
+          let vy = -(240 + Math.min(curCombo, 8) * 14 + Math.random() * 60);
+          let rot = 0;
+          const vrot = dirSign * (420 + Math.min(curCombo, 8) * 45 + Math.random() * 140);
+          const gravity = 1520;
+
+          // 3. Scattered gifts & snow particles
+          const baseIcons = ['🎁', '🎁', '❄️', '✨', '⭐', '🎄', '🔔'];
+          if (curCombo >= 3) baseIcons.push('🍪', '🧦');
+          const pCount = Math.min(10, 6 + Math.floor(curCombo / 2));
+          const particles = [];
+          for (let i = 0; i < pCount; i++) {
+            const pEl = document.createElement('span');
+            pEl.className = 'hs-crash-particle';
+            pEl.textContent = baseIcons[i % baseIcons.length];
+            pEl.style.fontSize = (14 + Math.floor(Math.random() * 8)) + 'px';
+            layer.appendChild(pEl);
+            const ang = -Math.PI * (0.15 + Math.random() * 0.7);
+            const spd = 160 + Math.random() * 210;
+            particles.push({
+              el: pEl,
+              x: cx + (Math.random() - 0.5) * rect.width * 0.5,
+              y: cy + (Math.random() - 0.5) * 10,
+              vx: Math.cos(ang) * spd + dirSign * 40,
+              vy: Math.sin(ang) * spd - 60,
+              rot: (Math.random() - 0.5) * 40,
+              vrot: (Math.random() - 0.5) * 520,
+              life: 0,
+              maxLife: 1.05 + Math.random() * 0.45
+            });
+          }
+
+          let prevT = performance.now();
+          const maxY = window.innerHeight + 140;
+          function tick(now) {
+            const dt = Math.min(0.05, Math.max(0.001, (now - prevT) / 1000));
+            prevT = now;
+            let alive = false;
+
+            if (y < maxY) {
+              vy += gravity * dt;
+              x += vx * dt;
+              y += vy * dt;
+              rot += vrot * dt;
+              const fade = y > window.innerHeight - 60 ? Math.max(0, 1 - (y - (window.innerHeight - 60)) / 180) : 1;
+              clone.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scaleX(${dirSign})`;
+              clone.style.opacity = fade.toFixed(2);
+              alive = true;
+            } else if (clone.isConnected) {
+              clone.remove();
+            }
+
+            for (const p of particles) {
+              if (!p.el.isConnected) continue;
+              p.life += dt;
+              if (p.life >= p.maxLife || p.y > maxY) {
+                p.el.remove();
+                continue;
+              }
+              p.vy += 1080 * dt;
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.rot += p.vrot * dt;
+              const pAlpha = p.life > p.maxLife * 0.65
+                ? Math.max(0, 1 - (p.life - p.maxLife * 0.65) / (p.maxLife * 0.35))
+                : 1;
+              p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) rotate(${p.rot.toFixed(1)}deg)`;
+              p.el.style.opacity = pAlpha.toFixed(2);
+              alive = true;
+            }
+
+            if (alive) {
+              requestAnimationFrame(tick);
+            } else {
+              clone.remove();
+              particles.forEach(p => p.el.remove());
+            }
+          }
+          requestAnimationFrame(tick);
+
+          // 4. Dialogue speech bubble
+          if (activeBubble && activeBubble.isConnected) activeBubble.remove();
+          const [speaker, line] = pickDialogue(curCombo);
+          const bubble = document.createElement('div');
+          bubble.className = 'hs-speech-bubble';
+          const spEl = document.createElement('span');
+          spEl.className = 'hs-speech-speaker';
+          spEl.textContent = speaker + ':';
+          bubble.appendChild(spEl);
+          bubble.appendChild(document.createTextNode(line));
+          const clampedX = Math.max(120, Math.min(window.innerWidth - 120, cx));
+          const bubbleY = Math.min(window.innerHeight - 64, Math.max(rect.bottom + 10, 56));
+          bubble.style.left = clampedX + 'px';
+          bubble.style.top = bubbleY + 'px';
+          layer.appendChild(bubble);
+          activeBubble = bubble;
+          setTimeout(() => { if (bubble.isConnected) bubble.remove(); }, 1800);
+
+          // 5. Combo badge (2+ combo, or crisp 1 HIT on first tap)
+          if (activeComboBadge && activeComboBadge.isConnected) activeComboBadge.remove();
+          const badge = document.createElement('div');
+          badge.className = 'hs-combo-badge' + (curCombo >= 7 ? ' tier-high' : curCombo >= 4 ? ' tier-mid' : '');
+          badge.textContent = curCombo >= 7
+            ? `👑 ${curCombo} COMBO!`
+            : curCombo >= 4
+              ? `⚡ ${curCombo} COMBO!`
+              : curCombo >= 2
+                ? `🔥 ${curCombo} COMBO!`
+                : '💥 퍽! 1 HIT';
+          const badgeX = Math.max(76, Math.min(window.innerWidth - 76, cx));
+          const badgeY = Math.max(10, rect.top - 4);
+          badge.style.left = badgeX + 'px';
+          badge.style.top = badgeY + 'px';
+          layer.appendChild(badge);
+          activeComboBadge = badge;
+          setTimeout(() => { if (badge.isConnected) badge.remove(); }, 1400);
+        }
+
+        function triggerHeaderSleighCrash(e) {
+          if (!document.body.hasAttribute('data-christmas')) return;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (sleighEl.classList.contains('is-crashed')) return;
+          if (e.target && e.target.closest('button, a, input, select, textarea, label, [role="button"], .dropdown')) return;
+
+          const cs = window.getComputedStyle(sleighEl);
+          if (parseFloat(cs.opacity) < 0.12 || cs.display === 'none' || cs.visibility === 'hidden') return;
+
+          const rect = sleighEl.getBoundingClientRect();
+          if (rect.width < 10 || rect.height < 10) return;
+          const pad = 14;
+          const directHit = e.target && e.target.closest('.header-sleigh');
+          const boxHit = e.clientX >= rect.left - pad && e.clientX <= rect.right + pad
+            && e.clientY >= rect.top - pad && e.clientY <= rect.bottom + pad;
+          if (!directHit && !boxHit) return;
+
+          e.preventDefault();
+          const tf = cs.transform || '';
+          let facingLeft = false;
+          if (tf && tf !== 'none') {
+            const m = tf.match(/matrix\(([^)]+)\)/);
+            if (m) {
+              const a = parseFloat(m[1].split(',')[0]);
+              if (!Number.isNaN(a) && a < 0) facingLeft = true;
+            }
+          }
+
+          combo += 1;
+          crashSeq += 1;
+          clearTimeout(comboResetTimer);
+          comboResetTimer = setTimeout(() => { combo = 0; }, 12000);
+
+          if (typeof triggerHaptic === 'function') {
+            try { triggerHaptic(combo >= 5 ? [16, 24, 32] : [14]); } catch {}
+          }
+
+          sleighEl.classList.add('is-crashed');
+          spawnCrashEffect(rect, facingLeft, combo);
+
+          clearTimeout(respawnTimer);
+          respawnTimer = setTimeout(() => {
+            sleighEl.style.animation = 'none';
+            void sleighEl.offsetWidth;
+            // Alternate left-to-right and right-to-left passes so it zooms back in quickly for combos
+            const delay = (crashSeq % 2 === 1) ? '-11.55s' : '0.35s';
+            sleighEl.style.animation = `head-sleigh-turbo 24s linear ${delay} infinite`;
+            sleighEl.classList.remove('is-crashed');
+          }, 2200);
+        }
+
+        headerEl.addEventListener('pointerdown', triggerHeaderSleighCrash);
+      }
     })();
   </script>
 </body>
