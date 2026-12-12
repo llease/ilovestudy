@@ -4660,8 +4660,10 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
 body.has-dialog-open #winter-home-air{display:none}
 #focus-winter-air,#focus-snowfield{display:none}
 body[data-christmas] #focus-winter-air{display:block;position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;contain:strict}
-#focus-winter-air .timer-sleigh{--boost:0;position:absolute;left:0;top:0;width:138px;height:50px;overflow:visible;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 4px 10px rgba(15,23,42,.22));transition:filter 340ms ease,opacity 220ms ease}
-#focus-winter-air .timer-sleigh.is-turbo{filter:drop-shadow(0 0 22px rgba(251,191,36,.92)) drop-shadow(0 0 9px rgba(255,107,74,.7)) drop-shadow(0 4px 10px rgba(15,23,42,.28))}
+#focus-winter-air .timer-sleigh{--boost:0;position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:none;transition:opacity 220ms ease}
+#focus-winter-air .timer-sleigh .ts-sled-wrap,#focus-winter-air .timer-sleigh .ts-rudolph-wrap{filter:drop-shadow(0 4px 10px rgba(15,23,42,.22));transition:filter 340ms ease}
+#focus-winter-air .timer-sleigh.is-turbo .ts-sled-wrap,#focus-winter-air .timer-sleigh.is-turbo .ts-rudolph-wrap{filter:drop-shadow(0 0 22px rgba(251,191,36,.92)) drop-shadow(0 0 9px rgba(255,107,74,.7)) drop-shadow(0 4px 10px rgba(15,23,42,.28))}
+#focus-winter-air .timer-sleigh .ts-reins-layer{filter:drop-shadow(0 1.5px 3px rgba(15,23,42,.24))}
 #focus-winter-air .timer-sleigh .ts-speedlines{opacity:clamp(0,calc((var(--boost,0) - .22) * 1.38),1);animation:hs-speed-flicker .11s linear infinite alternate}
 #focus-winter-air .timer-sleigh .ts-booster-flame{opacity:clamp(0,calc((var(--boost,0) - .06) * 1.2),1);transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(calc(.22 + var(--boost,0) * .98)) scaleY(calc(.72 + var(--boost,0) * .36))}
 #focus-winter-air .timer-sleigh .ts-flame-flicker{transform-box:fill-box;transform-origin:100% 50%;animation:ts-flame-jet .12s ease-in-out infinite alternate}
@@ -22279,74 +22281,90 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           run.onfinish=done; run.oncancel=done;
         }
 
-        // Interactive Santa & Rudolph Sleigh (faces RIGHT by default; scaleX(-1) faces LEFT)
+        // Interactive Santa & Rudolph Sleigh (decoupled Rudolph + Verlet rope reins + towed Santa sled)
         const SLEIGH_W = 138, SLEIGH_H = 50;
-        let sleighEl = null, sleighReinTop = null, sleighReinBot = null, sleighSledG = null;
+        const SLEIGH_UNIT = SLEIGH_W / 180;
+        const SLED_PIVOT_X = 50, SLED_PIVOT_Y = 30;
+        const RUD_PIVOT_X = 128, RUD_PIVOT_Y = 32;
+        const SLED_HAND_X = 69, SLED_HAND_Y = 21;
+        const SLED_HITCH_X = 69, SLED_HITCH_Y = 25;
+        const RUD_TOP_X = 125, RUD_TOP_Y = 23;
+        const RUD_BOT_X = 117, RUD_BOT_Y = 32;
+        const RUD_HITCH_X = 121, RUD_HITCH_Y = 28;
+        const ROPE_LEN = 48;
+        const ROPE_NODES = 8;
+        let sleighEl = null, sleighReinTop = null, sleighReinBot = null, sleighSledWrap = null, sleighRudolphWrap = null;
         function ensureSleighEl() {
           if (sleighEl && sleighEl.isConnected) return sleighEl;
           const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-          svg.setAttribute('viewBox', '0 0 180 62');
           svg.setAttribute('aria-hidden', 'true');
           svg.setAttribute('focusable', 'false');
           svg.setAttribute('class', 'timer-sleigh');
           svg.innerHTML = `
-            <g class="ts-booster-flame">
-              <g class="ts-flame-flicker">
-                <path d="M16 34C-4 28 -18 33 -34 38C-16 42 -2 46 16 42Z" fill="#f97316" opacity=".82"/>
-                <path d="M16 35C2 32 -8 35 -20 38C-7 41 3 43 16 40Z" fill="#fde047"/>
-                <path d="M16 36.5C8 35 2 37 -6 38.2C2 39.8 8 40.5 16 39.2Z" fill="#ffffff"/>
-              </g>
-            </g>
-            <g class="ts-speedlines" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round">
-              <line x1="-30" y1="16" x2="8" y2="16"/><line x1="-42" y1="26" x2="10" y2="26"/><line x1="-26" y1="46" x2="10" y2="46"/><line x1="-36" y1="53" x2="4" y2="53"/>
-            </g>
-            <g class="ts-sled">
-              <path stroke="#e2b45a" fill="none" stroke-width="2.3" stroke-linecap="round" d="M12 47q22 6 62 0 10-1.6 15-8M26 42l-1 6.5m31-6.5-2 6.5"/>
-              <g class="ts-gift-bag">
-                <path fill="#b8874e" d="M22 30q-4-9 4-13l3-3 6 2-2 4q7 4 5 11z"/>
-                <rect x="19" y="17" width="12" height="11" rx="1.8" fill="#1f8a68"/>
-                <path stroke="#fde08d" stroke-width="1.7" d="M25 17v11M19 22.5h12"/>
-              </g>
-              <g class="ts-santa">
-                <path fill="#c83344" d="M44 32q1-13 9-16 8 2 9 16z"/>
-                <path stroke="#c83344" stroke-width="3.6" stroke-linecap="round" d="M55 24l13-3"/>
-                <circle cx="69" cy="21" r="2.2" fill="#fff4df"/>
-                <circle cx="53" cy="15" r="5.8" fill="#f7dec0"/>
-                <circle cx="56.3" cy="14.3" r="1.1" fill="#1e293b"/>
-                <path fill="#fff6e6" d="M49 17.5q4.5 3.5 10-1.2-1.8 8-8.8 8.2z"/>
-                <g class="ts-hat">
-                  <path fill="#d43849" d="M47 12.2q-6-7.5-11-4.5 7-4.5 16-2.2l4.5 5.5z"/>
-                  <circle cx="36" cy="8.2" r="2.5" fill="#fff6e6"/>
+            <g class="ts-sled-wrap">
+              <g class="ts-booster-flame">
+                <g class="ts-flame-flicker">
+                  <path d="M16 34C-4 28 -18 33 -34 38C-16 42 -2 46 16 42Z" fill="#f97316" opacity=".82"/>
+                  <path d="M16 35C2 32 -8 35 -20 38C-7 41 3 43 16 40Z" fill="#fde047"/>
+                  <path d="M16 36.5C8 35 2 37 -6 38.2C2 39.8 8 40.5 16 39.2Z" fill="#ffffff"/>
                 </g>
-                <path stroke="#fff6e6" stroke-width="2.5" stroke-linecap="round" d="M47 12.2l11.5-1"/>
               </g>
-              <path fill="#c93b4b" d="M14 27q15 5 28 4l25-2q8 .6 13-8 1 18-16 23H33Q19 43 14 27"/>
-              <path fill="none" stroke="#f5c96b" stroke-width="1.4" stroke-linecap="round" d="M18 32q18 4 50 1"/>
+              <g class="ts-speedlines" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round">
+                <line x1="-30" y1="16" x2="8" y2="16"/><line x1="-42" y1="26" x2="10" y2="26"/><line x1="-26" y1="46" x2="10" y2="46"/><line x1="-36" y1="53" x2="4" y2="53"/>
+              </g>
+              <g class="ts-sled">
+                <path stroke="#e2b45a" fill="none" stroke-width="2.3" stroke-linecap="round" d="M12 47q22 6 62 0 10-1.6 15-8M26 42l-1 6.5m31-6.5-2 6.5"/>
+                <g class="ts-gift-bag">
+                  <path fill="#b8874e" d="M22 30q-4-9 4-13l3-3 6 2-2 4q7 4 5 11z"/>
+                  <rect x="19" y="17" width="12" height="11" rx="1.8" fill="#1f8a68"/>
+                  <path stroke="#fde08d" stroke-width="1.7" d="M25 17v11M19 22.5h12"/>
+                </g>
+                <g class="ts-santa">
+                  <path fill="#c83344" d="M44 32q1-13 9-16 8 2 9 16z"/>
+                  <path stroke="#c83344" stroke-width="3.6" stroke-linecap="round" d="M55 24l13-3"/>
+                  <circle cx="69" cy="21" r="2.2" fill="#fff4df"/>
+                  <circle cx="53" cy="15" r="5.8" fill="#f7dec0"/>
+                  <circle cx="56.3" cy="14.3" r="1.1" fill="#1e293b"/>
+                  <path fill="#fff6e6" d="M49 17.5q4.5 3.5 10-1.2-1.8 8-8.8 8.2z"/>
+                  <g class="ts-hat">
+                    <path fill="#d43849" d="M47 12.2q-6-7.5-11-4.5 7-4.5 16-2.2l4.5 5.5z"/>
+                    <circle cx="36" cy="8.2" r="2.5" fill="#fff6e6"/>
+                  </g>
+                  <path stroke="#fff6e6" stroke-width="2.5" stroke-linecap="round" d="M47 12.2l11.5-1"/>
+                </g>
+                <path fill="#c93b4b" d="M14 27q15 5 28 4l25-2q8 .6 13-8 1 18-16 23H33Q19 43 14 27"/>
+                <path fill="none" stroke="#f5c96b" stroke-width="1.4" stroke-linecap="round" d="M18 32q18 4 50 1"/>
+              </g>
             </g>
-            <path class="ts-rein-top" fill="none" stroke="#f5c96b" stroke-width="1.45" stroke-linecap="round" opacity=".92" d="M69 21C88 28 107 28 125 22"/>
-            <path class="ts-rein-bot" fill="none" stroke="#e2b45a" stroke-width="1.25" stroke-linecap="round" opacity=".84" d="M69 21C85 32 102 36 117 32"/>
-            <g class="ts-rudolph" fill="#8b6243">
-              <g transform="translate(115 37)" opacity=".72"><g class="ts-leg ts-bl2"><path d="M-1.6 0L-3.4 13.5h2.9L1.7 0z"/></g></g>
-              <g transform="translate(137 34)" opacity=".72"><g class="ts-leg ts-fl2"><path d="M-1.5 0L6.8 10l2.4-1.3L1.6 0z"/></g></g>
-              <path d="M109 31q-5.8-2-4.6-6.2 4.2 0 6.8 3.2z"/>
-              <ellipse cx="127" cy="33" rx="14.5" ry="6.6"/>
-              <path fill="#c93b4b" d="M123 26.8q5 4.2 5 12.6l-3.4.3q-.2-8-4.5-12.3z"/>
-              <circle cx="127" cy="37.5" r="1.8" fill="#fde047"/>
-              <g transform="translate(117 37)"><g class="ts-leg ts-bl1"><path d="M-1.6 0L-3.8 14h3L1.8 0z"/></g></g>
-              <g transform="translate(139 34)"><g class="ts-leg ts-fl1"><path d="M-1.5 0L7.6 9.5l2.5-1.4L1.7 0z"/></g></g>
-              <g transform="translate(139 28)">
-                <path d="M-3 3L5.5-5.8l5 1.8-2.8 8.8z"/>
-                <ellipse cx="12.2" cy="-2.8" rx="7.2" ry="4.4"/>
-                <circle cx="13.5" cy="-4.2" r="1" fill="#1e293b"/>
-                <path fill="none" stroke="#9e7854" stroke-width="1.9" stroke-linecap="round" d="M8.4-6.2L5.8-13.6m1.5 3.7-4.2-1.2M12.2-6.8l2.2-6.8m-1 3.7 3.8-1.9"/>
-                <circle class="ts-nose-glow" cx="19.4" cy="-2.2" r="6.2" fill="#ff5247"/>
-                <circle cx="19.4" cy="-2.2" r="2.7" fill="#ff3b30"/>
+            <g class="ts-reins-layer">
+              <path class="ts-rein-bot" fill="none" stroke="#e2b45a" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity=".86" d=""/>
+              <path class="ts-rein-top" fill="none" stroke="#f5c96b" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" opacity=".95" d=""/>
+            </g>
+            <g class="ts-rudolph-wrap">
+              <g class="ts-rudolph" fill="#8b6243">
+                <g transform="translate(115 37)" opacity=".72"><g class="ts-leg ts-bl2"><path d="M-1.6 0L-3.4 13.5h2.9L1.7 0z"/></g></g>
+                <g transform="translate(137 34)" opacity=".72"><g class="ts-leg ts-fl2"><path d="M-1.5 0L6.8 10l2.4-1.3L1.6 0z"/></g></g>
+                <path d="M109 31q-5.8-2-4.6-6.2 4.2 0 6.8 3.2z"/>
+                <ellipse cx="127" cy="33" rx="14.5" ry="6.6"/>
+                <path fill="#c93b4b" d="M123 26.8q5 4.2 5 12.6l-3.4.3q-.2-8-4.5-12.3z"/>
+                <circle cx="127" cy="37.5" r="1.8" fill="#fde047"/>
+                <g transform="translate(117 37)"><g class="ts-leg ts-bl1"><path d="M-1.6 0L-3.8 14h3L1.8 0z"/></g></g>
+                <g transform="translate(139 34)"><g class="ts-leg ts-fl1"><path d="M-1.5 0L7.6 9.5l2.5-1.4L1.7 0z"/></g></g>
+                <g transform="translate(139 28)">
+                  <path d="M-3 3L5.5-5.8l5 1.8-2.8 8.8z"/>
+                  <ellipse cx="12.2" cy="-2.8" rx="7.2" ry="4.4"/>
+                  <circle cx="13.5" cy="-4.2" r="1" fill="#1e293b"/>
+                  <path fill="none" stroke="#9e7854" stroke-width="1.9" stroke-linecap="round" d="M8.4-6.2L5.8-13.6m1.5 3.7-4.2-1.2M12.2-6.8l2.2-6.8m-1 3.7 3.8-1.9"/>
+                  <circle class="ts-nose-glow" cx="19.4" cy="-2.2" r="6.2" fill="#ff5247"/>
+                  <circle cx="19.4" cy="-2.2" r="2.7" fill="#ff3b30"/>
+                </g>
               </g>
             </g>`;
           sleighEl = svg;
           sleighReinTop = svg.querySelector('.ts-rein-top');
           sleighReinBot = svg.querySelector('.ts-rein-bot');
-          sleighSledG = svg.querySelector('.ts-sled');
+          sleighSledWrap = svg.querySelector('.ts-sled-wrap');
+          sleighRudolphWrap = svg.querySelector('.ts-rudolph-wrap');
           sleighEl.style.opacity = '0';
           timerAir.appendChild(sleighEl);
           return sleighEl;
@@ -22519,25 +22537,27 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           ], { duration: dur, easing: 'cubic-bezier(.32,.04,.74,.92)', fill: 'both' });
         }
 
-        // Sleigh flight state machine: 'idle' | 'drag' | 'coast' | 'flyby' (360° omnidirectional)
+        // Sleigh flight state machine: 'idle' | 'drag' | 'coast' | 'flyby'
+        // Rudolph steers immediately with the pointer; Santa's sled trails via a physical slack/taut rope!
+        function createReinNodes() {
+          const arr = [];
+          for (let i = 0; i < ROPE_NODES; i++) arr.push({ x: 0, y: 0, ox: 0, oy: 0 });
+          return arr;
+        }
         const sleigh = {
           mode: 'idle',
-          x: 0, y: 0,
+          rud: { x: 0, y: 0, vx: 0, vy: 0, angle: 0, flipY: 1, targetFlipY: 1 },
+          sled: { x: 0, y: 0, vx: 0, vy: 0, angle: 0, angVel: 0, flipY: 1, targetFlipY: 1 },
+          reinTop: createReinNodes(),
+          reinBot: createReinNodes(),
+          ropeTension: 0,
           pointerX: 0, pointerY: 0,
           lastPtrX: 0, lastPtrY: 0,
           ptrVx: 0, ptrVy: 0,
-          vx: 0, vy: 0,
-          angle: 0,
-          flipY: 1,
-          targetFlipY: 1,
           facing: 1,
           boost: 0,
           boostScale: 1,
           turboGlow: false,
-          rein1Y: 6, rein1Vy: 0,
-          rein2Y: 6, rein2Vy: 0,
-          reinX: 0, reinVx: 0,
-          sledSwing: 0,
           baseY: 0,
           flybyDropX: 0,
           flybyDropped: false,
@@ -22548,6 +22568,119 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
 
         function shortestAngleDiff(from, to) {
           return Math.atan2(Math.sin(to - from), Math.cos(to - from));
+        }
+
+        function bodyLocalToWorld(body, pivotX, pivotY, lx, ly, boostScale) {
+          const sx = SLEIGH_UNIT * boostScale;
+          const sy = SLEIGH_UNIT * (1 / Math.sqrt(boostScale)) * body.flipY;
+          const dx = (lx - pivotX) * sx;
+          const dy = (ly - pivotY) * sy;
+          const c = Math.cos(body.angle), s = Math.sin(body.angle);
+          return { x: body.x + dx * c - dy * s, y: body.y + dx * s + dy * c };
+        }
+
+        function initReinChain(nodes, ax, ay, bx, by, sag) {
+          const n = nodes.length;
+          for (let i = 0; i < n; i++) {
+            const t = i / (n - 1);
+            const x = ax + (bx - ax) * t;
+            const y = ay + (by - ay) * t + Math.sin(t * Math.PI) * sag;
+            nodes[i].x = x; nodes[i].y = y;
+            nodes[i].ox = x; nodes[i].oy = y;
+          }
+        }
+
+        function resetSleighRig(rudX, rudY, angle, vx, vy, boost) {
+          const flip = Math.cos(angle) >= 0 ? 1 : -1;
+          const bs = 1 + boost * 0.13;
+          sleigh.boost = boost;
+          sleigh.boostScale = bs;
+          sleigh.turboGlow = boost > 0.52;
+          sleigh.facing = flip;
+          sleigh.ropeTension = 0.5;
+          sleigh.rud.x = rudX;
+          sleigh.rud.y = rudY;
+          sleigh.rud.vx = vx;
+          sleigh.rud.vy = vy;
+          sleigh.rud.angle = angle;
+          sleigh.rud.flipY = flip;
+          sleigh.rud.targetFlipY = flip;
+          // Place Santa's sled cleanly behind Rudolph at taut rope spacing
+          const centerGap = ROPE_LEN + ((SLED_HITCH_X - SLED_PIVOT_X) + (RUD_PIVOT_X - RUD_HITCH_X)) * SLEIGH_UNIT * bs;
+          sleigh.sled.x = rudX - Math.cos(angle) * centerGap;
+          sleigh.sled.y = rudY - Math.sin(angle) * centerGap;
+          sleigh.sled.vx = vx;
+          sleigh.sled.vy = vy;
+          sleigh.sled.angle = angle;
+          sleigh.sled.angVel = 0;
+          sleigh.sled.flipY = flip;
+          sleigh.sled.targetFlipY = flip;
+          const hand = bodyLocalToWorld(sleigh.sled, SLED_PIVOT_X, SLED_PIVOT_Y, SLED_HAND_X, SLED_HAND_Y, bs);
+          const rudTop = bodyLocalToWorld(sleigh.rud, RUD_PIVOT_X, RUD_PIVOT_Y, RUD_TOP_X, RUD_TOP_Y, bs);
+          const rudBot = bodyLocalToWorld(sleigh.rud, RUD_PIVOT_X, RUD_PIVOT_Y, RUD_BOT_X, RUD_BOT_Y, bs);
+          initReinChain(sleigh.reinTop, hand.x, hand.y, rudTop.x, rudTop.y, 4);
+          initReinChain(sleigh.reinBot, hand.x, hand.y, rudBot.x, rudBot.y, 8);
+        }
+
+        function stepReinChain(nodes, ax, ay, bx, by, totalLen, grav, dt, now, phase, boost, tension) {
+          const n = nodes.length;
+          const segLen = totalLen / (n - 1);
+          const damp = Math.pow(0.86, dt * 60);
+          const dt2 = dt * dt;
+          const chordDx = bx - ax, chordDy = by - ay;
+          const chordLen = Math.hypot(chordDx, chordDy) || 1;
+          const perpX = -chordDy / chordLen, perpY = chordDx / chordLen;
+          const gallopAmp = (1 - tension * 0.55) * (95 + boost * 130);
+          nodes[0].x = ax; nodes[0].y = ay; nodes[0].ox = ax; nodes[0].oy = ay;
+          nodes[n - 1].x = bx; nodes[n - 1].y = by; nodes[n - 1].ox = bx; nodes[n - 1].oy = by;
+          for (let i = 1; i < n - 1; i++) {
+            const p = nodes[i];
+            const vx = (p.x - p.ox) * damp;
+            const vy = (p.y - p.oy) * damp;
+            p.ox = p.x;
+            p.oy = p.y;
+            const wave = Math.sin(now * (0.016 + boost * 0.022) + i * 0.9 + phase) * gallopAmp;
+            p.x += vx + perpX * wave * dt2;
+            p.y += vy + (grav + perpY * wave) * dt2;
+          }
+          // Distance constraint relaxation (forms catenary sag when slack, pulls straight when taut)
+          for (let iter = 0; iter < 7; iter++) {
+            nodes[0].x = ax; nodes[0].y = ay;
+            nodes[n - 1].x = bx; nodes[n - 1].y = by;
+            for (let i = 0; i < n - 1; i++) {
+              const p1 = nodes[i], p2 = nodes[i + 1];
+              const dx = p2.x - p1.x, dy = p2.y - p1.y;
+              const d = Math.hypot(dx, dy);
+              if (d < 0.0001) continue;
+              const diff = (d - segLen) / d;
+              if (i === 0) {
+                p2.x -= dx * diff;
+                p2.y -= dy * diff;
+              } else if (i === n - 2) {
+                p1.x += dx * diff;
+                p1.y += dy * diff;
+              } else {
+                p1.x += dx * diff * 0.5;
+                p1.y += dy * diff * 0.5;
+                p2.x -= dx * diff * 0.5;
+                p2.y -= dy * diff * 0.5;
+              }
+            }
+          }
+        }
+
+        function reinPathFromNodes(nodes) {
+          const n = nodes.length;
+          if (n < 2) return '';
+          let d = `M${nodes[0].x.toFixed(1)} ${nodes[0].y.toFixed(1)}`;
+          for (let i = 1; i < n - 1; i++) {
+            const mx = (nodes[i].x + nodes[i + 1].x) * 0.5;
+            const my = (nodes[i].y + nodes[i + 1].y) * 0.5;
+            d += `Q${nodes[i].x.toFixed(1)} ${nodes[i].y.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
+          }
+          const last = nodes[n - 1];
+          d += `L${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+          return d;
         }
 
         function syncSleighAnimRate(el, boost) {
@@ -22576,116 +22709,200 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
 
         function renderSleighFrame() {
           const el = ensureSleighEl();
-          const tx = sleigh.x - SLEIGH_W * 0.5;
-          const ty = sleigh.y - SLEIGH_H * 0.5;
-          const sx = sleigh.boostScale;
-          const sy = (1 / Math.sqrt(sleigh.boostScale)) * sleigh.flipY;
-          const deg = sleigh.angle * 180 / Math.PI;
+          const bs = sleigh.boostScale;
+          const sx = SLEIGH_UNIT * bs;
+          const syBase = SLEIGH_UNIT * (1 / Math.sqrt(bs));
           el.style.opacity = '1';
-          el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${deg.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
-          if (sleighReinTop && sleighReinBot) {
-            const y1 = sleigh.rein1Y, y2 = sleigh.rein2Y, rx = sleigh.reinX;
-            const sw = sleigh.sledSwing;
-            // Hand anchor shifts subtly when sled swings slightly behind Rudolph on sharp turns
-            const hx = 69, hy = 21 + sw * 0.22;
-            sleighReinTop.setAttribute('d', `M${hx} ${hy.toFixed(1)}C${(88 + rx * 0.65).toFixed(1)} ${(hy + y1).toFixed(1)} ${(107 - rx * 0.55).toFixed(1)} ${(22 + y2).toFixed(1)} 125 22`);
-            sleighReinBot.setAttribute('d', `M${hx} ${hy.toFixed(1)}C${(85 + rx * 0.78).toFixed(1)} ${(hy + 4 + y1 * 1.12).toFixed(1)} ${(102 - rx * 0.45).toFixed(1)} ${(31 + y2 * 1.04).toFixed(1)} 117 32`);
+          if (sleighSledWrap) {
+            const s = sleigh.sled;
+            const deg = s.angle * 180 / Math.PI;
+            const sy = syBase * s.flipY;
+            sleighSledWrap.setAttribute(
+              'transform',
+              `translate(${s.x.toFixed(1)} ${s.y.toFixed(1)}) rotate(${deg.toFixed(1)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(${-SLED_PIVOT_X} ${-SLED_PIVOT_Y})`
+            );
           }
-          if (sleighSledG) {
-            sleighSledG.setAttribute('transform', `rotate(${sleigh.sledSwing.toFixed(2)} 69 28)`);
+          if (sleighRudolphWrap) {
+            const r = sleigh.rud;
+            const deg = r.angle * 180 / Math.PI;
+            const sy = syBase * r.flipY;
+            sleighRudolphWrap.setAttribute(
+              'transform',
+              `translate(${r.x.toFixed(1)} ${r.y.toFixed(1)}) rotate(${deg.toFixed(1)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(${-RUD_PIVOT_X} ${-RUD_PIVOT_Y})`
+            );
+          }
+          if (sleighReinTop && sleighReinBot) {
+            sleighReinTop.setAttribute('d', reinPathFromNodes(sleigh.reinTop));
+            sleighReinBot.setAttribute('d', reinPathFromNodes(sleigh.reinBot));
           }
         }
 
         function stepSleigh(now) {
           sleigh.rafId = 0;
           if (!timerExposed() || sleigh.mode === 'idle') { stopSleighLoop(); return; }
-          const dt = Math.min(0.05, Math.max(0.008, (now - (sleigh.lastFrame || now)) / 1000));
+          const dt = Math.min(0.04, Math.max(0.008, (now - (sleigh.lastFrame || now)) / 1000));
           sleigh.lastFrame = now;
-          const prevAngle = sleigh.angle, prevFlipY = sleigh.flipY, prevVx = sleigh.vx, prevVy = sleigh.vy;
           const b = timerAir.getBoundingClientRect();
           if (!b.width || !b.height) { stopSleighLoop(); return; }
 
+          const rud = sleigh.rud;
+          const sled = sleigh.sled;
+
+          // 1. Update Rudolph (turns & responds immediately to pointer / flight path)
           if (sleigh.mode === 'drag') {
-            const prevX = sleigh.x, prevY = sleigh.y;
+            const prevRx = rud.x, prevRy = rud.y;
             const rawPtrVx = (sleigh.pointerX - sleigh.lastPtrX) / dt;
             const rawPtrVy = (sleigh.pointerY - sleigh.lastPtrY) / dt;
-            const pAlpha = 1 - Math.exp(-15 * dt);
+            const pAlpha = 1 - Math.exp(-16 * dt);
             sleigh.ptrVx += (rawPtrVx - sleigh.ptrVx) * pAlpha;
             sleigh.ptrVy += (rawPtrVy - sleigh.ptrVy) * pAlpha;
             sleigh.lastPtrX = sleigh.pointerX;
             sleigh.lastPtrY = sleigh.pointerY;
 
-            // Smooth 360° steering combining pointer movement & tether vector
-            const toX = sleigh.pointerX - sleigh.x;
-            const toY = sleigh.pointerY - sleigh.y;
+            const toX = sleigh.pointerX - rud.x;
+            const toY = sleigh.pointerY - rud.y;
             const toDist = Math.hypot(toX, toY);
             const ptrSpeed = Math.hypot(sleigh.ptrVx, sleigh.ptrVy);
-            if (ptrSpeed > 24 || toDist > SLEIGH_W * 0.62) {
-              const tetherWeight = toDist > 18 ? 3.1 : 0;
-              const steerX = sleigh.ptrVx * 0.72 + toX * tetherWeight;
-              const steerY = sleigh.ptrVy * 0.72 + toY * tetherWeight;
+            if (ptrSpeed > 22 || toDist > 30) {
+              const tetherWeight = toDist > 12 ? 3.8 : 0;
+              const steerX = sleigh.ptrVx * 0.85 + toX * tetherWeight;
+              const steerY = sleigh.ptrVy * 0.85 + toY * tetherWeight;
               if (Math.hypot(steerX, steerY) > 10) {
                 const targetAngle = Math.atan2(steerY, steerX);
-                const turnAlpha = 1 - Math.exp(-10.5 * dt);
-                sleigh.angle += shortestAngleDiff(sleigh.angle, targetAngle) * turnAlpha;
+                // Rudolph turns very responsively on sharp direction changes
+                const turnAlpha = 1 - Math.exp(-18 * dt);
+                rud.angle += shortestAngleDiff(rud.angle, targetAngle) * turnAlpha;
               }
             }
 
-            // Keep finger leading right in front of Rudolph's nose in ANY direction (360°)
-            const leadDist = SLEIGH_W * 0.56;
-            const desiredX = sleigh.pointerX - Math.cos(sleigh.angle) * leadDist;
-            const desiredY = sleigh.pointerY - Math.sin(sleigh.angle) * leadDist;
-            const follow = 1 - Math.exp(-10.5 * dt);
-            sleigh.x += (desiredX - sleigh.x) * follow;
-            sleigh.y += (desiredY - sleigh.y) * follow;
+            const leadDist = 24;
+            const desiredX = sleigh.pointerX - Math.cos(rud.angle) * leadDist;
+            const desiredY = sleigh.pointerY - Math.sin(rud.angle) * leadDist;
+            const follow = 1 - Math.exp(-14.5 * dt);
+            rud.x += (desiredX - rud.x) * follow;
+            rud.y += (desiredY - rud.y) * follow;
 
-            const instVx = (sleigh.x - prevX) / dt;
-            const instVy = (sleigh.y - prevY) / dt;
-            const vAlpha = 1 - Math.exp(-10 * dt);
-            sleigh.vx += (instVx - sleigh.vx) * vAlpha;
-            sleigh.vy += (instVy - sleigh.vy) * vAlpha;
+            const instVx = (rud.x - prevRx) / dt;
+            const instVy = (rud.y - prevRy) / dt;
+            const vAlpha = 1 - Math.exp(-12 * dt);
+            rud.vx += (instVx - rud.vx) * vAlpha;
+            rud.vy += (instVy - rud.vy) * vAlpha;
           } else if (sleigh.mode === 'coast') {
-            sleigh.x += sleigh.vx * dt;
-            sleigh.y += sleigh.vy * dt;
-            // Gentle magical lift mostly on horizontal flight so vertical flicks glide naturally
-            const horizFactor = Math.abs(Math.cos(sleigh.angle));
-            sleigh.vy -= 72 * horizFactor * dt;
-            if (Math.hypot(sleigh.vx, sleigh.vy) > 30) {
-              const coastAngle = Math.atan2(sleigh.vy, sleigh.vx);
-              sleigh.angle += shortestAngleDiff(sleigh.angle, coastAngle) * (1 - Math.exp(-9 * dt));
-            }
-            if (sleigh.x < -SLEIGH_W - 60 || sleigh.x > b.width + SLEIGH_W + 60 || sleigh.y < -SLEIGH_H - 80 || sleigh.y > b.height + SLEIGH_H + 80) {
-              stopSleighLoop();
-              return;
+            rud.x += rud.vx * dt;
+            rud.y += rud.vy * dt;
+            const horizFactor = Math.abs(Math.cos(rud.angle));
+            rud.vy -= 72 * horizFactor * dt;
+            if (Math.hypot(rud.vx, rud.vy) > 30) {
+              const coastAngle = Math.atan2(rud.vy, rud.vx);
+              rud.angle += shortestAngleDiff(rud.angle, coastAngle) * (1 - Math.exp(-10 * dt));
             }
           } else if (sleigh.mode === 'flyby') {
-            sleigh.x += sleigh.vx * dt;
+            rud.x += rud.vx * dt;
             const wave = Math.sin(now * 0.009) * 14;
-            const prevY = sleigh.y;
-            sleigh.y = sleigh.baseY + wave;
-            sleigh.vy = (sleigh.y - prevY) / dt;
-            const flyAngle = Math.atan2(sleigh.vy, sleigh.vx);
-            sleigh.angle += shortestAngleDiff(sleigh.angle, flyAngle) * (1 - Math.exp(-12 * dt));
-            if (!sleigh.flybyDropped && ((sleigh.facing > 0 && sleigh.x >= sleigh.flybyDropX) || (sleigh.facing < 0 && sleigh.x <= sleigh.flybyDropX))) {
+            const prevRy = rud.y;
+            rud.y = sleigh.baseY + wave;
+            rud.vy = (rud.y - prevRy) / dt;
+            const flyAngle = Math.atan2(rud.vy, rud.vx);
+            rud.angle += shortestAngleDiff(rud.angle, flyAngle) * (1 - Math.exp(-13 * dt));
+            if (!sleigh.flybyDropped && ((sleigh.facing > 0 && sled.x >= sleigh.flybyDropX) || (sleigh.facing < 0 && sled.x <= sleigh.flybyDropX))) {
               sleigh.flybyDropped = true;
-              dropTinyGift(sleigh.x - Math.cos(sleigh.angle) * 24, sleigh.y - Math.sin(sleigh.angle) * 24 + 8, sleigh.vx);
-            }
-            if ((sleigh.facing > 0 && sleigh.x > b.width + SLEIGH_W + 40) || (sleigh.facing < 0 && sleigh.x < -SLEIGH_W - 40)) {
-              stopSleighLoop();
-              return;
+              dropTinyGift(sled.x, sled.y + 8, sled.vx);
             }
           }
 
-          // Smooth upright banking roll with deadzone near vertical so straight up/down never jitters
-          const cosA = Math.cos(sleigh.angle);
-          if (cosA > 0.16) sleigh.targetFlipY = 1;
-          else if (cosA < -0.16) sleigh.targetFlipY = -1;
-          sleigh.flipY += (sleigh.targetFlipY - sleigh.flipY) * (1 - Math.exp(-12.5 * dt));
-          sleigh.facing = sleigh.targetFlipY;
+          // Rudolph upright roll (responds immediately to Rudolph's own heading)
+          const rudCos = Math.cos(rud.angle);
+          if (rudCos > 0.14) rud.targetFlipY = 1;
+          else if (rudCos < -0.14) rud.targetFlipY = -1;
+          rud.flipY += (rud.targetFlipY - rud.flipY) * (1 - Math.exp(-16 * dt));
 
-          // Continuous smooth booster ramp (no abrupt binary snap)
-          const speed = Math.hypot(sleigh.vx, sleigh.vy);
-          const rawBoost = sleigh.mode === 'flyby' ? 1 : Math.max(0, Math.min(1, (speed - 210) / 430));
+          // 2. Update Santa's sled (keeps inertia when rope is slack; only turns & accelerates when rope pulls taut!)
+          const sledDrag = Math.exp(-2.8 * dt);
+          sled.vx *= sledDrag;
+          sled.vy *= sledDrag;
+          sled.x += sled.vx * dt;
+          sled.y += sled.vy * dt;
+
+          const bsNow = sleigh.boostScale;
+          const rudHitch = bodyLocalToWorld(rud, RUD_PIVOT_X, RUD_PIVOT_Y, RUD_HITCH_X, RUD_HITCH_Y, bsNow);
+          const sledHitch = bodyLocalToWorld(sled, SLED_PIVOT_X, SLED_PIVOT_Y, SLED_HITCH_X, SLED_HITCH_Y, bsNow);
+          const rdx = rudHitch.x - sledHitch.x;
+          const rdy = rudHitch.y - sledHitch.y;
+          const ropeDist = Math.hypot(rdx, rdy);
+          const ropeMax = ROPE_LEN * bsNow;
+
+          if (ropeDist > ropeMax && ropeDist > 0.001) {
+            const nx = rdx / ropeDist;
+            const ny = rdy / ropeDist;
+            const excess = ropeDist - ropeMax;
+
+            // Pull sled along the taut rope (slight elastic give + hard max-stretch clamp)
+            const pullPos = Math.min(excess, excess * 0.88 + Math.max(0, excess - 6) * 0.12);
+            sled.x += nx * pullPos;
+            sled.y += ny * pullPos;
+
+            // Transfer pulling velocity from Rudolph to Santa along the rope axis
+            const relVn = (rud.vx - sled.vx) * nx + (rud.vy - sled.vy) * ny;
+            if (relVn > 0) {
+              const tug = relVn * 0.92 + Math.min(excess, 12) * 14;
+              sled.vx += nx * tug;
+              sled.vy += ny * tug;
+            }
+            // Gentle tangential damping when under tension so sled tracks cleanly behind Rudolph
+            const tx = -ny, ty = nx;
+            const sledVt = sled.vx * tx + sled.vy * ty;
+            const tanDamp = Math.min(0.45, 3.4 * dt);
+            sled.vx -= tx * sledVt * tanDamp;
+            sled.vy -= ty * sledVt * tanDamp;
+
+            // Rope tension (0..1) drives torque that rotates Santa's sled toward the pull vector
+            const tension = Math.min(1, excess / 7 + Math.max(0, relVn) / 260);
+            sleigh.ropeTension += (tension - sleigh.ropeTension) * (1 - Math.exp(-16 * dt));
+
+            const pullAngle = Math.atan2(ny, nx);
+            let angleErr = shortestAngleDiff(sled.angle, pullAngle);
+            // Break 180° symmetry smoothly so dead-opposite reversals always swing decisively
+            if (Math.abs(Math.abs(angleErr) - Math.PI) < 0.09) {
+              const turnDir = (rud.vy * nx - rud.vx * ny) >= 0 ? 1 : -1;
+              angleErr = Math.PI * turnDir;
+            }
+            const kAng = 68 + tension * 96;
+            const cAng = 11.8 + tension * 4.6;
+            sled.angVel += (angleErr * kAng - sled.angVel * cAng) * dt;
+            sled.angVel = Math.max(-14, Math.min(14, sled.angVel));
+            sled.angle += sled.angVel * dt;
+          } else {
+            // Rope is SLACK: Santa glides on inertia and does NOT snap/turn toward Rudolph!
+            sleigh.ropeTension *= Math.exp(-10 * dt);
+            sled.angVel *= Math.exp(-5.0 * dt);
+            sled.angle += sled.angVel * dt;
+          }
+
+          // Santa's sled upright roll (only flips once Santa's sled itself has been pulled around!)
+          const sledCos = Math.cos(sled.angle);
+          if (sledCos > 0.16) sled.targetFlipY = 1;
+          else if (sledCos < -0.16) sled.targetFlipY = -1;
+          sled.flipY += (sled.targetFlipY - sled.flipY) * (1 - Math.exp(-11 * dt));
+
+          // Offscreen exit check for coast & flyby (wait until BOTH Rudolph and Santa clear the screen)
+          if (sleigh.mode === 'coast') {
+            const mX = SLEIGH_W + 60, mY = SLEIGH_H + 80;
+            const rudOut = rud.x < -mX || rud.x > b.width + mX || rud.y < -mY || rud.y > b.height + mY;
+            const sledOut = sled.x < -mX || sled.x > b.width + mX || sled.y < -mY || sled.y > b.height + mY;
+            if (rudOut && sledOut) { stopSleighLoop(); return; }
+          } else if (sleigh.mode === 'flyby') {
+            const margin = SLEIGH_W + 40;
+            const bothOut = sleigh.facing > 0
+              ? (rud.x > b.width + margin && sled.x > b.width + margin)
+              : (rud.x < -margin && sled.x < -margin);
+            if (bothOut) { stopSleighLoop(); return; }
+          }
+
+          // 3. Continuous smooth booster ramp
+          const rudSpeed = Math.hypot(rud.vx, rud.vy);
+          const sledSpeed = Math.hypot(sled.vx, sled.vy);
+          const effSpeed = Math.max(rudSpeed * 0.85, sledSpeed);
+          const rawBoost = sleigh.mode === 'flyby' ? 1 : Math.max(0, Math.min(1, (effSpeed - 210) / 430));
           const boostRate = rawBoost > sleigh.boost ? 6.5 : 3.6;
           sleigh.boost += (rawBoost - sleigh.boost) * (1 - Math.exp(-boostRate * dt));
           const targetBoostScale = 1 + sleigh.boost * 0.13;
@@ -22697,64 +22914,42 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           const el = ensureSleighEl();
           el.style.setProperty('--boost', sleigh.boost.toFixed(3));
           el.classList.toggle('is-turbo', sleigh.turboGlow);
-          // Flexible spring-damped reins physics (whips & waves on turns/reversals, sags when slow, pulls taut on boost)
+
+          // 4. Step Verlet physical ropes connecting Santa's hand to Rudolph's collar & harness
+          const bsRender = sleigh.boostScale;
+          const handPos = bodyLocalToWorld(sled, SLED_PIVOT_X, SLED_PIVOT_Y, SLED_HAND_X, SLED_HAND_Y, bsRender);
+          const rudTopPos = bodyLocalToWorld(rud, RUD_PIVOT_X, RUD_PIVOT_Y, RUD_TOP_X, RUD_TOP_Y, bsRender);
+          const rudBotPos = bodyLocalToWorld(rud, RUD_PIVOT_X, RUD_PIVOT_Y, RUD_BOT_X, RUD_BOT_Y, bsRender);
           const rdt = Math.min(0.032, dt);
-          const angVel = shortestAngleDiff(prevAngle, sleigh.angle) / dt;
-          const flipVel = (sleigh.flipY - prevFlipY) / dt;
-          const ax = (sleigh.vx - prevVx) / dt;
-          const ay = (sleigh.vy - prevVy) / dt;
-          const cosAng = Math.cos(sleigh.angle), sinAng = Math.sin(sleigh.angle);
-          const flipSign = sleigh.flipY >= 0 ? 1 : -1;
-          const fwdAcc = ax * cosAng + ay * sinAng;
-          const latAcc = (-ax * sinAng + ay * cosAng) * flipSign;
-          const localGravY = cosAng * flipSign;
-          const baseSag = (8.8 - sleigh.boost * 6.0) * localGravY;
-          const gallopWave = Math.sin(now * (0.015 + sleigh.boost * 0.026)) * (1.7 + sleigh.boost * 1.4);
-          const whipForce = Math.max(-34, Math.min(34, -angVel * 4.4 * flipSign - latAcc * 0.009 + flipVel * 2.4));
-          const brakeSlack = Math.max(-5, Math.min(13, -fwdAcc * 0.005));
-
-          const target2 = baseSag + gallopWave + whipForce * 0.92 + brakeSlack * 0.65;
-          const acc2 = (target2 - sleigh.rein2Y) * 145 - sleigh.rein2Vy * 10.5;
-          sleigh.rein2Vy += acc2 * rdt;
-          sleigh.rein2Y = Math.max(-24, Math.min(26, sleigh.rein2Y + sleigh.rein2Vy * rdt));
-
-          const target1 = baseSag * 0.85 - gallopWave * 0.65 + sleigh.rein2Y * 0.42 - whipForce * 0.42 + brakeSlack * 0.9;
-          const acc1 = (target1 - sleigh.rein1Y) * 102 - sleigh.rein1Vy * 8.2;
-          sleigh.rein1Vy += acc1 * rdt;
-          sleigh.rein1Y = Math.max(-22, Math.min(24, sleigh.rein1Y + sleigh.rein1Vy * rdt));
-
-          const targetRx = Math.max(-9, Math.min(14, -fwdAcc * 0.0065 + Math.min(8, Math.abs(angVel) * 1.9)));
-          const accRx = (targetRx - sleigh.reinX) * 125 - sleigh.reinVx * 10.5;
-          sleigh.reinVx += accRx * rdt;
-          sleigh.reinX = Math.max(-10, Math.min(15, sleigh.reinX + sleigh.reinVx * rdt));
-
-          const targetSwing = Math.max(-7.5, Math.min(7.5, -angVel * 1.55 * flipSign));
-          sleigh.sledSwing += (targetSwing - sleigh.sledSwing) * (1 - Math.exp(-11 * dt));
+          stepReinChain(sleigh.reinTop, handPos.x, handPos.y, rudTopPos.x, rudTopPos.y, (ROPE_LEN + 4) * bsRender, 520, rdt, now, 0, sleigh.boost, sleigh.ropeTension);
+          stepReinChain(sleigh.reinBot, handPos.x, handPos.y, rudBotPos.x, rudBotPos.y, (ROPE_LEN + 9) * bsRender, 610, rdt, now, 1.8, sleigh.boost, sleigh.ropeTension);
 
           syncSleighAnimRate(el, sleigh.boost);
           renderSleighFrame();
 
+          // 5. Sparks trail from Santa's sled tail
           const sparkInterval = Math.round(92 - sleigh.boost * 72);
-          if (speed > 38 && now - sleigh.lastSparkAt >= sparkInterval) {
+          if (sledSpeed > 38 && now - sleigh.lastSparkAt >= sparkInterval) {
             sleigh.lastSparkAt = now;
-            const backX = -Math.cos(sleigh.angle);
-            const backY = -Math.sin(sleigh.angle);
+            const backX = -Math.cos(sled.angle);
+            const backY = -Math.sin(sled.angle);
             const perpX = -backY, perpY = backX;
-            const tailX = sleigh.x + backX * (SLEIGH_W * 0.44);
-            const tailY = sleigh.y + backY * (SLEIGH_W * 0.44);
+            const tailX = sled.x + backX * (34 * SLEIGH_UNIT * bsRender);
+            const tailY = sled.y + backY * (34 * SLEIGH_UNIT * bsRender);
             const jitter1 = rand(-5, 5);
-            spawnSleighSpark(tailX + perpX * jitter1, tailY + perpY * jitter1, sleigh.vx, sleigh.vy, sleigh.boost, sleigh.angle);
+            spawnSleighSpark(tailX + perpX * jitter1, tailY + perpY * jitter1, sled.vx, sled.vy, sleigh.boost, sled.angle);
             if (sleigh.boost > 0.45) {
               const j2 = rand(-8, 8);
-              spawnSleighSpark(tailX + backX * 10 + perpX * j2, tailY + backY * 10 + perpY * j2, sleigh.vx, sleigh.vy, sleigh.boost, sleigh.angle);
+              spawnSleighSpark(tailX + backX * 10 + perpX * j2, tailY + backY * 10 + perpY * j2, sled.vx, sled.vy, sleigh.boost, sled.angle);
             }
             if (sleigh.boost > 0.76) {
               const j3 = rand(-9, 9);
-              spawnSleighSpark(tailX + backX * 20 + perpX * j3, tailY + backY * 20 + perpY * j3, sleigh.vx, sleigh.vy, sleigh.boost, sleigh.angle);
+              spawnSleighSpark(tailX + backX * 20 + perpX * j3, tailY + backY * 20 + perpY * j3, sled.vx, sled.vy, sleigh.boost, sled.angle);
             }
           }
 
-          checkSnowmanGraze(b.left + sleigh.x, b.top + sleigh.y, now);
+          checkSnowmanGraze(b.left + rud.x, b.top + rud.y, now);
+          checkSnowmanGraze(b.left + sled.x, b.top + sled.y, now);
           sleigh.rafId = requestAnimationFrame(stepSleigh);
         }
 
@@ -22768,7 +22963,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           if (!b.width || !b.height) return;
           if (reduced.matches) {
             ensureSleighEl();
-            sleigh.x = tapX; sleigh.y = tapY; sleigh.angle = -0.06; sleigh.flipY = 1; sleigh.targetFlipY = 1; sleigh.facing = 1; sleigh.boost = 0; sleigh.boostScale = 1;
+            resetSleighRig(tapX + 30, tapY, -0.06, 0, 0, 0);
             renderSleighFrame();
             setTimeout(() => { if (sleigh.mode === 'idle' && sleighEl) sleighEl.style.opacity = '0'; }, 700);
             return;
@@ -22777,18 +22972,10 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           const dir = flybyDirFlip;
           const speed = Math.max(580, Math.min(860, b.width * 1.2));
           sleigh.mode = 'flyby';
-          sleigh.facing = dir;
-          sleigh.targetFlipY = dir;
-          sleigh.flipY = dir;
-          sleigh.angle = dir > 0 ? 0 : Math.PI;
-          sleigh.x = dir > 0 ? -SLEIGH_W * 0.65 : b.width + SLEIGH_W * 0.65;
           sleigh.baseY = Math.max(54, Math.min(b.height - 54, tapY));
-          sleigh.y = sleigh.baseY;
-          sleigh.vx = dir * speed;
-          sleigh.vy = 0;
-          sleigh.boost = 0.85;
-          sleigh.boostScale = 1.09;
-          sleigh.turboGlow = true;
+          const startX = dir > 0 ? -SLEIGH_W * 0.4 : b.width + SLEIGH_W * 0.4;
+          resetSleighRig(startX, sleigh.baseY, dir > 0 ? 0 : Math.PI, dir * speed, 0, 0.85);
+          sleigh.facing = dir;
           sleigh.flybyDropX = Math.max(44, Math.min(b.width - 44, tapX));
           sleigh.flybyDropped = false;
           startSleighLoop();
@@ -22818,23 +23005,10 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
             if (Math.hypot(initDx, initDy) < 10) return;
             hasDragged = true;
             const startAngle = Math.atan2(initDy, initDx);
-            const startFlip = Math.cos(startAngle) >= 0 ? 1 : -1;
             if (sleigh.mode === 'idle') {
-              sleigh.angle = startAngle;
-              sleigh.flipY = startFlip;
-              sleigh.targetFlipY = startFlip;
-              sleigh.facing = startFlip;
-              sleigh.x = px - Math.cos(startAngle) * (SLEIGH_W * 0.58);
-              sleigh.y = py - Math.sin(startAngle) * (SLEIGH_W * 0.58);
-              sleigh.vx = Math.cos(startAngle) * 140;
-              sleigh.vy = Math.sin(startAngle) * 140;
-              sleigh.boost = 0;
-              sleigh.boostScale = 1;
-              sleigh.turboGlow = false;
-              sleigh.rein1Y = 6; sleigh.rein1Vy = 0;
-              sleigh.rein2Y = 6; sleigh.rein2Vy = 0;
-              sleigh.reinX = 0; sleigh.reinVx = 0;
-              sleigh.sledSwing = 0;
+              const startRudX = px - Math.cos(startAngle) * 26;
+              const startRudY = py - Math.sin(startAngle) * 26;
+              resetSleighRig(startRudX, startRudY, startAngle, Math.cos(startAngle) * 140, Math.sin(startAngle) * 140, 0);
             }
             sleigh.mode = 'drag';
             sleigh.pointerX = px;
@@ -22853,7 +23027,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           dragGiftAccum += Math.hypot(stepDx, stepDy);
           if (dragGiftAccum >= 260) {
             dragGiftAccum = 0;
-            dropTinyGift(sleigh.x - Math.cos(sleigh.angle) * 24, sleigh.y - Math.sin(sleigh.angle) * 24 + 8, sleigh.vx);
+            dropTinyGift(sleigh.sled.x, sleigh.sled.y + 8, sleigh.sled.vx);
           }
           lastDragPtrX = e.clientX;
           lastDragPtrY = e.clientY;
@@ -22876,11 +23050,11 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           }
           if (sleigh.mode === 'drag') {
             sleigh.mode = 'coast';
-            const spd = Math.hypot(sleigh.vx, sleigh.vy);
+            const spd = Math.hypot(sleigh.rud.vx, sleigh.rud.vy);
             const minExit = 440;
             if (spd < minExit) {
-              sleigh.vx = Math.cos(sleigh.angle) * minExit;
-              sleigh.vy = Math.sin(sleigh.angle) * minExit;
+              sleigh.rud.vx = Math.cos(sleigh.rud.angle) * minExit;
+              sleigh.rud.vy = Math.sin(sleigh.rud.angle) * minExit;
             }
             startSleighLoop();
           }
