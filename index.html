@@ -4159,8 +4159,11 @@
     }
     body[data-christmas] .christmas-lights i.is-swing {
       animation:bulb-swing 1.05s cubic-bezier(.22,.61,.36,1);
-      box-shadow:0 0 14px 4px currentColor, 0 0 8px 2px #fff8 !important;
+    }
+    body[data-christmas] .christmas-lights i.is-lit {
+      box-shadow:0 0 14px 4px var(--bulb-glow, var(--christmas-light)), 0 0 8px 2px #fff8 !important;
       filter:brightness(1.45);
+      opacity:1;
     }
     body[data-christmas] .christmas-lights i.is-swing-soft {
       animation:bulb-swing-soft .85s ease-out;
@@ -4234,22 +4237,24 @@
     body[data-christmas] .christmas-lights i {
       position:relative; margin-top:4px; width:7px; height:10px;
       border-radius:3px 3px 50% 50%; background:var(--christmas-light);
+      --bulb-glow: var(--christmas-light);
       border:1px solid #243e4860; box-sizing:border-box;
+      opacity:.58; filter:saturate(.72);
     }
     body[data-christmas] .christmas-lights i::before {
       content:""; position:absolute; width:4px; height:4px;
       left:50%; top:-4px; translate:-50% 0; background:currentColor; border-radius:1px;
     }
-    body[data-christmas] .christmas-lights i:nth-child(even) { background:var(--christmas-warm); }
+    body[data-christmas] .christmas-lights i:nth-child(even) { background:var(--christmas-warm); --bulb-glow: var(--christmas-warm); }
     body[data-christmas] .christmas-lights i:nth-child(3n) { margin-top:10px; }
     body[data-christmas] .christmas-lights i:nth-child(4), 
     body[data-christmas] .christmas-lights i:nth-child(5) { margin-top:12px; }
     body[data-christmas][data-dark="true"] .christmas-lights { color:#87a896; }
     body[data-christmas][data-dark="true"] .christmas-lights i {
-      box-shadow:0 0 9px 2px var(--christmas-light); border-color:#fff7;
+      border-color:#fff5; opacity:.45; filter:saturate(.65);
     }
-    body[data-christmas][data-dark="true"] .christmas-lights i:nth-child(even) {
-      box-shadow:0 0 9px 2px var(--christmas-warm);
+    body[data-christmas][data-dark="true"] .christmas-lights i.is-lit {
+      border-color:#fff9; opacity:1;
     }
     body[data-christmas] #gift-open-card { border-color:#a86644; }
     body[data-christmas] #gift-tap-box-icon[data-parcel] {
@@ -4649,7 +4654,28 @@ body[data-dark=true] .film-sky{background:radial-gradient(ellipse at 52% 72%,#65
 #winter-home-air{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:39}
 body.has-dialog-open #winter-home-air{display:none}
 #focus-winter-air,#focus-snowfield{display:none}
-body[data-christmas] #focus-winter-air{display:block;position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;contain:strict}
+body[data-christmas] #focus-winter-air{display:block;position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;contain:strict}
+#focus-winter-air .timer-sleigh{position:absolute;left:0;top:0;width:138px;height:50px;overflow:visible;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 4px 10px rgba(15,23,42,.26))}
+#focus-winter-air .timer-sleigh.is-turbo{filter:drop-shadow(0 0 14px rgba(255,214,102,.65)) drop-shadow(0 4px 10px rgba(15,23,42,.28))}
+#focus-winter-air .timer-sleigh .ts-speedlines{opacity:0;transition:opacity 140ms ease}
+#focus-winter-air .timer-sleigh.is-turbo .ts-speedlines{opacity:.95;animation:hs-speed-flicker .14s linear infinite alternate}
+#focus-winter-air .timer-sleigh .ts-nose-glow{opacity:.42;transform-box:fill-box;transform-origin:center;transition:opacity 140ms ease,transform 140ms ease}
+#focus-winter-air .timer-sleigh.is-turbo .ts-nose-glow{opacity:1;transform:scale(1.65)}
+#focus-winter-air .timer-sleigh .ts-leg{transform-origin:0 0}
+#focus-winter-air .timer-sleigh .ts-bl1{animation:hs-turbo-back .34s linear infinite}
+#focus-winter-air .timer-sleigh .ts-bl2{animation:hs-turbo-back .34s linear -.17s infinite}
+#focus-winter-air .timer-sleigh .ts-fl1{animation:hs-turbo-front .34s linear -.08s infinite}
+#focus-winter-air .timer-sleigh .ts-fl2{animation:hs-turbo-front .34s linear -.25s infinite}
+#focus-winter-air .timer-sleigh.is-turbo .ts-bl1{animation-duration:.18s}
+#focus-winter-air .timer-sleigh.is-turbo .ts-bl2{animation-duration:.18s;animation-delay:-.09s}
+#focus-winter-air .timer-sleigh.is-turbo .ts-fl1{animation-duration:.18s;animation-delay:-.04s}
+#focus-winter-air .timer-sleigh.is-turbo .ts-fl2{animation-duration:.18s;animation-delay:-.13s}
+#focus-winter-air .timer-sleigh .ts-hat{transform-origin:47px 14px;animation:hs-hat-whip .32s ease-in-out infinite alternate}
+#focus-winter-air .timer-sleigh .ts-gift-bag{transform-origin:32px 24px;animation:hs-gift-bounce .42s ease-in-out infinite}
+#focus-winter-air .ts-spark{position:absolute;border-radius:50%;pointer-events:none;will-change:transform,opacity}
+#focus-winter-air .ts-gift-drop{position:absolute;width:22px;height:22px;pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 5px rgba(15,23,42,.25));will-change:transform,opacity}
+#focus-snowfield .friend.is-grazed{animation:snowman-graze 520ms cubic-bezier(.22,.82,.36,1)}
+@keyframes snowman-graze{0%{transform:rotate(0deg) scale(1)}22%{transform:rotate(-3.6deg) scale(1.03,0.97)}52%{transform:rotate(2.4deg) scale(0.99,1.02)}78%{transform:rotate(-1.1deg) scale(1.01,0.995)}100%{transform:rotate(0deg) scale(1)}}
 body[data-christmas] #focus-overlay .focus-shell{z-index:2}
 body[data-christmas] #focus-overlay .focus-top-controls,
 body[data-christmas] #focus-overlay .focus-screen,
@@ -4676,7 +4702,7 @@ body[data-christmas] #focus-overlay .focus-view-switch{align-self:center;padding
 #focus-winter-air .powder{position:absolute;top:-12px;border-radius:100%;background:#e9f7ff;box-shadow:inset -.6px -1px 1px #93bad0,0 0 1px #57819a;pointer-events:none}
 #focus-winter-air .crystal{color:#effbff;filter:drop-shadow(0 0 1px #39708e) drop-shadow(0 1px 2px #5595b977)}
 @media(max-height:530px){#focus-snowfield .friend-a{height:calc(42px + (108svh - 42px) * var(--winter-growth,0))}#focus-snowfield .friend-b{height:calc(36px + (94svh - 36px) * var(--winter-growth,0))}}
-@media(prefers-reduced-motion:reduce){#focus-snowfield.is-dusted .cap-dust{animation:none}}
+@media(prefers-reduced-motion:reduce){#focus-snowfield.is-dusted .cap-dust,#focus-snowfield .friend.is-grazed,#focus-winter-air .timer-sleigh *{animation:none!important}}
 #winter-dialog #winter-grade:empty,#winter-dialog .winter-face[hidden]{display:none!important}
 #winter-dialog #winter-grade:not(:empty){display:inline-block;margin:4px auto 6px}
 #winter-dialog .winter-result:empty{display:none}#winter-dialog #winter-status{line-height:1.55;text-wrap:pretty}
@@ -4851,6 +4877,46 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       color: #1c1917;
     }
     body[data-dark="true"] .burning-info-btn:hover { background: #fbbf24; }
+    .burning-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.72);
+      color: #92400e;
+      border: 1px solid rgba(217, 119, 6, 0.32);
+      cursor: pointer;
+      transition: transform 140ms ease, background 140ms ease;
+      white-space: nowrap;
+    }
+    .burning-toggle-btn:hover { background: rgba(255, 255, 255, 0.95); }
+    .burning-toggle-btn svg {
+      width: 11px;
+      height: 11px;
+      transition: transform 180ms ease;
+    }
+    body[data-dark="true"] .burning-toggle-btn {
+      background: rgba(15, 23, 42, 0.55);
+      border-color: rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+    }
+    body[data-dark="true"] .burning-toggle-btn:hover { background: rgba(30, 41, 59, 0.85); }
+    .burning-event-bar.is-collapsed {
+      padding: 6px 11px;
+      gap: 6px;
+    }
+    .burning-event-bar.is-collapsed .burning-emblem {
+      width: 21px;
+      height: 21px;
+      border-radius: 7px;
+    }
+    .burning-event-bar.is-collapsed .burning-emblem svg { width: 12px; height: 12px; }
+    .burning-event-bar.is-collapsed .burning-event-sub,
+    .burning-event-bar.is-collapsed .burning-dday-chip { display: none; }
+    .burning-event-bar.is-collapsed .burning-toggle-btn svg { transform: rotate(180deg); }
 
     /* Focus Start Button x2 Chip */
     body[data-burning="true"] #btn-open-focus {
@@ -5741,6 +5807,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       <div class="burning-event-right">
         <span id="burning-dday-chip" class="burning-dday-chip">12/19까지</span>
         <button id="burning-info-btn" type="button" class="burning-info-btn">안내</button>
+        <button id="burning-toggle-btn" type="button" class="burning-toggle-btn" aria-expanded="true" aria-controls="burning-event-bar"><span>접기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
       </div>
     </section>
     <!-- Promotion Series Banner -->
@@ -7103,6 +7170,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         <div>
           <h3 id="gift-send-title" class="text-base font-black text-slate-950">🎁 선물 보내기</h3>
           <p class="text-[11px] text-slate-500 mt-0.5">보낸 선물은 상대 우편함에 상자로 도착해요 (열어보기 전까지 비밀!)</p>
+          <p id="gift-send-bday-note" class="hidden mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300"></p>
         </div>
         <button type="button" data-close-modal="gift-send-modal" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-500 font-bold shrink-0">✕</button>
       </div>
@@ -13019,6 +13087,23 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       }
       document.getElementById('encourage-menu-btn').addEventListener('click', openEncourageModal);
       document.getElementById('burning-info-btn')?.addEventListener('click', openBurningEventModal);
+      (function initBurningBarToggle() {
+        const bar = document.getElementById('burning-event-bar');
+        const btn = document.getElementById('burning-toggle-btn');
+        if (!bar || !btn) return;
+        const label = btn.querySelector('span');
+        const apply = collapsed => {
+          bar.classList.toggle('is-collapsed', collapsed);
+          btn.setAttribute('aria-expanded', String(!collapsed));
+          if (label) label.textContent = collapsed ? '펼치기' : '접기';
+        };
+        try { apply(localStorage.getItem('burningBarCollapsed') === '1'); } catch {}
+        btn.addEventListener('click', () => {
+          const next = !bar.classList.contains('is-collapsed');
+          apply(next);
+          try { localStorage.setItem('burningBarCollapsed', next ? '1' : '0'); } catch {}
+        });
+      })();
 
       const inboxLabels = { reports:'신고', suggestions:'건의', encouragements:'격려 요청' };
       function getInboxQuestionSummary(inbox, row) {
@@ -22211,8 +22296,12 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         const timerExposed = () => isSeason() && !document.hidden && timerVisible() && !focusScene.inert && !document.querySelector('dialog[open]');
         const rand = (a,b) => a + Math.random() * (b-a);
         let lastShower = -Infinity, lastCrystal = -Infinity, lastTrailAt = -Infinity, permissionTried = false, dustTimeout;
-        let timerDragId = null, lastDragX = 0, lastDragY = 0;
+        let timerDragId = null, dragStartX = 0, dragStartY = 0, dragStartAt = 0, hasDragged = false;
+        let flybyDirFlip = 1;
         const motionFX = new Set();
+        const snowmanFriends = field ? Array.from(field.querySelectorAll('.friend')) : [];
+        const snowmanGrazeCooldown = new WeakMap();
+
         function flake(kind, x, y, size) {
           const el = document.createElementNS('http://www.w3.org/2000/svg','svg');
           el.setAttribute('viewBox','-12 -12 24 24');
@@ -22222,8 +22311,10 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           return el;
         }
         function animateFlake(el, frames, timing) {
-          while (timerAir.childElementCount >= 260 && timerAir.firstElementChild) {
-            timerAir.firstElementChild.remove();
+          while (timerAir.childElementCount >= 220) {
+            const first = timerAir.firstElementChild;
+            if (!first || first === sleighEl) break;
+            first.remove();
           }
           timerAir.appendChild(el);
           if (!el.animate || reduced.matches) {
@@ -22233,66 +22324,356 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
           const done = () => {motionFX.delete(run);el.remove()};
           run.onfinish=done; run.oncancel=done;
         }
-        function spawnCrystalAt(x, y, burst) {
-          const rot=rand(-24,24);
-          if (burst) {
-            const size=rand(26,36);
-            animateFlake(flake('crystal',x-size/2,y-size/2,size),[
-              {transform:`scale(.28) rotate(${rot-18}deg)`,opacity:0},
-              {transform:`scale(1) rotate(${rot}deg)`,opacity:.95,offset:.27},
-              {transform:`translateY(-10px) scale(1.17) rotate(${rot+12}deg)`,opacity:0}
-            ],{duration:620,easing:'ease-out',fill:'both'});
-            if(reduced.matches) return;
-            for(let i=0;i<5;i++){
-              const a=(i+Math.random()*.55)*Math.PI*2/5, d=rand(15,34), z=rand(5,10);
-              animateFlake(flake('crystal',x-z/2,y-z/2,z),[
-                {opacity:.8,transform:'scale(.55)'},
-                {opacity:0,transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.95) rotate(42deg)`}
-              ],{duration:rand(360,530),easing:'ease-out',fill:'both'});
+
+        // Interactive Santa & Rudolph Sleigh (faces RIGHT by default; scaleX(-1) faces LEFT)
+        const SLEIGH_W = 138, SLEIGH_H = 50;
+        let sleighEl = null;
+        function ensureSleighEl() {
+          if (sleighEl && sleighEl.isConnected) return sleighEl;
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 180 62');
+          svg.setAttribute('aria-hidden', 'true');
+          svg.setAttribute('focusable', 'false');
+          svg.setAttribute('class', 'timer-sleigh');
+          svg.innerHTML = `
+            <g class="ts-speedlines" stroke="#fcd34d" stroke-width="1.8" stroke-linecap="round">
+              <line x1="-14" y1="22" x2="8" y2="22"/><line x1="-10" y1="31" x2="12" y2="31"/><line x1="-16" y1="40" x2="6" y2="40"/>
+            </g>
+            <g class="ts-sled">
+              <path stroke="#e2b45a" fill="none" stroke-width="2.3" stroke-linecap="round" d="M12 47q22 6 62 0 10-1.6 15-8M26 42l-1 6.5m31-6.5-2 6.5"/>
+              <g class="ts-gift-bag">
+                <path fill="#b8874e" d="M22 30q-4-9 4-13l3-3 6 2-2 4q7 4 5 11z"/>
+                <rect x="19" y="17" width="12" height="11" rx="1.8" fill="#1f8a68"/>
+                <path stroke="#fde08d" stroke-width="1.7" d="M25 17v11M19 22.5h12"/>
+              </g>
+              <g class="ts-santa">
+                <path fill="#c83344" d="M44 32q1-13 9-16 8 2 9 16z"/>
+                <path stroke="#c83344" stroke-width="3.6" stroke-linecap="round" d="M55 24l13-3"/>
+                <circle cx="69" cy="21" r="2.2" fill="#fff4df"/>
+                <circle cx="53" cy="15" r="5.8" fill="#f7dec0"/>
+                <circle cx="56.3" cy="14.3" r="1.1" fill="#1e293b"/>
+                <path fill="#fff6e6" d="M49 17.5q4.5 3.5 10-1.2-1.8 8-8.8 8.2z"/>
+                <g class="ts-hat">
+                  <path fill="#d43849" d="M47 12.2q-6-7.5-11-4.5 7-4.5 16-2.2l4.5 5.5z"/>
+                  <circle cx="36" cy="8.2" r="2.5" fill="#fff6e6"/>
+                </g>
+                <path stroke="#fff6e6" stroke-width="2.5" stroke-linecap="round" d="M47 12.2l11.5-1"/>
+              </g>
+              <path fill="#c93b4b" d="M14 27q15 5 28 4l25-2q8 .6 13-8 1 18-16 23H33Q19 43 14 27"/>
+              <path fill="none" stroke="#f5c96b" stroke-width="1.4" stroke-linecap="round" d="M18 32q18 4 50 1"/>
+            </g>
+            <path fill="none" stroke="#f5c96b" stroke-width="1.35" stroke-linecap="round" opacity=".88" d="M69 21q28 8 56 1M69 21q26 14 48 11"/>
+            <g class="ts-rudolph" fill="#8b6243">
+              <g transform="translate(115 37)" opacity=".72"><g class="ts-leg ts-bl2"><path d="M-1.6 0L-3.4 13.5h2.9L1.7 0z"/></g></g>
+              <g transform="translate(137 34)" opacity=".72"><g class="ts-leg ts-fl2"><path d="M-1.5 0L6.8 10l2.4-1.3L1.6 0z"/></g></g>
+              <path d="M109 31q-5.8-2-4.6-6.2 4.2 0 6.8 3.2z"/>
+              <ellipse cx="127" cy="33" rx="14.5" ry="6.6"/>
+              <path fill="#c93b4b" d="M123 26.8q5 4.2 5 12.6l-3.4.3q-.2-8-4.5-12.3z"/>
+              <circle cx="127" cy="37.5" r="1.8" fill="#fde047"/>
+              <g transform="translate(117 37)"><g class="ts-leg ts-bl1"><path d="M-1.6 0L-3.8 14h3L1.8 0z"/></g></g>
+              <g transform="translate(139 34)"><g class="ts-leg ts-fl1"><path d="M-1.5 0L7.6 9.5l2.5-1.4L1.7 0z"/></g></g>
+              <g transform="translate(139 28)">
+                <path d="M-3 3L5.5-5.8l5 1.8-2.8 8.8z"/>
+                <ellipse cx="12.2" cy="-2.8" rx="7.2" ry="4.4"/>
+                <circle cx="13.5" cy="-4.2" r="1" fill="#1e293b"/>
+                <path fill="none" stroke="#9e7854" stroke-width="1.9" stroke-linecap="round" d="M8.4-6.2L5.8-13.6m1.5 3.7-4.2-1.2M12.2-6.8l2.2-6.8m-1 3.7 3.8-1.9"/>
+                <circle class="ts-nose-glow" cx="19.4" cy="-2.2" r="6.2" fill="#ff5247"/>
+                <circle cx="19.4" cy="-2.2" r="2.7" fill="#ff3b30"/>
+              </g>
+            </g>`;
+          sleighEl = svg;
+          sleighEl.style.opacity = '0';
+          timerAir.appendChild(sleighEl);
+          return sleighEl;
+        }
+
+        function spawnSleighSpark(x, y, vx, vy, turbo) {
+          if (reduced.matches) return;
+          const sp = document.createElement('span');
+          sp.className = 'ts-spark';
+          const size = turbo ? rand(3.2, 6.2) : rand(2.2, 4.4);
+          const gold = Math.random() < (turbo ? 0.78 : 0.62);
+          const color = gold ? (Math.random() < 0.5 ? '#fde047' : '#fbbf24') : '#e0f2fe';
+          Object.assign(sp.style, {
+            left: (x - size / 2) + 'px',
+            top: (y - size / 2) + 'px',
+            width: size + 'px',
+            height: size + 'px',
+            background: color,
+            boxShadow: `0 0 ${turbo ? 9 : 5}px ${color}`
+          });
+          const dx = -vx * 0.08 + rand(-18, 18);
+          const dy = -vy * 0.06 + rand(8, 28);
+          animateFlake(sp, [
+            { transform: 'translate3d(0,0,0) scale(1)', opacity: turbo ? 0.96 : 0.78 },
+            { transform: `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) scale(0.15)`, opacity: 0 }
+          ], { duration: turbo ? rand(360, 580) : rand(420, 680), easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' });
+        }
+
+        function spawnGrazeSnow(x, y) {
+          if (reduced.matches) return;
+          const count = 8;
+          for (let i = 0; i < count; i++) {
+            const sp = document.createElement('span');
+            sp.className = 'powder';
+            const size = rand(3.5, 7.5);
+            Object.assign(sp.style, { left: (x - size / 2) + 'px', top: (y - size / 2) + 'px', width: size + 'px', height: size + 'px' });
+            const ang = rand(-Math.PI * 0.92, -Math.PI * 0.08);
+            const dist = rand(22, 58);
+            const dx = Math.cos(ang) * dist;
+            const dy = Math.sin(ang) * dist + rand(12, 34);
+            animateFlake(sp, [
+              { transform: 'translate3d(0,0,0) scale(.65)', opacity: 0.95 },
+              { transform: `translate3d(${(dx * 0.55).toFixed(1)}px,${(dy * 0.45 - 10).toFixed(1)}px,0) scale(1.05)`, opacity: 0.88, offset: 0.4 },
+              { transform: `translate3d(${dx.toFixed(1)}px,${(dy + 22).toFixed(1)}px,0) scale(.35)`, opacity: 0 }
+            ], { duration: rand(520, 820), easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'both' });
+          }
+        }
+
+        function checkSnowmanGraze(clientX, clientY, now) {
+          if (!field || field.hidden || !snowmanFriends.length) return false;
+          const airRect = timerAir.getBoundingClientRect();
+          let hitAny = false;
+          for (const friend of snowmanFriends) {
+            const lastHit = snowmanGrazeCooldown.get(friend) || 0;
+            if (now - lastHit < 420) continue;
+            const r = friend.getBoundingClientRect();
+            if (!r.width || !r.height) continue;
+            const padX = r.width * 0.14;
+            const padY = r.height * 0.08;
+            if (clientX >= r.left + padX && clientX <= r.right - padX && clientY >= r.top + padY && clientY <= r.bottom) {
+              snowmanGrazeCooldown.set(friend, now);
+              hitAny = true;
+              friend.classList.remove('is-grazed');
+              void friend.offsetWidth;
+              friend.classList.add('is-grazed');
+              field.classList.remove('is-dusted');
+              void field.offsetWidth;
+              field.classList.add('is-dusted');
+              spawnGrazeSnow(clientX - airRect.left, clientY - airRect.top);
             }
+          }
+          return hitAny;
+        }
+
+        function dropTinyGift(x, y, initVx) {
+          if (reduced.matches) return;
+          const b = timerAir.getBoundingClientRect();
+          if (!b.width || !b.height) return;
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('aria-hidden', 'true');
+          svg.setAttribute('focusable', 'false');
+          svg.setAttribute('class', 'ts-gift-drop');
+          const boxColors = ['#dc2626', '#16a34a', '#2563eb', '#d97706'];
+          const boxColor = boxColors[Math.floor(Math.random() * boxColors.length)];
+          svg.innerHTML = `<rect x="3" y="9" width="18" height="12" rx="2" fill="${boxColor}"/><rect x="2" y="6" width="20" height="4" rx="1.2" fill="${boxColor}"/><path d="M12 6v15M3 13h18" stroke="#fde047" stroke-width="2.2"/><path d="M12 6c-2.8 0-4.2-2.6-2.2-3.8C11.4 1.3 12 3.8 12 6Zm0 0c2.8 0 4.2-2.6 2.2-3.8C12.6 1.3 12 3.8 12 6Z" fill="none" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/>`;
+          Object.assign(svg.style, { left: (x - 11) + 'px', top: (y - 11) + 'px' });
+          const driftX = Math.max(-90, Math.min(90, initVx * 0.14)) + rand(-18, 18);
+          const fallY = Math.max(80, b.height - y + 26);
+          const spin = rand(-220, 220);
+          const dur = Math.min(1350, Math.max(680, fallY * 1.9));
+          animateFlake(svg, [
+            { transform: 'translate3d(0,0,0) scale(.65) rotate(0deg)', opacity: 0 },
+            { transform: `translate3d(${(driftX * 0.25).toFixed(1)}px,-10px,0) scale(1.05) rotate(${(spin * 0.2).toFixed(0)}deg)`, opacity: 1, offset: 0.14 },
+            { transform: `translate3d(${(driftX * 0.85).toFixed(1)}px,${(fallY * 0.82).toFixed(1)}px,0) scale(1) rotate(${(spin * 0.85).toFixed(0)}deg)`, opacity: 0.95, offset: 0.84 },
+            { transform: `translate3d(${driftX.toFixed(1)}px,${fallY.toFixed(1)}px,0) scale(.6) rotate(${spin.toFixed(0)}deg)`, opacity: 0 }
+          ], { duration: dur, easing: 'cubic-bezier(.32,.04,.74,.92)', fill: 'both' });
+          setTimeout(() => {
+            if (!timerExposed()) return;
+            checkSnowmanGraze(b.left + x + driftX * 0.72, b.top + Math.min(b.height - 24, y + fallY * 0.72), performance.now());
+          }, Math.round(dur * 0.65));
+        }
+
+        // Sleigh flight state machine: 'idle' | 'drag' | 'coast' | 'flyby'
+        const sleigh = {
+          mode: 'idle',
+          x: 0, y: 0,
+          targetX: 0, targetY: 0,
+          vx: 0, vy: 0,
+          facing: 1,
+          pitch: 0,
+          baseY: 0,
+          flybyDropX: 0,
+          flybyDropped: false,
+          lastFrame: 0,
+          lastSparkAt: 0,
+          rafId: 0
+        };
+
+        function stopSleighLoop() {
+          if (sleigh.rafId) { cancelAnimationFrame(sleigh.rafId); sleigh.rafId = 0; }
+          sleigh.mode = 'idle';
+          if (sleighEl) {
+            sleighEl.style.opacity = '0';
+            sleighEl.classList.remove('is-turbo');
+          }
+        }
+
+        function renderSleighFrame() {
+          const el = ensureSleighEl();
+          const tx = sleigh.x - SLEIGH_W * 0.5;
+          const ty = sleigh.y - SLEIGH_H * 0.5;
+          el.style.opacity = '1';
+          el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scaleX(${sleigh.facing}) rotate(${sleigh.pitch.toFixed(1)}deg)`;
+        }
+
+        function stepSleigh(now) {
+          sleigh.rafId = 0;
+          if (!timerExposed() || sleigh.mode === 'idle') { stopSleighLoop(); return; }
+          const dt = Math.min(0.05, Math.max(0.008, (now - (sleigh.lastFrame || now)) / 1000));
+          sleigh.lastFrame = now;
+          const b = timerAir.getBoundingClientRect();
+          if (!b.width || !b.height) { stopSleighLoop(); return; }
+
+          if (sleigh.mode === 'drag') {
+            const prevX = sleigh.x, prevY = sleigh.y;
+            const follow = 1 - Math.exp(-15 * dt);
+            sleigh.x += (sleigh.targetX - sleigh.x) * follow;
+            sleigh.y += (sleigh.targetY - sleigh.y) * follow;
+            const instVx = (sleigh.x - prevX) / dt;
+            const instVy = (sleigh.y - prevY) / dt;
+            sleigh.vx = sleigh.vx * 0.65 + instVx * 0.35;
+            sleigh.vy = sleigh.vy * 0.65 + instVy * 0.35;
+          } else if (sleigh.mode === 'coast') {
+            sleigh.x += sleigh.vx * dt;
+            sleigh.y += sleigh.vy * dt;
+            sleigh.vy -= 85 * dt; // gentle magical lift as it exits
+            if (sleigh.x < -SLEIGH_W - 40 || sleigh.x > b.width + SLEIGH_W + 40 || sleigh.y < -SLEIGH_H - 60 || sleigh.y > b.height + SLEIGH_H + 60) {
+              stopSleighLoop();
+              return;
+            }
+          } else if (sleigh.mode === 'flyby') {
+            sleigh.x += sleigh.vx * dt;
+            const wave = Math.sin(now * 0.009) * 14;
+            const prevY = sleigh.y;
+            sleigh.y = sleigh.baseY + wave;
+            sleigh.vy = (sleigh.y - prevY) / dt;
+            if (!sleigh.flybyDropped && ((sleigh.facing > 0 && sleigh.x >= sleigh.flybyDropX) || (sleigh.facing < 0 && sleigh.x <= sleigh.flybyDropX))) {
+              sleigh.flybyDropped = true;
+              dropTinyGift(sleigh.x - sleigh.facing * 26, sleigh.y + 12, sleigh.vx);
+            }
+            if ((sleigh.facing > 0 && sleigh.x > b.width + SLEIGH_W + 30) || (sleigh.facing < 0 && sleigh.x < -SLEIGH_W - 30)) {
+              stopSleighLoop();
+              return;
+            }
+          }
+
+          if (Math.abs(sleigh.vx) > 22) sleigh.facing = sleigh.vx >= 0 ? 1 : -1;
+          const speed = Math.hypot(sleigh.vx, sleigh.vy);
+          const isTurbo = speed > 420 || sleigh.mode === 'flyby';
+          const rawPitch = Math.max(-26, Math.min(26, (sleigh.vy / 22) * sleigh.facing)) + (isTurbo ? -7 : 0);
+          sleigh.pitch += (rawPitch - sleigh.pitch) * Math.min(1, dt * 12);
+
+          const el = ensureSleighEl();
+          el.classList.toggle('is-turbo', isTurbo);
+          renderSleighFrame();
+
+          const sparkInterval = isTurbo ? 24 : 52;
+          if (speed > 45 && now - sleigh.lastSparkAt >= sparkInterval) {
+            sleigh.lastSparkAt = now;
+            const tailX = sleigh.x - sleigh.facing * (SLEIGH_W * 0.42);
+            const tailY = sleigh.y + 10 + rand(-5, 5);
+            spawnSleighSpark(tailX, tailY, sleigh.vx, sleigh.vy, isTurbo);
+            if (isTurbo) spawnSleighSpark(tailX - sleigh.facing * 8, tailY + rand(-6, 6), sleigh.vx, sleigh.vy, true);
+          }
+
+          checkSnowmanGraze(b.left + sleigh.x, b.top + sleigh.y, now);
+          sleigh.rafId = requestAnimationFrame(stepSleigh);
+        }
+
+        function startSleighLoop() {
+          sleigh.lastFrame = performance.now();
+          if (!sleigh.rafId) sleigh.rafId = requestAnimationFrame(stepSleigh);
+        }
+
+        function launchSurpriseFlyby(tapX, tapY) {
+          const b = timerAir.getBoundingClientRect();
+          if (!b.width || !b.height) return;
+          if (reduced.matches) {
+            const el = ensureSleighEl();
+            sleigh.x = tapX; sleigh.y = tapY; sleigh.facing = 1; sleigh.pitch = -4;
+            renderSleighFrame();
+            setTimeout(() => { if (sleigh.mode === 'idle' && sleighEl) sleighEl.style.opacity = '0'; }, 700);
             return;
           }
-          const size=rand(14,25), jx=rand(-4,4), jy=rand(-4,4);
-          animateFlake(flake('crystal',x+jx-size/2,y+jy-size/2,size),[
-            {transform:`scale(.5) rotate(${rot-10}deg)`,opacity:0},
-            {transform:`scale(1) rotate(${rot}deg)`,opacity:.92,offset:.1},
-            {transform:`scale(.96) rotate(${rot+4}deg)`,opacity:.86,offset:.62},
-            {transform:`scale(.72) rotate(${rot+10}deg)`,opacity:0}
-          ],{duration:rand(1800,2400),easing:'ease-out',fill:'both'});
-          if(reduced.matches) return;
-          const z=rand(6,10), ox=rand(-11,11), oy=rand(-11,11);
-          animateFlake(flake('crystal',x+ox-z/2,y+oy-z/2,z),[
-            {transform:'scale(.4)',opacity:0},
-            {transform:'scale(1) rotate(18deg)',opacity:.8,offset:.15},
-            {transform:'scale(.7) rotate(36deg)',opacity:0}
-          ],{duration:rand(1400,2000),easing:'ease-out',fill:'both'});
+          flybyDirFlip = -flybyDirFlip;
+          const dir = flybyDirFlip;
+          const speed = Math.max(540, Math.min(820, b.width * 1.15));
+          sleigh.mode = 'flyby';
+          sleigh.facing = dir;
+          sleigh.x = dir > 0 ? -SLEIGH_W * 0.65 : b.width + SLEIGH_W * 0.65;
+          sleigh.baseY = Math.max(54, Math.min(b.height - 54, tapY));
+          sleigh.y = sleigh.baseY;
+          sleigh.vx = dir * speed;
+          sleigh.vy = 0;
+          sleigh.pitch = -6;
+          sleigh.flybyDropX = Math.max(60, Math.min(b.width - 60, tapX));
+          sleigh.flybyDropped = false;
+          startSleighLoop();
         }
-        function crystalTap(e) {
+
+        function sleighPointerDown(e) {
           if (!timerExposed() || e.button > 0 || e.target.closest('button,a,input,select,textarea')) return;
           timerDragId = e.pointerId;
-          lastDragX = e.clientX; lastDragY = e.clientY;
-          const now=performance.now(); if(now-lastCrystal<75) return; lastCrystal=now; lastTrailAt=now;
-          const b=timerAir.getBoundingClientRect();
-          spawnCrystalAt(e.clientX-b.left, e.clientY-b.top, true);
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          dragStartAt = performance.now();
+          hasDragged = false;
         }
-        function crystalDrag(e) {
+
+        function sleighPointerMove(e) {
           if (e.pointerId !== timerDragId || !timerExposed()) return;
-          const dx = e.clientX - lastDragX, dy = e.clientY - lastDragY;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 10) return;
-          const b=timerAir.getBoundingClientRect();
-          const steps = Math.min(24, Math.max(1, Math.floor(dist / 12)));
-          for (let s = 1; s <= steps; s++) {
-            const t = s / steps;
-            const px = lastDragX + dx * t - b.left;
-            const py = lastDragY + dy * t - b.top;
-            spawnCrystalAt(px, py, false);
+          const b = timerAir.getBoundingClientRect();
+          if (!b.width || !b.height) return;
+          const px = e.clientX - b.left;
+          const py = e.clientY - b.top;
+          if (!hasDragged) {
+            if (Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY) < 10) return;
+            hasDragged = true;
+            const startDir = (e.clientX - dragStartX) >= 0 ? 1 : -1;
+            if (sleigh.mode === 'idle') {
+              sleigh.x = px - startDir * 24;
+              sleigh.y = py;
+              sleigh.vx = startDir * 120;
+              sleigh.vy = 0;
+              sleigh.facing = startDir;
+              sleigh.pitch = 0;
+            }
+            sleigh.mode = 'drag';
+            sleigh.targetX = px;
+            sleigh.targetY = py;
+            startSleighLoop();
+            return;
           }
-          lastDragX = e.clientX; lastDragY = e.clientY; lastTrailAt = performance.now();
+          sleigh.targetX = px;
+          sleigh.targetY = py;
+          lastTrailAt = performance.now();
         }
-        function endCrystalDrag(e) {
-          if (e.pointerId === timerDragId) timerDragId = null;
+
+        function sleighPointerUp(e) {
+          if (e.pointerId !== timerDragId) return;
+          timerDragId = null;
+          if (!timerExposed()) { stopSleighLoop(); return; }
+          const b = timerAir.getBoundingClientRect();
+          if (!hasDragged) {
+            const now = performance.now();
+            if (now - lastCrystal < 180) return;
+            lastCrystal = now;
+            launchSurpriseFlyby(e.clientX - b.left, e.clientY - b.top);
+            return;
+          }
+          if (sleigh.mode === 'drag') {
+            sleigh.mode = 'coast';
+            const minExit = 460;
+            if (Math.abs(sleigh.vx) < minExit) {
+              sleigh.vx = sleigh.facing * minExit;
+            }
+            sleigh.vy = Math.max(-360, Math.min(180, sleigh.vy - 40));
+            startSleighLoop();
+          }
         }
+
         function shower(power=0.65) {
           if (!timerExposed()) return;
           const now=performance.now(); if(now-lastShower<140) return; lastShower=now;
@@ -22319,10 +22700,10 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
             },950);
           }
         }
-        focusScene.addEventListener('pointerdown',crystalTap,{passive:true});
-        focusScene.addEventListener('pointermove',crystalDrag,{passive:true});
-        focusScene.addEventListener('pointerup',endCrystalDrag,{passive:true});
-        focusScene.addEventListener('pointercancel',endCrystalDrag,{passive:true});
+        focusScene.addEventListener('pointerdown',sleighPointerDown,{passive:true});
+        focusScene.addEventListener('pointermove',sleighPointerMove,{passive:true});
+        focusScene.addEventListener('pointerup',sleighPointerUp,{passive:true});
+        focusScene.addEventListener('pointercancel',sleighPointerUp,{passive:true});
         function ensureMotionPermission() {
           const dm=window.DeviceMotionEvent;
           if(permissionTried || reduced.matches || typeof dm?.requestPermission!=='function') return;
@@ -22331,8 +22712,11 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         }
         focusScene.addEventListener('click', ensureMotionPermission, {passive:true});
         function clearTimerWeather(){
-          for(const run of motionFX)run.cancel(); motionFX.clear();timerAir.replaceChildren();
-          clearTimeout(dustTimeout);dustTimeout=null;timerDragId=null;field.classList.remove('is-dusted');lastShower=lastCrystal=lastTrailAt=-Infinity;
+          stopSleighLoop();
+          for(const run of motionFX)run.cancel(); motionFX.clear();timerAir.replaceChildren(); sleighEl = null;
+          clearTimeout(dustTimeout);dustTimeout=null;timerDragId=null;hasDragged=false;field.classList.remove('is-dusted');
+          snowmanFriends.forEach(f => f.classList.remove('is-grazed'));
+          lastShower=lastCrystal=lastTrailAt=-Infinity;
         }
 
         // --- 1. Interactive Banner Christmas Bulbs ---
@@ -22399,17 +22783,21 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         }
 
         const bulbs = Array.from(document.querySelectorAll('#main-live-banner .christmas-lights i'));
-        function triggerBulb(bulb, idx, dir, fromClick, silent = false) {
+        function triggerBulb(bulb, idx, dir, fromClick, silent = false, toggleLight = false) {
           if (!homeExposed()) return;
           const now = performance.now();
           if (!fromClick && now - (lastBulbHit.get(bulb) || 0) < 220) return;
           lastBulbHit.set(bulb, now);
+          let isNowLit = bulb.classList.contains('is-lit');
+          if (toggleLight) {
+            isNowLit = bulb.classList.toggle('is-lit');
+          }
           bulb.style.setProperty('--swing-dir', String(dir));
           bulb.classList.remove('is-swing', 'is-swing-soft');
           void bulb.offsetWidth;
           bulb.classList.add('is-swing');
-          spawnBulbSparks(bulb);
-          if (!silent) playBulbChime(idx);
+          if (isNowLit || !toggleLight) spawnBulbSparks(bulb);
+          if (!silent) playBulbChime(toggleLight && !isNowLit ? Math.max(0, idx - 2) : idx);
           // Subtle ripple sway on neighbor bulbs
           [-1, 1].forEach(offset => {
             const nb = bulbs[idx + offset];
@@ -22423,18 +22811,18 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
 
         window.__xmasTriggerBulb = (bulb, dir = 1) => {
           const idx = bulbs.indexOf(bulb);
-          if (idx >= 0) triggerBulb(bulb, idx, dir, true, true);
+          if (idx >= 0) triggerBulb(bulb, idx, dir, true, true, true);
         };
         bulbs.forEach((bulb, idx) => {
           bulb.addEventListener('pointerenter', e => {
             const dir = e.clientX >= lastPointerX ? 1 : -1;
             lastPointerX = e.clientX;
-            triggerBulb(bulb, idx, dir, false);
+            triggerBulb(bulb, idx, dir, false, false, false);
           });
           bulb.addEventListener('pointerdown', e => {
             e.stopPropagation();
             const dir = Math.random() < 0.5 ? 1 : -1;
-            triggerBulb(bulb, idx, dir, true);
+            triggerBulb(bulb, idx, dir, true, false, true);
           });
         });
 
@@ -23437,6 +23825,23 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         openUseReceivedGiftModal(btn.dataset.useReceivedGift);
       });
 
+      const BIRTHDAY_GIFT_DATE = '2026-12-12';
+      const BIRTHDAY_GIFT_NICK = '이정후';
+      const BIRTHDAY_GIFT_LP = 50;
+      const BIRTHDAY_GIFT_REASON = `${BIRTHDAY_GIFT_NICK}님 생일 축하 선물 보너스 (${BIRTHDAY_GIFT_DATE})`;
+
+      function isBirthdayGiftTarget(targetUid, targetName) {
+        if (koreaDateKey() !== BIRTHDAY_GIFT_DATE) return false;
+        const targetMem = (shared.members || []).find(m => m.id === targetUid || m.uid === targetUid);
+        const nick = (targetMem?.name || targetName || '').trim();
+        return nick === BIRTHDAY_GIFT_NICK;
+      }
+
+      function hasClaimedBirthdayGiftBonus(myUid, myMemberId) {
+        if (giftsData.bags?.[myUid]?.birthdayGiftBonus?.[BIRTHDAY_GIFT_DATE]) return true;
+        return (shared.lpHistory?.[myMemberId] || []).some(h => h && h.reason === BIRTHDAY_GIFT_REASON);
+      }
+
       function openGiftSendModal(targetUid, targetName) {
         if (!targetUid || targetUid === getMySocialUid()) return;
         ensureStarterGifts();
@@ -23446,6 +23851,21 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
         selectedGiftId = available[0]?.id || null;
 
         document.getElementById('gift-send-title').textContent = `🎁 ${pendingGiftTarget.name}님에게 선물 보내기`;
+        const bdayNoteEl = document.getElementById('gift-send-bday-note');
+        if (bdayNoteEl) {
+          const myUid = getMySocialUid();
+          const myMem = getMySocialMember();
+          if (isBirthdayGiftTarget(targetUid, pendingGiftTarget.name)) {
+            const claimed = hasClaimedBirthdayGiftBonus(myUid, myMem.id);
+            bdayNoteEl.textContent = claimed
+              ? `오늘 ${BIRTHDAY_GIFT_NICK}님 생일 보너스 +${BIRTHDAY_GIFT_LP} LP 수령 완료`
+              : `오늘 ${BIRTHDAY_GIFT_NICK}님 생일! 선물 보내면 +${BIRTHDAY_GIFT_LP} LP (1회)`;
+            bdayNoteEl.classList.remove('hidden');
+          } else {
+            bdayNoteEl.classList.add('hidden');
+            bdayNoteEl.textContent = '';
+          }
+        }
         document.getElementById('gift-send-note').value = '';
         const picker = document.getElementById('gift-send-picker');
         const submitBtn = document.getElementById('btn-gift-send-submit');
@@ -23547,9 +23967,29 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
             createdAt: now,
             opened: false
           });
+          let grantedBirthdayLp = false;
+          if (isBirthdayGiftTarget(targetSnap.uid, targetSnap.name) && !hasClaimedBirthdayGiftBonus(myUid, myMem.id)) {
+            const senderMember = (shared.members || []).find(m => m.id === myMem.id);
+            if (senderMember && senderMember.id !== targetSnap.uid && senderMember.uid !== targetSnap.uid) {
+              if (!giftsData.bags) giftsData.bags = {};
+              if (!giftsData.bags[myUid]) giftsData.bags[myUid] = bag;
+              if (!giftsData.bags[myUid].birthdayGiftBonus) giftsData.bags[myUid].birthdayGiftBonus = {};
+              giftsData.bags[myUid].birthdayGiftBonus[BIRTHDAY_GIFT_DATE] = now;
+              await giftWrite(`bags/${myUid}/birthdayGiftBonus/${BIRTHDAY_GIFT_DATE}`, now);
+              addMemberLp(senderMember.id, BIRTHDAY_GIFT_LP, BIRTHDAY_GIFT_REASON);
+              saveSharedData();
+              renderAll();
+              renderHeaderControls();
+              grantedBirthdayLp = true;
+            }
+          }
           closeSimpleModal('gift-send-modal');
           const g = GIFT_MAP[giftIdSnap];
-          showToast(`${targetSnap.name}님에게 [${giftIconOf(g)} ${g.name}${qty > 1 ? ` ×${qty}` : ''}] 선물을 보냈어요!`, 'success');
+          if (grantedBirthdayLp) {
+            showToast(`${targetSnap.name}님 생일 축하 선물 전달 완료! 보너스 +${BIRTHDAY_GIFT_LP} LP가 적립되었어요.`, 'success');
+          } else {
+            showToast(`${targetSnap.name}님에게 [${giftIconOf(g)} ${g.name}${qty > 1 ? ` ×${qty}` : ''}] 선물을 보냈어요!`, 'success');
+          }
         } finally {
           giftSendInFlight = false;
           if (submitBtn) submitBtn.disabled = false;
