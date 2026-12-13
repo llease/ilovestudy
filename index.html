@@ -3717,23 +3717,21 @@
         gap: 0.32rem;
       }
 
-      /* 3. Hero live banner: drop focus button to full width on 351px-368px Flip too */
+      /* 3. Hero live banner: keep clock + focus CTA side-by-side on 360px Flip just like standard Android */
       #main-live-banner > .space-y-1 {
         padding: 1rem 0.9rem;
       }
       #main-live-banner .study-hero-stat {
-        padding: 0.68rem 0.9rem;
+        padding: 0.68rem 0.85rem;
         gap: 0.2rem 0.5rem;
       }
       #main-live-banner #live-clock-text {
-        font-size: 1.42rem;
+        font-size: 1.38rem;
       }
       #main-live-banner #btn-open-focus {
-        grid-row: auto !important;
-        grid-column: 1 / -1 !important;
-        width: 100% !important;
-        margin-top: 0.38rem !important;
-        justify-content: center;
+        padding-inline: 0.82rem;
+        font-size: 0.78rem;
+        white-space: nowrap;
       }
       #live-period-title {
         font-size: 0.98rem;
@@ -6642,7 +6640,7 @@ body[data-dark="true"] #lounge-christmas-tree {
   #lt-music-pill .lt-pill-yt { padding: 3px 5.5px; font-size: 9.5px; }
   #lt-music-pill .lt-pill-edit { padding: 3px 6px; font-size: 9.5px; }
   #lt-global-music-bar { gap: 5px; padding: 4px 6px 4px 5px; }
-  #lt-global-music-bar[data-in-focus="true"] { left: 8px; max-width: calc(100vw - 124px); gap: 4px; padding: 4px 5px; }
+  #lt-global-music-bar[data-in-focus="true"] { left: 8px; max-width: calc(100vw - 138px); gap: 4px; padding: 4px 5px; }
   #lt-global-music-bar[data-in-focus="true"] .lt-gbar-play { width: 23px; height: 23px; font-size: 9.5px; }
   #lt-global-music-bar[data-in-focus="true"] .lt-gbar-list,
   #lt-global-music-bar[data-in-focus="true"] .lt-gbar-repeat,
@@ -6654,6 +6652,7 @@ body[data-dark="true"] #lounge-christmas-tree {
   #lt-music-battle-banner { top: 36px; font-size: 10px; padding: 4px 10px; }
   #lt-popover-backdrop { position: fixed; inset: 0; z-index: 9999; padding: 12px; }
   #lt-popover { width: min(332px, calc(100vw - 20px)); max-height: 84vh; padding: 13px 13px; }
+  #lt-popover.is-music-add { width: min(336px, calc(100vw - 20px)); padding: 15px 14px 14px; }
   #lt-popover .lt-song-results { max-height: 36vh; }
   #lt-popover .lt-pl-list { max-height: 40vh; }
 }
