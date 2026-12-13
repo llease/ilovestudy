@@ -11232,36 +11232,104 @@ body[data-dark="true"] #lounge-christmas-tree {
             window.__pendingLoungeWishes = val;
             if (typeof window.onLoungeWishesSync === 'function') window.onLoungeWishesSync(val);
           });
+          const readLoungeTracks = (cur) => {
+            if (!cur || typeof cur !== 'object') return [];
+            let list = [];
+            if (Array.isArray(cur.tracks)) list = cur.tracks;
+            else if (cur.tracks && typeof cur.tracks === 'object') list = Object.values(cur.tracks);
+            else if (cur.title) list = [cur];
+            return list.filter(t => t && typeof t === 'object' && String(t.title || '').trim());
+          };
+          const enrichTrackLinks = (newTrack) => {
+            const proxyBase = String(MUSIC_PROXY_URL || '').trim().replace(/\/+$/, '');
+            const seedUrl = newTrack && (newTrack.ytMusicUrl || newTrack.spotifyUrl);
+            if (!proxyBase || !seedUrl || !newTrack.id) return;
+            fetch(`${proxyBase}/links?url=${encodeURIComponent(seedUrl)}`)
+              .then(r => r.ok ? r.json() : null)
+              .then(data => {
+                if (!data || !dbRef || !cloudConnected) return;
+                const ref = dbRef.child('loungeMusic');
+                ref.transaction(cur => {
+                  const list = readLoungeTracks(cur);
+                  const idx = list.findIndex(t => t && t.id === newTrack.id);
+                  if (idx < 0) return undefined;
+                  const target = list[idx];
+                  const patch = {};
+                  if (data.ytMusicUrl && !target.ytMusicUrl) {
+                    patch.ytMusicUrl = safeSongUrl(data.ytMusicUrl);
+                    const extractedId = typeof extractYouTubeId === 'function' ? extractYouTubeId(patch.ytMusicUrl) : '';
+                    if (extractedId && !target.ytId) patch.ytId = extractedId;
+                  }
+                  if (data.spotifyUrl && !target.spotifyUrl) patch.spotifyUrl = safeSongUrl(data.spotifyUrl);
+                  if (data.appleUrl && !target.appleUrl) patch.appleUrl = safeSongUrl(data.appleUrl);
+                  if (!Object.keys(patch).length) return undefined;
+                  const nextTracks = list.slice();
+                  nextTracks[idx] = { ...target, ...patch };
+                  return {
+                    ...(cur && typeof cur === 'object' ? cur : {}),
+                    tracks: nextTracks
+                  };
+                }, undefined, false).catch(() => {});
+              }).catch(() => {});
+          };
           window.__loungeMusicBridge = {
+            addTrack: async (newTrack, maxLen = 50) => {
+              if (!dbRef || !cloudConnected) return { ok: false, reason: 'offline' };
+              if (!newTrack || !newTrack.title) return { ok: false, reason: 'invalid' };
+              try {
+                const limit = Math.max(1, Number(maxLen) || 50);
+                const key = `${String(newTrack.title || '').trim().toLowerCase()}|${String(newTrack.artist || '').trim().toLowerCase()}`;
+                const ytId = String(newTrack.ytId || '');
+                const result = await dbRef.child('loungeMusic').transaction(cur => {
+                  const list = readLoungeTracks(cur);
+                  const filtered = list.filter(t => {
+                    if (newTrack.id && t.id === newTrack.id) return false;
+                    if (ytId && t.ytId && t.ytId === ytId) return false;
+                    return `${String(t.title || '').trim().toLowerCase()}|${String(t.artist || '').trim().toLowerCase()}` !== key;
+                  });
+                  const prevUpdated = Number(cur && cur.updatedAt) || 0;
+                  return {
+                    tracks: [newTrack, ...filtered].slice(0, limit),
+                    updatedAt: Math.max(Date.now(), prevUpdated + 1),
+                    lastAddedBy: String(newTrack.addedByName || ''),
+                    lastAddedTitle: String(newTrack.title || ''),
+                    lastAddedId: String(newTrack.id || '')
+                  };
+                }, undefined, false);
+                if (!result?.committed) return { ok: false, reason: 'aborted' };
+                enrichTrackLinks(newTrack);
+                return { ok: true, value: result.snapshot?.val?.() || null };
+              } catch (err) {
+                return { ok: false, reason: 'error', error: err };
+              }
+            },
+            removeTrack: async (trackId, maxLen = 50) => {
+              if (!dbRef || !cloudConnected) return { ok: false, reason: 'offline' };
+              if (!trackId) return { ok: false, reason: 'invalid' };
+              try {
+                const limit = Math.max(1, Number(maxLen) || 50);
+                const result = await dbRef.child('loungeMusic').transaction(cur => {
+                  const list = readLoungeTracks(cur);
+                  const nextTracks = list.filter(t => t && t.id !== trackId).slice(0, limit);
+                  if (nextTracks.length === list.length) return undefined;
+                  const prevUpdated = Number(cur && cur.updatedAt) || 0;
+                  return {
+                    tracks: nextTracks,
+                    updatedAt: Math.max(Date.now(), prevUpdated + 1),
+                    lastAddedBy: nextTracks.length ? String((cur && cur.lastAddedBy) || '') : '',
+                    lastAddedTitle: nextTracks.length ? String((cur && cur.lastAddedTitle) || '') : '',
+                    lastAddedId: nextTracks.length ? String((cur && cur.lastAddedId) || '') : ''
+                  };
+                }, undefined, false);
+                return { ok: true, value: result?.snapshot?.val?.() || null };
+              } catch (err) {
+                return { ok: false, reason: 'error', error: err };
+              }
+            },
             savePlaylist: async (payload, newTrack) => {
               if (!dbRef || !cloudConnected) return false;
               await dbRef.child('loungeMusic').set(payload);
-              const proxyBase = String(MUSIC_PROXY_URL || '').trim().replace(/\/+$/, '');
-              const seedUrl = newTrack && (newTrack.ytMusicUrl || newTrack.spotifyUrl);
-              if (proxyBase && seedUrl && newTrack.id) {
-                fetch(`${proxyBase}/links?url=${encodeURIComponent(seedUrl)}`)
-                  .then(r => r.ok ? r.json() : null)
-                  .then(data => {
-                    if (!data || !dbRef || !cloudConnected) return;
-                    const latest = window.__pendingLoungeMusic;
-                    const list = latest && Array.isArray(latest.tracks) ? latest.tracks : null;
-                    if (!list) return;
-                    const idx = list.findIndex(t => t && t.id === newTrack.id);
-                    if (idx < 0) return;
-                    const target = list[idx];
-                    const patch = {};
-                    if (data.ytMusicUrl && !target.ytMusicUrl) {
-                      patch.ytMusicUrl = safeSongUrl(data.ytMusicUrl);
-                      const extractedId = typeof extractYouTubeId === 'function' ? extractYouTubeId(patch.ytMusicUrl) : '';
-                      if (extractedId && !target.ytId) patch.ytId = extractedId;
-                    }
-                    if (data.spotifyUrl && !target.spotifyUrl) patch.spotifyUrl = safeSongUrl(data.spotifyUrl);
-                    if (data.appleUrl && !target.appleUrl) patch.appleUrl = safeSongUrl(data.appleUrl);
-                    if (Object.keys(patch).length) {
-                      dbRef.child('loungeMusic/tracks/' + idx).update(patch).catch(() => {});
-                    }
-                  }).catch(() => {});
-              }
+              if (newTrack) enrichTrackLinks(newTrack);
               return true;
             },
             saveWish: async (baubleId, wishObj) => {
@@ -11357,7 +11425,7 @@ body[data-dark="true"] #lounge-christmas-tree {
                 dbLoadedOnce = allPrivateLoadedOnce = false;
                 detachPrivateDb();
                 if (typeof detachSocialRealtimeDb === 'function') detachSocialRealtimeDb();
-                if (dbRef) dbRef.off();
+                if (dbRef) { dbRef.child('loungeMusic').off(); dbRef.child('loungeWishes').off(); dbRef.off(); }
                 dbRef = null;
                 dbListenerAttached = false;
                 if (connectionRef) connectionRef.off();
@@ -30667,6 +30735,8 @@ body[data-dark="true"] #lounge-christmas-tree {
   let prewarmedYtId = '';
   let ytIframeLoaded = false;
   let lastMusicUpdatedAt = 0;
+  let hasInitialMusicHydrated = false;
+  const recentlyAddedTrackIds = new Set();
   let lastAutoAdvanceAt = 0;
   let battleBannerTimer = null;
   let searchTimer = null;
@@ -30711,7 +30781,7 @@ body[data-dark="true"] #lounge-christmas-tree {
       const id = window.__loungeMusicBridge.extractYouTubeId(s);
       if (id) return id;
     }
-    const m = s.match(/(?:[?&]v=|youtu\.be\/|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/);
+    const m = s.match(/(?:[?&]v=|youtu\.be\/|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);
     return m ? m[1] : '';
   }
 
@@ -30861,8 +30931,8 @@ body[data-dark="true"] #lounge-christmas-tree {
   }
 
   function renderWishBaubleGlows() {
-    treeEl?.querySelectorAll('.lt-bauble-spot[data-bauble]').forEach(btn => {
-      const id = btn.dataset.bauble;
+    root?.querySelectorAll('.lt-bauble-spot[data-bauble-id]').forEach(btn => {
+      const id = btn.dataset.baubleId;
       const entry = id ? wishesMap[id] : null;
       const has = Boolean(entry && typeof entry.text === 'string' && entry.text.trim());
       btn.classList.toggle('has-wish', has);
@@ -30991,7 +31061,8 @@ body[data-dark="true"] #lounge-christmas-tree {
       tracks: clean,
       updatedAt: Number(raw.updatedAt || clean[0]?.addedAt || 0),
       lastAddedBy: String(raw.lastAddedBy || clean[0]?.addedByName || ''),
-      lastAddedTitle: String(raw.lastAddedTitle || clean[0]?.title || '')
+      lastAddedTitle: String(raw.lastAddedTitle || clean[0]?.title || ''),
+      lastAddedId: String(raw.lastAddedId || clean[0]?.id || '')
     };
   }
 
@@ -31434,12 +31505,19 @@ body[data-dark="true"] #lounge-christmas-tree {
 
     const finishDrag = e => {
       if (!dragging || e.pointerId !== dragging.pointerId) return;
-      const { fromIdx, toIdx, handle } = dragging;
+      const { fromIdx, toIdx, draggedId, targetIds, handle } = dragging;
       try { handle.releasePointerCapture(e.pointerId); } catch (_) {}
       cleanup();
       if (fromIdx !== toIdx) {
         pendingPlaylistRender = false;
-        reorderPersonalPlaylist(fromIdx, toIdx);
+        const curFrom = draggedId ? playlist.findIndex(t => t.id === draggedId) : fromIdx;
+        const targetId = targetIds && targetIds[toIdx];
+        const curTo = targetId ? playlist.findIndex(t => t.id === targetId) : Math.min(toIdx, playlist.length - 1);
+        if (curFrom >= 0 && curTo >= 0 && curFrom !== curTo) {
+          reorderPersonalPlaylist(curFrom, curTo);
+        } else {
+          renderPlaylistModalBody();
+        }
       } else if (pendingPlaylistRender) {
         pendingPlaylistRender = false;
         renderPlaylistModalBody();
@@ -31471,6 +31549,8 @@ body[data-dark="true"] #lounge-christmas-tree {
         rects,
         fromIdx,
         toIdx: fromIdx,
+        draggedId: playlist[fromIdx]?.id || '',
+        targetIds: playlist.map(t => t.id),
         startY: e.clientY,
         startScroll: listEl.scrollTop,
         itemSpan
@@ -31598,20 +31678,25 @@ body[data-dark="true"] #lounge-christmas-tree {
     renderPlaylistModalBody();
   }
 
-  function applyIncomingPlaylist(rawData) {
+  function applyIncomingPlaylist(rawData, isRemote = false) {
     const prevTopId = sharedTracksOrder[0]?.id || playlist[0]?.id || '';
     const prevPlayingId = currentMusic?.id || '';
     const norm = normalizePlaylistData(rawData);
     const nextTracks = norm.tracks;
+    const topTrack = nextTracks[0] || null;
+    const isSelfEcho = Boolean(topTrack && recentlyAddedTrackIds.has(topTrack.id));
     const isFreshAddition = Boolean(
-      nextTracks.length &&
-      prevTopId &&
-      nextTracks[0].id !== prevTopId &&
-      norm.updatedAt > lastMusicUpdatedAt
+      isRemote &&
+      hasInitialMusicHydrated &&
+      topTrack &&
+      !isSelfEcho &&
+      topTrack.id !== prevTopId &&
+      (norm.updatedAt > lastMusicUpdatedAt || !prevTopId)
     );
 
     playlist = applyPersonalOrder(nextTracks);
-    if (norm.updatedAt) lastMusicUpdatedAt = norm.updatedAt;
+    if (norm.updatedAt) lastMusicUpdatedAt = Math.max(lastMusicUpdatedAt, norm.updatedAt);
+    hasInitialMusicHydrated = true;
     try { localStorage.setItem(STORAGE_MUSIC, JSON.stringify(norm)); } catch (_) {}
 
     if (!playlist.length) {
@@ -31654,22 +31739,29 @@ body[data-dark="true"] #lounge-christmas-tree {
 
     renderTodayMusicUI();
 
-    if (isFreshAddition) {
-      const who = norm.lastAddedBy || playlist[0].addedByName || '누군가';
-      showBattleBanner(`🎄 ${who}님이 '${playlist[0].title}'을(를) 플레이리스트 1번에 추가했어요!`);
+    if (isFreshAddition && topTrack) {
+      const who = norm.lastAddedBy || topTrack.addedByName || '누군가';
+      const title = norm.lastAddedTitle || topTrack.title;
+      showBattleBanner(`🎄 ${who}님이 '${title}'을(를) 플레이리스트 1번에 추가했어요!`);
     }
   }
   window.onLoungeMusicSync = applyIncomingPlaylist;
 
-  async function savePlaylistState(newTrack) {
+  function persistLocalPlaylistSnapshot(newTrack) {
     const payload = {
       tracks: (sharedTracksOrder.length ? sharedTracksOrder : playlist).slice(0, MAX_PLAYLIST),
-      updatedAt: Date.now(),
+      updatedAt: Math.max(Date.now(), lastMusicUpdatedAt + 1),
       lastAddedBy: newTrack?.addedByName || '',
-      lastAddedTitle: newTrack?.title || ''
+      lastAddedTitle: newTrack?.title || '',
+      lastAddedId: newTrack?.id || ''
     };
     lastMusicUpdatedAt = payload.updatedAt;
     try { localStorage.setItem(STORAGE_MUSIC, JSON.stringify(payload)); } catch (_) {}
+    return payload;
+  }
+
+  async function savePlaylistState(newTrack) {
+    const payload = persistLocalPlaylistSnapshot(newTrack);
     try {
       if (window.__loungeMusicBridge?.savePlaylist) {
         await window.__loungeMusicBridge.savePlaylist(payload, newTrack);
@@ -31685,7 +31777,7 @@ body[data-dark="true"] #lounge-christmas-tree {
     const ytId = String(track.ytId || parseYtId(track.ytMusicUrl) || '');
     const now = Date.now();
     const newTrack = {
-      id: `tr_${now}_${Math.random().toString(36).slice(2, 6)}`,
+      id: `tr_${now}_${Math.random().toString(36).slice(2, 8)}`,
       title: cleanTitle,
       artist: cleanArtist,
       artworkUrl: String(track.artworkUrl || ''),
@@ -31698,11 +31790,16 @@ body[data-dark="true"] #lounge-christmas-tree {
       addedByName: me.name || '나',
       addedAt: now
     };
+    recentlyAddedTrackIds.add(newTrack.id);
+    if (recentlyAddedTrackIds.size > 20) {
+      const oldest = recentlyAddedTrackIds.values().next().value;
+      if (oldest) recentlyAddedTrackIds.delete(oldest);
+    }
     const key = `${cleanTitle.toLowerCase()}|${cleanArtist.toLowerCase()}`;
     const baseList = sharedTracksOrder.length ? sharedTracksOrder : playlist;
     const filteredShared = baseList.filter(t => {
       if (ytId && t.ytId && t.ytId === ytId) return false;
-      return `${String(t.title || '').toLowerCase()}|${String(t.artist || '').toLowerCase()}` !== key;
+      return `${String(t.title || '').trim().toLowerCase()}|${String(t.artist || '').trim().toLowerCase()}` !== key;
     });
     const nextShared = [newTrack, ...filteredShared].slice(0, MAX_PLAYLIST);
     if (hasCustomOrder) {
@@ -31710,6 +31807,7 @@ body[data-dark="true"] #lounge-christmas-tree {
       persistPersonalOrder();
     }
     playlist = applyPersonalOrder(nextShared);
+    hasInitialMusicHydrated = true;
     if (!isMusicPlaying) {
       currentTrackIndex = 0;
       currentMusic = playlist[0];
@@ -31721,7 +31819,17 @@ body[data-dark="true"] #lounge-christmas-tree {
     }
     renderTodayMusicUI();
     showBattleBanner(`🎄 '${newTrack.title}'을(를) 플레이리스트 1번에 추가했어요!`);
-    await savePlaylistState(newTrack);
+    if (window.__loungeMusicBridge?.addTrack) {
+      persistLocalPlaylistSnapshot(newTrack);
+      const res = await window.__loungeMusicBridge.addTrack(newTrack, MAX_PLAYLIST);
+      if (res && res.ok && res.value) {
+        applyIncomingPlaylist(res.value, false);
+      } else if (res && !res.ok && res.reason !== 'offline') {
+        showBattleBanner('⚠️ 동기화가 지연돼 이 기기에만 임시 저장됐어요.');
+      }
+    } else {
+      await savePlaylistState(newTrack);
+    }
   }
 
   async function removeTrackFromPlaylist(trackId) {
@@ -31749,7 +31857,15 @@ body[data-dark="true"] #lounge-christmas-tree {
       }
       renderTodayMusicUI();
     }
-    await savePlaylistState(null);
+    if (window.__loungeMusicBridge?.removeTrack) {
+      persistLocalPlaylistSnapshot(null);
+      const res = await window.__loungeMusicBridge.removeTrack(trackId, MAX_PLAYLIST);
+      if (res && res.ok && res.value) {
+        applyIncomingPlaylist(res.value, false);
+      }
+    } else {
+      await savePlaylistState(null);
+    }
   }
 
   async function runSongSearch(query, resEl) {
@@ -31836,19 +31952,24 @@ body[data-dark="true"] #lounge-christmas-tree {
       searchTimer = setTimeout(() => runSongSearch(inp.value, resEl), 320);
     });
 
+    let submitted = false;
     resEl?.addEventListener('click', e => {
+      if (submitted) return;
       const btn = e.target.closest('[data-lt-pick]');
       if (!btn) return;
       const tr = searchResultsCache[Number(btn.dataset.ltPick)];
       if (!tr) return;
+      submitted = true;
       addTrackToPlaylist(tr);
       closePopover();
     });
 
     document.getElementById('lt-music-form')?.addEventListener('submit', ev => {
       ev.preventDefault();
+      if (submitted) return;
       const raw = (inp?.value || '').trim();
       if (!raw) return;
+      submitted = true;
       const directYt = parseYtId(raw);
       if (directYt) {
         addTrackToPlaylist({ title: '유튜브 음악', artist: '', ytId: directYt, ytMusicUrl: 'https://music.youtube.com/watch?v=' + directYt });
