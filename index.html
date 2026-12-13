@@ -5153,6 +5153,8 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
 
 
 
+
+
 <!-- LOUNGE_CHRISTMAS_TREE_STYLE_START -->
 <style id="lounge-christmas-tree-style">
 #lounge-christmas-tree-wrap {
@@ -5862,6 +5864,142 @@ body[data-dark="true"] #lounge-christmas-tree {
   place-items: center;
 }
 #lt-global-music-bar .lt-gbar-close:hover { background: rgba(255, 255, 255, 0.22); }
+#lt-global-music-bar .lt-gbar-next {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 232, 188, 0.14);
+  color: #fde68a;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+#lt-global-music-bar .lt-gbar-next[hidden] { display: none; }
+#lt-global-music-bar .lt-gbar-next:hover { background: rgba(255, 232, 188, 0.26); }
+
+/* Christmas Playlist Modal inside #lt-popover */
+#lt-popover .lt-pl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-right: 26px;
+}
+#lt-popover .lt-pl-add-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: rgba(251, 191, 36, 0.22);
+  color: #fde68a;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#lt-popover .lt-pl-add-btn:hover { background: rgba(251, 191, 36, 0.34); }
+#lt-popover .lt-pl-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+}
+#lt-popover .lt-pl-ctrl button {
+  border: 1px solid rgba(255, 232, 188, 0.2);
+  border-radius: 10px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff6e8;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+#lt-popover .lt-pl-ctrl button.is-primary {
+  flex: 1;
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(217, 119, 6, 0.32);
+  color: #fef3c7;
+}
+#lt-popover .lt-pl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: min(260px, 42vh);
+  overflow-y: auto;
+  margin-top: 10px;
+  padding-right: 2px;
+}
+#lt-popover .lt-pl-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 232, 188, 0.12);
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+#lt-popover .lt-pl-item:hover { background: rgba(255, 255, 255, 0.11); }
+#lt-popover .lt-pl-item.is-active {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.44);
+}
+#lt-popover .lt-pl-num {
+  width: 18px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(255, 232, 188, 0.68);
+  flex: none;
+}
+#lt-popover .lt-pl-item.is-active .lt-pl-num { color: #fde68a; }
+#lt-popover .lt-pl-del {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 240, 214, 0.7);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+#lt-popover .lt-pl-del:hover { background: rgba(239, 68, 68, 0.28); color: #fecaca; }
+#lt-popover .lt-pl-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 232, 188, 0.14);
+}
+#lt-popover .lt-pl-links .lt-svc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 236, 198, 0.16);
+  color: #fff6e8;
+}
+#lt-popover .lt-pl-links .lt-svc-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
 #lt-yt-player-wrap .lt-yt-bar {
   display: flex;
   align-items: center;
@@ -6945,13 +7083,13 @@ body[data-dark="true"] #lounge-christmas-tree {
               </div>
               <div id="lt-music-pill" data-playing="false">
                 <button type="button" class="lt-pill-play" id="lt-pill-play" aria-label="오늘의 음악 재생 또는 정지" title="재생 / 정지"><span>▶</span></button>
-                <button type="button" class="lt-pill-main" id="lt-pill-main" aria-expanded="false" title="음원 바로가기 열기">
+                <button type="button" class="lt-pill-main" id="lt-pill-main" aria-expanded="false" title="크리스마스 플레이리스트 열기">
                   <span class="lt-pill-eq" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="lt-pill-text" id="lt-pill-text">오늘의 음악을 골라보세요</span>
+                  <span class="lt-pill-text" id="lt-pill-text">크리스마스 플리에 곡 추가하기</span>
                   <span class="lt-pill-who" id="lt-pill-who"></span>
                 </button>
                 <button type="button" class="lt-pill-yt" id="lt-pill-yt" hidden aria-expanded="false" title="유튜브 화면 열기/축소 (광고 건너뛰기)">영상</button>
-                <button type="button" class="lt-pill-edit" id="lt-pill-edit" title="오늘의 음악 바꾸기">변경</button>
+                <button type="button" class="lt-pill-edit" id="lt-pill-edit" title="플레이리스트에 곡 추가">+ 추가</button>
               </div>
             </div>
 
@@ -6973,6 +7111,7 @@ body[data-dark="true"] #lounge-christmas-tree {
                 <span class="lt-gbar-eq" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="lt-gbar-text" id="lt-gbar-text">오늘의 음악</span>
               </div>
+              <button type="button" class="lt-gbar-next" id="lt-gbar-next" hidden aria-label="다음 곡" title="다음 곡">⏭</button>
               <button type="button" class="lt-gbar-yt" id="lt-gbar-yt" hidden aria-expanded="false">영상</button>
               <button type="button" class="lt-gbar-close" id="lt-gbar-close" aria-label="음악 끄고 바 닫기" title="음악 끄기">×</button>
             </div>
@@ -10230,26 +10369,33 @@ body[data-dark="true"] #lounge-christmas-tree {
             if (typeof window.onLoungeWishesSync === 'function') window.onLoungeWishesSync(val);
           });
           window.__loungeMusicBridge = {
-            saveMusic: async (trackObj) => {
+            savePlaylist: async (payload, newTrack) => {
               if (!dbRef || !cloudConnected) return false;
-              await dbRef.child('loungeMusic').set(trackObj);
+              await dbRef.child('loungeMusic').set(payload);
               const proxyBase = String(MUSIC_PROXY_URL || '').trim().replace(/\/+$/, '');
-              const seedUrl = trackObj.ytMusicUrl || trackObj.spotifyUrl;
-              if (proxyBase && seedUrl) {
+              const seedUrl = newTrack && (newTrack.ytMusicUrl || newTrack.spotifyUrl);
+              if (proxyBase && seedUrl && newTrack.id) {
                 fetch(`${proxyBase}/links?url=${encodeURIComponent(seedUrl)}`)
                   .then(r => r.ok ? r.json() : null)
                   .then(data => {
                     if (!data || !dbRef || !cloudConnected) return;
-                    if (window.__pendingLoungeMusic && Number(window.__pendingLoungeMusic.updatedAt) !== Number(trackObj.updatedAt)) return;
+                    const latest = window.__pendingLoungeMusic;
+                    const list = latest && Array.isArray(latest.tracks) ? latest.tracks : null;
+                    if (!list) return;
+                    const idx = list.findIndex(t => t && t.id === newTrack.id);
+                    if (idx < 0) return;
+                    const target = list[idx];
                     const patch = {};
-                    if (data.ytMusicUrl && !trackObj.ytMusicUrl) {
+                    if (data.ytMusicUrl && !target.ytMusicUrl) {
                       patch.ytMusicUrl = safeSongUrl(data.ytMusicUrl);
                       const extractedId = typeof extractYouTubeId === 'function' ? extractYouTubeId(patch.ytMusicUrl) : '';
-                      if (extractedId && !trackObj.ytId) patch.ytId = extractedId;
+                      if (extractedId && !target.ytId) patch.ytId = extractedId;
                     }
-                    if (data.spotifyUrl && !trackObj.spotifyUrl) patch.spotifyUrl = safeSongUrl(data.spotifyUrl);
-                    if (data.appleUrl && !trackObj.appleUrl) patch.appleUrl = safeSongUrl(data.appleUrl);
-                    if (Object.keys(patch).length) dbRef.child('loungeMusic').update(patch).catch(() => {});
+                    if (data.spotifyUrl && !target.spotifyUrl) patch.spotifyUrl = safeSongUrl(data.spotifyUrl);
+                    if (data.appleUrl && !target.appleUrl) patch.appleUrl = safeSongUrl(data.appleUrl);
+                    if (Object.keys(patch).length) {
+                      dbRef.child('loungeMusic/tracks/' + idx).update(patch).catch(() => {});
+                    }
                   }).catch(() => {});
               }
               return true;
@@ -10307,24 +10453,6 @@ body[data-dark="true"] #lounge-christmas-tree {
               const id = prefs?.currentUserId || '';
               const me = Array.isArray(shared?.members) ? shared.members.find(x => x && x.id === id) : null;
               return { id, name: me?.name || '나' };
-            },
-            notifySongStolen: (prevTrack, nextTrack) => {
-              try {
-                if (!prevTrack || !prevTrack.setById || !prevTrack.title || !nextTrack || !nextTrack.title) return;
-                if (prevTrack.setById === nextTrack.setById) return;
-                if (!shared || !Array.isArray(shared.members)) return;
-                if (!shared.members.some(m => m && m.id === prevTrack.setById)) return;
-                const prevLabel = prevTrack.artist ? `${prevTrack.title} - ${prevTrack.artist}` : prevTrack.title;
-                const nextLabel = nextTrack.artist ? `${nextTrack.title} - ${nextTrack.artist}` : nextTrack.title;
-                const thief = nextTrack.setByName || '누군가';
-                const msgKey = `lounge_music_stolen_${nextTrack.updatedAt || Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
-                addDirectMessage(
-                  prevTrack.setById,
-                  `🎵 라운지에 설정한 노래 '${prevLabel}'이(가) ${thief}님의 '${nextLabel}'(으)로 뺏겼습니다! 라운지에서 다시 되찾아보세요 🔥`,
-                  msgKey
-                );
-                saveSharedData();
-              } catch (_) {}
             }
           };
         }
@@ -29282,6 +29410,8 @@ body[data-dark="true"] #lounge-christmas-tree {
 
 
 
+
+
 <!-- LOUNGE_CHRISTMAS_TREE_SCRIPT_START -->
 <script>
 (function initLoungeChristmasTree() {
@@ -29324,17 +29454,23 @@ body[data-dark="true"] #lounge-christmas-tree {
   const gbarPlay = document.getElementById('lt-gbar-play');
   const gbarText = document.getElementById('lt-gbar-text');
   const gbarYt = document.getElementById('lt-gbar-yt');
+  const gbarNext = document.getElementById('lt-gbar-next');
   const gbarClose = document.getElementById('lt-gbar-close');
 
+  const MAX_PLAYLIST = 50;
   let wishesMap = {};
+  let playlist = [];
+  let currentTrackIndex = 0;
   let currentMusic = null;
   let isMusicPlaying = false;
   let isYtExpanded = false;
+  let isPlaylistModalOpen = false;
   let preloadedAudio = null;
   let preloadedAudioUrl = '';
   let prewarmedYtId = '';
   let ytIframeLoaded = false;
   let lastMusicUpdatedAt = 0;
+  let lastAutoAdvanceAt = 0;
   let battleBannerTimer = null;
   let searchTimer = null;
   let searchAbort = null;
@@ -29507,6 +29643,7 @@ body[data-dark="true"] #lounge-christmas-tree {
     popBackdrop.hidden = true;
     popEl.innerHTML = '';
     popEl.classList.remove('is-kraft');
+    isPlaylistModalOpen = false;
   }
 
   function openPopover(html, { kraft = false } = {}) {
@@ -29629,7 +29766,7 @@ body[data-dark="true"] #lounge-christmas-tree {
     }
   });
 
-  // 4. Minimal Floating Music Pill + Zero-Delay Prewarmed Playback
+  // 4. Shared Christmas Playlist + Continuous Auto-Advance Playback (YouTube + Audio)
   function showBattleBanner(msg) {
     if (!battleBanner || !msg) return;
     battleBanner.textContent = msg;
@@ -29638,8 +29775,49 @@ body[data-dark="true"] #lounge-christmas-tree {
     battleBannerTimer = setTimeout(() => battleBanner.classList.remove('show'), 3400);
   }
 
+  function isTrackPlayable(tr) {
+    if (!tr || !tr.title) return false;
+    return Boolean(tr.ytId || parseYtId(tr.ytMusicUrl) || tr.previewUrl);
+  }
+
   function hasCurrentYt() {
     return Boolean(currentMusic && (currentMusic.ytId || parseYtId(currentMusic.ytMusicUrl)));
+  }
+
+  function normalizePlaylistData(raw) {
+    if (!raw || typeof raw !== 'object') return { tracks: [], updatedAt: 0, lastAddedBy: '', lastAddedTitle: '' };
+    let list = [];
+    if (Array.isArray(raw.tracks)) {
+      list = raw.tracks;
+    } else if (raw.tracks && typeof raw.tracks === 'object') {
+      list = Object.values(raw.tracks);
+    } else if (raw.title) {
+      // Backward compatibility with legacy single-track loungeMusic
+      list = [raw];
+    }
+    const clean = list
+      .filter(t => t && typeof t === 'object' && String(t.title || '').trim())
+      .slice(0, MAX_PLAYLIST)
+      .map((t, idx) => ({
+        id: String(t.id || `tr_${t.addedAt || t.updatedAt || 0}_${idx}`),
+        title: String(t.title || '').trim().slice(0, 80),
+        artist: String(t.artist || '').trim().slice(0, 60),
+        artworkUrl: String(t.artworkUrl || ''),
+        previewUrl: String(t.previewUrl || ''),
+        spotifyUrl: String(t.spotifyUrl || ''),
+        ytMusicUrl: String(t.ytMusicUrl || ''),
+        appleUrl: String(t.appleUrl || ''),
+        ytId: String(t.ytId || parseYtId(t.ytMusicUrl) || ''),
+        addedById: String(t.addedById || t.setById || ''),
+        addedByName: String(t.addedByName || t.setByName || ''),
+        addedAt: Number(t.addedAt || t.updatedAt || 0)
+      }));
+    return {
+      tracks: clean,
+      updatedAt: Number(raw.updatedAt || clean[0]?.addedAt || 0),
+      lastAddedBy: String(raw.lastAddedBy || clean[0]?.addedByName || ''),
+      lastAddedTitle: String(raw.lastAddedTitle || clean[0]?.title || '')
+    };
   }
 
   function isFocusOverlayOpen() {
@@ -29663,14 +29841,18 @@ body[data-dark="true"] #lounge-christmas-tree {
     globalBar.dataset.inFocus = String(inFocus);
     globalBar.dataset.playing = String(isMusicPlaying);
     if (gbarText && currentMusic?.title) {
+      const idxBadge = playlist.length > 1 ? ` (${currentTrackIndex + 1}/${playlist.length})` : '';
       const artistPart = currentMusic.artist ? ` · ${currentMusic.artist}` : '';
-      gbarText.textContent = `${currentMusic.title}${artistPart}`;
+      gbarText.textContent = `${currentMusic.title}${artistPart}${idxBadge}`;
     }
     const icon = isMusicPlaying ? '■' : '▶';
     if (gbarPlay) {
       gbarPlay.innerHTML = currentMusic?.artworkUrl
         ? `<img src="${esc(currentMusic.artworkUrl)}" alt=""><span>${icon}</span>`
         : `<span>${icon}</span>`;
+    }
+    if (gbarNext) {
+      gbarNext.hidden = playlist.length < 2;
     }
     if (gbarYt) {
       const hasYt = hasCurrentYt();
@@ -29717,17 +29899,26 @@ body[data-dark="true"] #lounge-christmas-tree {
         : `<span>${icon}</span>`;
     }
     syncGlobalMusicBar();
+    if (isPlaylistModalOpen) renderPlaylistModalBody();
   }
 
-  function sendYtCommand(func) {
+  function sendYtCommand(func, args = []) {
     const iframe = ytHost?.querySelector('iframe');
     if (!iframe || !iframe.contentWindow) return false;
     try {
-      iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
+      iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
       return true;
     } catch (_) {
       return false;
     }
+  }
+
+  function subscribeYtEvents(iframe) {
+    if (!iframe || !iframe.contentWindow) return;
+    try {
+      iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*');
+      iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onStateChange'] }), '*');
+    } catch (_) {}
   }
 
   function mountYtIframe(ytId, title, autoplay) {
@@ -29736,18 +29927,45 @@ body[data-dark="true"] #lounge-christmas-tree {
     prewarmedYtId = ytId;
     ytHost.innerHTML = '';
     const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?${autoplay ? 'autoplay=1&' : ''}enablejsapi=1&rel=0&playsinline=1&modestbranding=1`;
-    iframe.title = String(title || '오늘의 음악');
+    const originParam = (typeof location !== 'undefined' && /^https?:/i.test(location.origin || ''))
+      ? `&origin=${encodeURIComponent(location.origin)}` : '';
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?${autoplay ? 'autoplay=1&' : ''}enablejsapi=1&rel=0&playsinline=1&modestbranding=1${originParam}`;
+    iframe.title = String(title || '크리스마스 플레이리스트');
     iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
     iframe.allowFullscreen = true;
     iframe.addEventListener('load', () => {
       if (ytHost.contains(iframe)) {
         ytIframeLoaded = true;
+        subscribeYtEvents(iframe);
+        setTimeout(() => { if (ytHost.contains(iframe)) subscribeYtEvents(iframe); }, 350);
         if (!isMusicPlaying && autoplay) sendYtCommand('pauseVideo');
       }
     });
     ytHost.appendChild(iframe);
   }
+
+  // Listen for YouTube embed track-end (playerState === 0) for seamless continuous playback
+  window.addEventListener('message', e => {
+    if (!isMusicPlaying || playlist.length === 0) return;
+    const activeFrame = ytHost?.querySelector('iframe');
+    if (!activeFrame || e.source !== activeFrame.contentWindow) return;
+    if (typeof e.origin !== 'string' || !e.origin) return;
+    try {
+      const host = new URL(e.origin).hostname;
+      if (!/(^|\.)youtube(?:-nocookie)?\.com$/i.test(host)) return;
+    } catch (_) { return; }
+    let data = e.data;
+    if (typeof data === 'string') {
+      try { data = JSON.parse(data); } catch (_) { return; }
+    }
+    if (!data || typeof data !== 'object') return;
+    const ended = (data.event === 'onStateChange' && data.info === 0) ||
+      (data.event === 'infoDelivery' && data.info && data.info.playerState === 0);
+    if (ended && Date.now() - lastAutoAdvanceAt > 1200) {
+      lastAutoAdvanceAt = Date.now();
+      playStep(1, { fromAutoEnd: true });
+    }
+  });
 
   function prewarmTrack(track) {
     if (!track) return;
@@ -29797,9 +30015,19 @@ body[data-dark="true"] #lounge-christmas-tree {
 
     if (track.previewUrl && !ytId) {
       try {
+        if (ytHost && ytHost.querySelector('iframe')) {
+          if (ytIframeLoaded) sendYtCommand('pauseVideo');
+          else { prewarmedYtId = ''; ytIframeLoaded = false; ytHost.innerHTML = ''; }
+        }
         if (!preloadedAudio || preloadedAudioUrl !== track.previewUrl) prewarmTrack(track);
-        preloadedAudio.onended = () => stopTodayMusic();
-        preloadedAudio.onerror = () => stopTodayMusic();
+        preloadedAudio.currentTime = 0;
+        preloadedAudio.onended = () => {
+          if (isMusicPlaying) playStep(1, { fromAutoEnd: true });
+        };
+        preloadedAudio.onerror = () => {
+          if (isMusicPlaying && playlist.length > 1) playStep(1, { fromAutoEnd: true });
+          else stopTodayMusic();
+        };
         isMusicPlaying = true;
         updatePlayVisual();
         const p = preloadedAudio.play();
@@ -29828,6 +30056,47 @@ body[data-dark="true"] #lounge-christmas-tree {
     window.open(links.ytMusic, '_blank', 'noopener');
   }
 
+  function playTrackAt(idx, { forceAutoplay = true } = {}) {
+    if (!playlist.length) {
+      openMusicModal();
+      return;
+    }
+    const safeIdx = ((idx % playlist.length) + playlist.length) % playlist.length;
+    currentTrackIndex = safeIdx;
+    currentMusic = playlist[safeIdx];
+    renderTodayMusicUI();
+    playTodayMusic(currentMusic, { forceAutoplay });
+  }
+
+  function playStep(delta, { fromAutoEnd = false } = {}) {
+    if (!playlist.length) return;
+    if (fromAutoEnd && playlist.length === 1) {
+      stopTodayMusic();
+      return;
+    }
+    const len = playlist.length;
+    if (fromAutoEnd) {
+      for (let step = 1; step <= len; step++) {
+        const candIdx = (currentTrackIndex + step) % len;
+        if (isTrackPlayable(playlist[candIdx])) {
+          playTrackAt(candIdx, { forceAutoplay: true });
+          return;
+        }
+      }
+      stopTodayMusic();
+      return;
+    }
+    const nextIdx = ((currentTrackIndex + delta) % len + len) % len;
+    if (isMusicPlaying) {
+      playTrackAt(nextIdx, { forceAutoplay: true });
+    } else {
+      currentTrackIndex = nextIdx;
+      currentMusic = playlist[nextIdx];
+      renderTodayMusicUI();
+      prewarmTrack(currentMusic);
+    }
+  }
+
   function toggleTodayMusic() {
     if (!currentMusic || !currentMusic.title) {
       openMusicModal();
@@ -29837,114 +30106,249 @@ body[data-dark="true"] #lounge-christmas-tree {
     else playTodayMusic(currentMusic);
   }
 
-  function renderTrayShortcuts() {
-    if (!trayLinks) return;
-    if (!currentMusic || !currentMusic.title) {
-      trayLinks.innerHTML = '';
-      return;
-    }
-    const links = getServiceLinks(currentMusic);
-    const items = [
-      { key: 'spotify', label: '스포티파이', url: links.spotify, color: '#1db954' },
-      { key: 'apple', label: '애플뮤직', url: links.apple, color: '#fa2d48' },
-      { key: 'ytMusic', label: '유튜브 뮤직', url: links.ytMusic, color: '#ff0000' },
-      { key: 'melon', label: '멜론', url: links.melon, color: '#00cd3c' }
-    ];
-    trayLinks.innerHTML = items.map(it =>
-      `<a class="lt-svc-link" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" data-lt-svc="${it.key}"><span class="lt-svc-dot" style="background:${it.color}"></span>${it.label}</a>`
-    ).join('');
-  }
-
-  trayLinks?.addEventListener('click', e => {
-    const a = e.target.closest('[data-lt-svc]');
-    if (!a || !currentMusic) return;
-    if (window.__loungeMusicBridge?.handleMusicAppLinkClick) {
-      window.__loungeMusicBridge.handleMusicAppLinkClick(e, a.dataset.ltSvc, currentMusic);
-    }
-  });
-
   function renderTodayMusicUI() {
     if (!pillText) return;
     if (!currentMusic || !currentMusic.title) {
-      pillText.textContent = '오늘의 음악을 골라보세요';
+      pillText.textContent = '크리스마스 플리에 곡 추가하기';
       if (pillWho) pillWho.textContent = '';
-      renderTrayShortcuts();
       updatePlayVisual();
       return;
     }
     const artistPart = currentMusic.artist ? ` · ${currentMusic.artist}` : '';
     pillText.textContent = `${currentMusic.title}${artistPart}`;
     if (pillWho) {
-      const cnt = Number(currentMusic.changeCount || 1);
-      const who = currentMusic.setByName ? `${currentMusic.setByName}` : '';
-      pillWho.textContent = who ? (cnt >= 2 ? `· ${who} 🔥${cnt}` : `· ${who}`) : '';
+      pillWho.textContent = playlist.length > 1
+        ? `· ${currentTrackIndex + 1}/${playlist.length}`
+        : (currentMusic.addedByName ? `· ${currentMusic.addedByName}` : '');
     }
-    renderTrayShortcuts();
     updatePlayVisual();
   }
 
-  function applyIncomingMusic(nextTrack) {
-    if (!nextTrack || typeof nextTrack !== 'object' || !nextTrack.title) {
-      currentMusic = null;
-      renderTodayMusicUI();
-      if (isMusicPlaying) stopTodayMusic();
+  function renderPlaylistModalBody() {
+    if (!isPlaylistModalOpen || !popEl) return;
+    const count = playlist.length;
+    const cur = currentMusic;
+    const linksHtml = cur && cur.title ? (() => {
+      const links = getServiceLinks(cur);
+      const items = [
+        { key: 'spotify', label: '스포티파이', url: links.spotify, color: '#1db954' },
+        { key: 'apple', label: '애플뮤직', url: links.apple, color: '#fa2d48' },
+        { key: 'ytMusic', label: '유튜브 뮤직', url: links.ytMusic, color: '#ff0000' },
+        { key: 'melon', label: '멜론', url: links.melon, color: '#00cd3c' }
+      ];
+      return `<div class="lt-pl-links" id="lt-pl-links">${items.map(it =>
+        `<a class="lt-svc-link" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" data-lt-svc="${it.key}"><span class="lt-svc-dot" style="background:${it.color}"></span>${it.label}</a>`
+      ).join('')}</div>`;
+    })() : '';
+
+    const listHtml = count ? playlist.map((tr, i) => {
+      const active = i === currentTrackIndex;
+      const badge = active && isMusicPlaying ? '▶' : String(i + 1);
+      const sub = [tr.artist, tr.addedByName ? `${tr.addedByName} 추가` : ''].filter(Boolean).join(' · ');
+      return `
+        <div class="lt-pl-item${active ? ' is-active' : ''}" data-pl-idx="${i}">
+          <span class="lt-pl-num">${badge}</span>
+          <div class="lt-song-thumb">${tr.artworkUrl ? `<img src="${esc(tr.artworkUrl)}" alt="" loading="lazy">` : '🎵'}</div>
+          <div style="min-width:0;flex:1">
+            <div class="lt-song-t">${esc(tr.title)}</div>
+            <div class="lt-song-a">${esc(sub || '크리스마스 라운지')}</div>
+          </div>
+          <button type="button" class="lt-pl-del" data-pl-del="${esc(tr.id)}" aria-label="곡 삭제" title="목록에서 삭제">×</button>
+        </div>
+      `;
+    }).join('') : '<div style="font-size:11.5px;opacity:.72;padding:12px 2px">아직 담긴 곡이 없어요. 첫 번째 크리스마스 곡을 추가해보세요!</div>';
+
+    const container = document.getElementById('lt-pl-body');
+    if (!container) return;
+    const prevScrollTop = document.getElementById('lt-pl-list')?.scrollTop || 0;
+    container.innerHTML = `
+      <div class="lt-pl-head">
+        <div style="font-size:13px;font-weight:800">🎄 크리스마스 플레이리스트 <span style="opacity:.7;font-size:11.5px">(${count}곡)</span></div>
+        <button type="button" class="lt-pl-add-btn" id="lt-pl-open-add">+ 곡 추가</button>
+      </div>
+      <div style="font-size:10.5px;opacity:.72;margin-top:3px">새로 추가한 곡이 1번으로 쌓이고, 곡이 끝나면 자동으로 다음 곡이 이어져요.</div>
+      ${count ? `
+        <div class="lt-pl-ctrl">
+          <button type="button" id="lt-pl-prev" aria-label="이전 곡">⏮ 이전</button>
+          <button type="button" class="is-primary" id="lt-pl-toggle">${isMusicPlaying ? '■ 일시정지' : '▶ 연속 재생'}</button>
+          <button type="button" id="lt-pl-next" aria-label="다음 곡">다음 ⏭</button>
+        </div>
+      ` : ''}
+      <div class="lt-pl-list" id="lt-pl-list">${listHtml}</div>
+      ${linksHtml}
+    `;
+
+    const newListEl = document.getElementById('lt-pl-list');
+    if (newListEl && prevScrollTop > 0) newListEl.scrollTop = prevScrollTop;
+    document.getElementById('lt-pl-open-add')?.addEventListener('click', () => openMusicModal());
+    document.getElementById('lt-pl-prev')?.addEventListener('click', () => playStep(-1));
+    document.getElementById('lt-pl-toggle')?.addEventListener('click', () => toggleTodayMusic());
+    document.getElementById('lt-pl-next')?.addEventListener('click', () => playStep(1));
+    document.getElementById('lt-pl-list')?.addEventListener('click', e => {
+      const delBtn = e.target.closest('[data-pl-del]');
+      if (delBtn) {
+        e.stopPropagation();
+        removeTrackFromPlaylist(delBtn.dataset.plDel);
+        return;
+      }
+      const row = e.target.closest('[data-pl-idx]');
+      if (!row) return;
+      playTrackAt(Number(row.dataset.plIdx), { forceAutoplay: true });
+    });
+    document.getElementById('lt-pl-links')?.addEventListener('click', e => {
+      const a = e.target.closest('[data-lt-svc]');
+      if (!a || !currentMusic) return;
+      if (window.__loungeMusicBridge?.handleMusicAppLinkClick) {
+        window.__loungeMusicBridge.handleMusicAppLinkClick(e, a.dataset.ltSvc, currentMusic);
+      }
+    });
+  }
+
+  function openPlaylistModal() {
+    if (!playlist.length) {
+      openMusicModal();
       return;
     }
-    const prev = currentMusic;
-    const nextAt = Number(nextTrack.updatedAt || 0);
-    const isFreshChange = prev && (
-      prev.title !== nextTrack.title ||
-      prev.artist !== nextTrack.artist ||
-      nextAt > lastMusicUpdatedAt
+    openPopover('<div id="lt-pl-body"></div>');
+    isPlaylistModalOpen = true;
+    renderPlaylistModalBody();
+  }
+
+  function applyIncomingPlaylist(rawData) {
+    const prevTopId = playlist[0]?.id || '';
+    const prevPlayingId = currentMusic?.id || '';
+    const norm = normalizePlaylistData(rawData);
+    const nextTracks = norm.tracks;
+    const isFreshAddition = Boolean(
+      nextTracks.length &&
+      prevTopId &&
+      nextTracks[0].id !== prevTopId &&
+      norm.updatedAt > lastMusicUpdatedAt
     );
-    currentMusic = nextTrack;
-    if (nextAt) lastMusicUpdatedAt = nextAt;
-    try { localStorage.setItem(STORAGE_MUSIC, JSON.stringify(nextTrack)); } catch (_) {}
+
+    playlist = nextTracks;
+    if (norm.updatedAt) lastMusicUpdatedAt = norm.updatedAt;
+    try { localStorage.setItem(STORAGE_MUSIC, JSON.stringify(norm)); } catch (_) {}
+
+    if (!playlist.length) {
+      currentTrackIndex = 0;
+      currentMusic = null;
+      prewarmedYtId = '';
+      ytIframeLoaded = false;
+      if (ytHost) ytHost.innerHTML = '';
+      if (isMusicPlaying) stopTodayMusic();
+      else {
+        setYtExpanded(false);
+        renderTodayMusicUI();
+      }
+      return;
+    }
+
+    if (isMusicPlaying && prevPlayingId) {
+      const stillIdx = playlist.findIndex(t => t.id === prevPlayingId);
+      if (stillIdx >= 0) {
+        currentTrackIndex = stillIdx;
+        currentMusic = playlist[stillIdx];
+      } else {
+        currentTrackIndex = Math.min(currentTrackIndex, playlist.length - 1);
+        currentMusic = playlist[currentTrackIndex];
+        playTodayMusic(currentMusic, { forceAutoplay: true });
+      }
+    } else {
+      currentTrackIndex = 0;
+      currentMusic = playlist[0];
+      prewarmTrack(currentMusic);
+    }
+
     renderTodayMusicUI();
 
-    if (isFreshChange) {
-      const who = nextTrack.setByName || '누군가';
-      if (prev.setByName && prev.setByName !== who) {
-        showBattleBanner(`⚡ ${who}님이 ${prev.setByName}님의 곡을 '${nextTrack.title}'(으)로 바꿨어요!`);
-      } else {
-        showBattleBanner(`🎵 ${who}님이 오늘의 음악을 '${nextTrack.title}'(으)로 바꿨어요!`);
-      }
-      if (isMusicPlaying) playTodayMusic(nextTrack, { forceAutoplay: true });
-      else prewarmTrack(nextTrack);
-    } else {
-      prewarmTrack(nextTrack);
+    if (isFreshAddition) {
+      const who = norm.lastAddedBy || playlist[0].addedByName || '누군가';
+      showBattleBanner(`🎄 ${who}님이 '${playlist[0].title}'을(를) 플레이리스트 1번에 추가했어요!`);
     }
   }
-  window.onLoungeMusicSync = applyIncomingMusic;
+  window.onLoungeMusicSync = applyIncomingPlaylist;
 
-  async function submitTodayMusic(track) {
+  async function savePlaylistState(newTrack) {
+    const payload = {
+      tracks: playlist.slice(0, MAX_PLAYLIST),
+      updatedAt: Date.now(),
+      lastAddedBy: newTrack?.addedByName || '',
+      lastAddedTitle: newTrack?.title || ''
+    };
+    lastMusicUpdatedAt = payload.updatedAt;
+    try { localStorage.setItem(STORAGE_MUSIC, JSON.stringify(payload)); } catch (_) {}
+    try {
+      if (window.__loungeMusicBridge?.savePlaylist) {
+        await window.__loungeMusicBridge.savePlaylist(payload, newTrack);
+      }
+    } catch (_) {}
+  }
+
+  async function addTrackToPlaylist(track) {
     const me = window.__loungeMusicBridge?.getCurrentUser?.() || window.__loungeCurrentUser || { id: '', name: '나' };
-    const prev = currentMusic;
-    const nextTrack = {
-      title: String(track.title || '').trim().slice(0, 80),
-      artist: String(track.artist || '').trim().slice(0, 60),
+    const cleanTitle = String(track.title || '').trim().slice(0, 80);
+    if (!cleanTitle) return;
+    const cleanArtist = String(track.artist || '').trim().slice(0, 60);
+    const ytId = String(track.ytId || parseYtId(track.ytMusicUrl) || '');
+    const now = Date.now();
+    const newTrack = {
+      id: `tr_${now}_${Math.random().toString(36).slice(2, 6)}`,
+      title: cleanTitle,
+      artist: cleanArtist,
       artworkUrl: String(track.artworkUrl || ''),
       previewUrl: String(track.previewUrl || ''),
       spotifyUrl: String(track.spotifyUrl || ''),
       ytMusicUrl: String(track.ytMusicUrl || ''),
       appleUrl: String(track.appleUrl || ''),
-      ytId: track.ytId || parseYtId(track.ytMusicUrl),
-      setById: me.id || '',
-      setByName: me.name || '나',
-      prevByName: prev?.setByName || '',
-      changeCount: Number(prev?.changeCount || 0) + 1,
-      updatedAt: Date.now()
+      ytId,
+      addedById: me.id || '',
+      addedByName: me.name || '나',
+      addedAt: now
     };
-    if (!nextTrack.title) return;
-    applyIncomingMusic(nextTrack);
-    try {
-      if (window.__loungeMusicBridge?.saveMusic) {
-        await window.__loungeMusicBridge.saveMusic(nextTrack);
+    const key = `${cleanTitle.toLowerCase()}|${cleanArtist.toLowerCase()}`;
+    const filtered = playlist.filter(t => {
+      if (ytId && t.ytId && t.ytId === ytId) return false;
+      return `${String(t.title || '').toLowerCase()}|${String(t.artist || '').toLowerCase()}` !== key;
+    });
+    playlist = [newTrack, ...filtered].slice(0, MAX_PLAYLIST);
+    if (!isMusicPlaying) {
+      currentTrackIndex = 0;
+      currentMusic = playlist[0];
+      prewarmTrack(currentMusic);
+    } else if (currentMusic) {
+      const idx = playlist.findIndex(t => t.id === currentMusic.id);
+      currentTrackIndex = idx >= 0 ? idx : 0;
+      currentMusic = playlist[currentTrackIndex];
+    }
+    renderTodayMusicUI();
+    showBattleBanner(`🎄 '${newTrack.title}'을(를) 플레이리스트 1번에 추가했어요!`);
+    await savePlaylistState(newTrack);
+  }
+
+  async function removeTrackFromPlaylist(trackId) {
+    const idx = playlist.findIndex(t => t.id === trackId);
+    if (idx < 0) return;
+    const wasCurrent = idx === currentTrackIndex;
+    playlist = playlist.filter(t => t.id !== trackId);
+    if (!playlist.length) {
+      currentTrackIndex = 0;
+      currentMusic = null;
+      stopTodayMusic();
+      renderTodayMusicUI();
+      if (isPlaylistModalOpen) closePopover();
+    } else {
+      if (wasCurrent) {
+        currentTrackIndex = Math.min(idx, playlist.length - 1);
+        currentMusic = playlist[currentTrackIndex];
+        if (isMusicPlaying) playTodayMusic(currentMusic, { forceAutoplay: true });
+        else prewarmTrack(currentMusic);
+      } else if (idx < currentTrackIndex) {
+        currentTrackIndex = Math.max(0, currentTrackIndex - 1);
       }
-      if (prev && prev.setById && prev.setById !== nextTrack.setById && window.__loungeMusicBridge?.notifySongStolen) {
-        window.__loungeMusicBridge.notifySongStolen(prev, nextTrack);
-      }
-    } catch (_) {}
+      renderTodayMusicUI();
+    }
+    await savePlaylistState(null);
   }
 
   async function runSongSearch(query, resEl) {
@@ -29959,7 +30363,7 @@ body[data-dark="true"] #lounge-christmas-tree {
     const directYt = parseYtId(q);
     if (directYt) {
       searchResultsCache = [];
-      resEl.innerHTML = '<div style="font-size:11px;opacity:.82;padding:6px 2px">유튜브 링크가 인식됐어요. [저장 (바로 반영)]을 누르면 바로 재생할 수 있어요.</div>';
+      resEl.innerHTML = '<div style="font-size:11px;opacity:.82;padding:6px 2px">유튜브 링크가 인식됐어요. [플레이리스트 1번에 추가]를 누르면 바로 담겨요.</div>';
       return;
     }
     if (searchAbort) { try { searchAbort.abort(); } catch (_) {} }
@@ -29993,7 +30397,7 @@ body[data-dark="true"] #lounge-christmas-tree {
 
     searchResultsCache = tracks;
     if (!tracks.length) {
-      resEl.innerHTML = '<div style="font-size:11px;opacity:.68;padding:6px 2px">검색 결과가 없어요. 제목·가수를 입력하고 [저장]을 눌러도 등록돼요.</div>';
+      resEl.innerHTML = '<div style="font-size:11px;opacity:.68;padding:6px 2px">검색 결과가 없어요. 제목·가수를 입력하고 [추가]를 눌러도 담겨요.</div>';
       return;
     }
     resEl.innerHTML = tracks.map((tr, idx) => `
@@ -30005,26 +30409,19 @@ body[data-dark="true"] #lounge-christmas-tree {
             <div class="lt-song-a">${esc(tr.artist)}</div>
           </div>
         </div>
-        <button type="button" class="lt-song-pick" data-lt-pick="${idx}">선택</button>
+        <button type="button" class="lt-song-pick" data-lt-pick="${idx}">추가</button>
       </div>
     `).join('');
   }
 
   function openMusicModal() {
-    const curHtml = currentMusic && currentMusic.title
-      ? `<div style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.07);margin-top:8px;font-size:11.5px;line-height:1.45">
-           <div style="opacity:.72;font-size:10.5px">마지막으로 바꾼 사람의 곡이 라운지에 바로 반영돼요</div>
-           <div style="font-weight:800;margin-top:2px">🎵 ${esc(currentMusic.title)}${currentMusic.artist ? ` — ${esc(currentMusic.artist)}` : ''}</div>
-           <div style="opacity:.78;font-size:11px;margin-top:2px">👑 ${esc(currentMusic.setByName || '라운지')}님 선곡</div>
-         </div>`
-      : `<div style="font-size:11px;opacity:.78;margin-top:4px">마지막으로 바꾼 사람의 곡이 라운지에 바로 반영돼요.</div>`;
-
+    isPlaylistModalOpen = false;
     openPopover(`
-      <div style="font-size:13px;font-weight:800">🎵 오늘의 음악 등록</div>
-      ${curHtml}
+      <div style="font-size:13px;font-weight:800">🎄 크리스마스 플레이리스트에 곡 추가</div>
+      <div style="font-size:11px;opacity:.76;margin-top:4px">추가한 곡은 목록 1번으로 올라가고, 현재 ${playlist.length}곡이 연속 재생돼요.</div>
       <form class="lt-wish-form" id="lt-music-form" style="margin-top:10px" autocomplete="off">
         <input type="text" class="lt-dark-input" id="lt-song-query" maxlength="240" placeholder="노래 · 가수 또는 유튜브 링크 입력" required>
-        <button type="submit" class="lt-music-submit">저장 (바로 반영)</button>
+        <button type="submit" class="lt-music-submit">플레이리스트 1번에 추가</button>
       </form>
       <div class="lt-song-results" id="lt-song-results"></div>
     `);
@@ -30043,7 +30440,7 @@ body[data-dark="true"] #lounge-christmas-tree {
       if (!btn) return;
       const tr = searchResultsCache[Number(btn.dataset.ltPick)];
       if (!tr) return;
-      submitTodayMusic(tr);
+      addTrackToPlaylist(tr);
       closePopover();
     });
 
@@ -30053,24 +30450,24 @@ body[data-dark="true"] #lounge-christmas-tree {
       if (!raw) return;
       const directYt = parseYtId(raw);
       if (directYt) {
-        submitTodayMusic({ title: '유튜브 음악', artist: '', ytId: directYt, ytMusicUrl: 'https://music.youtube.com/watch?v=' + directYt });
+        addTrackToPlaylist({ title: '유튜브 음악', artist: '', ytId: directYt, ytMusicUrl: 'https://music.youtube.com/watch?v=' + directYt });
         closePopover();
         return;
       }
       const parts = raw.split(/\s+-\s+/);
       const title = parts[0].trim();
       const artist = parts.length > 1 ? parts.slice(1).join(' - ').trim() : '';
-      submitTodayMusic({ title, artist });
+      addTrackToPlaylist({ title, artist });
       closePopover();
     });
   }
 
   try {
     if (window.__pendingLoungeMusic) {
-      applyIncomingMusic(window.__pendingLoungeMusic);
+      applyIncomingPlaylist(window.__pendingLoungeMusic);
     } else {
       const savedMusic = localStorage.getItem(STORAGE_MUSIC);
-      if (savedMusic) applyIncomingMusic(JSON.parse(savedMusic));
+      if (savedMusic) applyIncomingPlaylist(JSON.parse(savedMusic));
       else renderTodayMusicUI();
     }
   } catch (_) {
@@ -30079,7 +30476,7 @@ body[data-dark="true"] #lounge-christmas-tree {
 
   window.addEventListener('storage', e => {
     if (e.key === STORAGE_MUSIC && e.newValue) {
-      try { applyIncomingMusic(JSON.parse(e.newValue)); } catch (_) {}
+      try { applyIncomingPlaylist(JSON.parse(e.newValue)); } catch (_) {}
     }
     if (e.key === STORAGE_WISHES && e.newValue) {
       try { syncWishes(JSON.parse(e.newValue)); } catch (_) {}
@@ -30100,14 +30497,12 @@ body[data-dark="true"] #lounge-christmas-tree {
   pillEdit?.addEventListener('click', e => { e.stopPropagation(); openMusicModal(); });
   pillMain?.addEventListener('click', e => {
     e.stopPropagation();
-    if (!currentMusic || !currentMusic.title) {
+    if (!playlist.length) {
       openMusicModal();
       return;
     }
-    const willOpen = musicTray.hidden;
-    if (willOpen && isYtExpanded) setYtExpanded(false);
-    musicTray.hidden = !willOpen;
-    pillMain.setAttribute('aria-expanded', String(willOpen));
+    if (isYtExpanded) setYtExpanded(false);
+    openPlaylistModal();
   });
 
   let snowmanTimer = null;
@@ -30127,6 +30522,7 @@ body[data-dark="true"] #lounge-christmas-tree {
   });
 
   gbarPlay?.addEventListener('click', e => { e.stopPropagation(); toggleTodayMusic(); });
+  gbarNext?.addEventListener('click', e => { e.stopPropagation(); playStep(1); });
   gbarYt?.addEventListener('click', e => {
     e.stopPropagation();
     if (!hasCurrentYt()) return;
