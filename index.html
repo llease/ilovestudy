@@ -5340,8 +5340,149 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
     body[data-christmas] #study-header .study-logo .winter-hat.is-hat-boop {
       animation: hat-boop 400ms cubic-bezier(0.22, 1.4, 0.36, 1);
     }
-    body[data-christmas] #study-header .study-logo .winter-hat.is-hat-flip {
-      animation: hat-flip 920ms cubic-bezier(0.22, 1.15, 0.36, 1);
+    body[data-christmas] #study-header .study-logo .winter-hat.is-hat-stolen {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    body[data-christmas] #study-header .study-logo .winter-hat.is-hat-return {
+      animation: hat-return-pop 420ms cubic-bezier(0.22, 1.45, 0.36, 1);
+    }
+    @keyframes hat-return-pop {
+      0% { transform: rotate(-28deg) translateY(-9px) scale(0.55); opacity: 0.3; }
+      60% { transform: rotate(-9deg) translateY(2px) scale(1.16, 0.88); opacity: 1; }
+      100% { transform: rotate(-15deg) translateY(0) scale(1); opacity: 1; }
+    }
+    #header-rudolph-heist {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 62;
+      overflow: hidden;
+    }
+    .hrh-runner {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 58px;
+      height: 46px;
+      will-change: transform;
+      filter: drop-shadow(0 4px 7px rgba(15, 23, 42, 0.24));
+    }
+    .hrh-runner svg,
+    .hrh-santa svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .hrh-runner .hrh-leg-b1 { transform-origin: 37px 35px; animation: hs-turbo-back 0.19s linear infinite; }
+    .hrh-runner .hrh-leg-b2 { transform-origin: 35px 35px; animation: hs-turbo-back 0.19s linear -0.095s infinite; }
+    .hrh-runner .hrh-leg-f1 { transform-origin: 58px 32px; animation: hs-turbo-front 0.19s linear -0.05s infinite; }
+    .hrh-runner .hrh-leg-f2 { transform-origin: 56px 32px; animation: hs-turbo-front 0.19s linear -0.14s infinite; }
+    .hrh-runner .hrh-rudolph-hat {
+      opacity: 0;
+      transform-origin: 10px -6px;
+      transform: translateY(-6px) scale(0.45);
+    }
+    .hrh-runner.has-hat .hrh-rudolph-hat {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation: hrh-hat-equip 340ms cubic-bezier(0.22, 1.45, 0.36, 1) forwards;
+    }
+    @keyframes hrh-hat-equip {
+      0% { opacity: 0.35; transform: translateY(-7px) rotate(-14deg) scale(0.65); }
+      60% { opacity: 1; transform: translateY(1.2px) rotate(5deg) scale(1.12, 0.9); }
+      100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+    }
+    body.is-hat-heist-active .header-sleigh {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      animation-play-state: paused !important;
+    }
+    .hrh-stolen-hat {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 24px;
+      height: 20px;
+      pointer-events: none !important;
+      will-change: transform;
+      filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.24));
+    }
+    .hrh-santa {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 52px;
+      height: 48px;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 4px 7px rgba(15, 23, 42, 0.22));
+    }
+    .hrh-santa .hrh-santa-arm {
+      transform-origin: 24px 24px;
+      transition: transform 240ms cubic-bezier(0.22, 1.3, 0.36, 1);
+    }
+    .hrh-santa.is-giving .hrh-santa-arm {
+      transform: rotate(-34deg);
+    }
+    .hrh-santa.is-waving .hrh-santa-arm {
+      animation: hrh-wave 0.32s ease-in-out infinite alternate;
+    }
+    @keyframes hrh-wave {
+      from { transform: rotate(-18deg); }
+      to { transform: rotate(22deg); }
+    }
+    .hrh-santa.is-bald .hrh-santa-hat {
+      display: none;
+    }
+    .hrh-santa .hrh-notice {
+      opacity: 0;
+      transform-origin: 36px 8px;
+      transform: scale(0.3);
+      transition: opacity 160ms ease, transform 240ms cubic-bezier(0.22, 1.5, 0.36, 1);
+    }
+    .hrh-santa.is-noticing .hrh-notice {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .hrh-santa .hrh-bald-shine {
+      opacity: 0;
+      transition: opacity 160ms ease;
+    }
+    .hrh-santa.is-bald .hrh-bald-shine {
+      opacity: 1;
+      animation: hrh-bald-glint 0.62s ease-in-out infinite alternate;
+    }
+    .hrh-santa .hrh-sweat {
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+    .hrh-santa.is-bald .hrh-sweat {
+      opacity: 0.92;
+      animation: hrh-sweat-drop 0.9s ease-in-out infinite;
+    }
+    @keyframes hrh-bald-glint {
+      0% { opacity: 0.6; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.14); }
+    }
+    @keyframes hrh-sweat-drop {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(2.2px); }
+    }
+    .hrh-puff {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffbeb 0%, #fde68a 60%, transparent 100%);
+      pointer-events: none;
+      animation: hrh-puff-pop 460ms ease-out forwards;
+    }
+    @keyframes hrh-puff-pop {
+      0% { opacity: 0.95; transform: translate(0, 0) scale(0.5); }
+      100% { opacity: 0; transform: translate(var(--px, 0px), var(--py, -16px)) scale(1.4); }
     }
     body[data-christmas] #study-header .study-logo .winter-hat[data-hat-style="gold"] path:first-child {
       fill: #eab308 !important;
@@ -5367,13 +5508,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       60% { transform: rotate(calc(-15deg + var(--hat-tilt, 10deg))) translateY(calc(-3px - var(--hat-hop, 3px))) scale(0.92, 1.16); }
       100% { transform: rotate(-15deg) translateY(0) scale(1, 1); }
     }
-    @keyframes hat-flip {
-      0% { transform: rotate(-15deg) translateY(0) scale(1); }
-      22% { transform: rotate(-30deg) translateY(3px) scale(1.16, 0.82); }
-      55% { transform: rotate(195deg) translateY(-5px) scale(1.12); }
-      82% { transform: rotate(352deg) translateY(-2px) scale(0.95, 1.08); }
-      100% { transform: rotate(345deg) translateY(0) scale(1); }
-    }
+    /* Rudolph heist replaces hat-flip */
     #study-header .study-brand h1.is-gold-sheen {
       background: linear-gradient(105deg, var(--ink, #0f172a) 34%, #d97706 46%, #fde047 50%, #f59e0b 54%, var(--ink, #0f172a) 66%);
       background-size: 260% 100%;
@@ -5422,7 +5557,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       #focus-cel-fx .cel-aurora,
       #focus-cel-fx .cel-meteor,
       body[data-christmas] #study-header .study-logo .winter-hat.is-hat-boop,
-      body[data-christmas] #study-header .study-logo .winter-hat.is-hat-flip,
+      body[data-christmas] #study-header .study-logo .winter-hat.is-hat-return,
       #header-hat-snow i { animation: none !important; }
     }
     /* Photorealistic receding winter snowfield ground */
@@ -31112,7 +31247,7 @@ body[data-dark="true"] #lounge-christmas-tree {
         function triggerHeaderSleighCrash(e) {
           if (!document.body.hasAttribute('data-christmas')) return;
           if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          if (sleighEl.classList.contains('is-crashed')) return;
+          if (sleighEl.classList.contains('is-crashed') || document.body.classList.contains('is-hat-heist-active')) return;
           if (e.target && e.target.closest('button, a, input, select, textarea, label, [role="button"], .dropdown, .study-logo')) return;
 
           const cs = window.getComputedStyle(sleighEl);
@@ -31218,8 +31353,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             clearTimeout(snowClearTimer);
             snowClearTimer = setTimeout(() => {
               if (snowLayer) snowLayer.innerHTML = '';
-              hatFeverBusy = false;
-            }, 3150);
+            }, 2600);
           }
 
           function boopHat(step) {
@@ -31232,6 +31366,277 @@ body[data-dark="true"] #lounge-christmas-tree {
             hatEl.classList.add('is-hat-boop');
           }
 
+          function spawnHeistPuffs(layer, cx, cy) {
+            for (let i = 0; i < 6; i++) {
+              const p = document.createElement('i');
+              p.className = 'hrh-puff';
+              const ang = (Math.PI * 2 * i) / 6 + (Math.random() - 0.5) * 0.4;
+              const dist = 14 + Math.random() * 14;
+              p.style.left = `${cx}px`;
+              p.style.top = `${cy}px`;
+              p.style.setProperty('--px', `${Math.round(Math.cos(ang) * dist)}px`);
+              p.style.setProperty('--py', `${Math.round(Math.sin(ang) * dist)}px`);
+              layer.appendChild(p);
+            }
+          }
+
+          function triggerRudolphHeist() {
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduced) {
+              boopHat(5);
+              setTimeout(() => { hatFeverBusy = false; }, 900);
+              return;
+            }
+            const hatRect = hatEl.getBoundingClientRect();
+            const logoRect = logoEl.getBoundingClientRect();
+            const hatFill = getComputedStyle(hatEl.querySelector('path:first-child') || hatEl).fill || '#c94249';
+
+            document.body.classList.add('is-hat-heist-active');
+
+            const layer = document.createElement('div');
+            layer.id = 'header-rudolph-heist';
+            layer.setAttribute('aria-hidden', 'true');
+
+            const runner = document.createElement('div');
+            runner.className = 'hrh-runner';
+            runner.innerHTML = `<svg viewBox="16 8 68 44" aria-hidden="true">
+              <g class="hrh-speed" stroke="#f5b95b" stroke-width="1.6" stroke-linecap="round" opacity="0">
+                <line x1="17" y1="26" x2="26" y2="26"/><line x1="19" y1="33" x2="29" y2="33"/>
+              </g>
+              <g fill="#825e42">
+                <g opacity=".72"><path class="hrh-leg-b2" d="M33.5 35L31.8 48h2.8L36.6 35z"/></g>
+                <g opacity=".72"><path class="hrh-leg-f2" d="M54.6 32L62.5 41.5l2.3-1.2L57.5 32z"/></g>
+                <path d="M29 29q-5.5-2-4.5-6 4 0 6.5 3z"/>
+                <ellipse cx="46" cy="31" rx="13.5" ry="6.2"/>
+                <path class="hrh-leg-b1" d="M35.5 35L33.4 48.5h2.9L38.7 35z"/>
+                <path class="hrh-leg-f1" d="M56.6 32L65.2 41l2.4-1.3L59.6 32z"/>
+                <g transform="translate(58 27)">
+                  <path fill="none" stroke="#997652" stroke-width="1.85" stroke-linecap="round" d="M7.6-5.8L4.8-13.2m1.6 3.7-3.8-1.1"/>
+                  <path d="M-3 3L5-5.5l4.8 1.8-2.6 8.5z"/>
+                  <ellipse cx="11.5" cy="-2.8" rx="6.8" ry="4.2"/>
+                  <circle cx="13.6" cy="-3.5" r="0.95" fill="#1e293b"/>
+                  <path fill="none" stroke="#997652" stroke-width="1.85" stroke-linecap="round" d="M12.2-6.2l2.3-6.6m-1.1 3.5 3.6-1.7"/>
+                  <g class="hrh-rudolph-hat">
+                    <path fill="${hatFill}" d="M5.4-5.7Q7.6-14.5 14.5-6.1L12.6-6.2Q8.2-11.2 2.4-9.8Q3.6-7.0 5.4-5.7Z"/>
+                    <path fill="${hatFill}" d="M5.4-5.9C6.8-13.4 13.0-12.5 14.8-5.9Z"/>
+                    <path fill="${hatFill}" d="M7.2-10.8Q3.8-12.4 1.6-9.2Q4.4-8.4 6.8-8.2Z"/>
+                    <circle cx="1.4" cy="-9.0" r="2.0" fill="#fff4df"/>
+                    <path stroke="#fff4df" stroke-width="2.5" stroke-linecap="round" fill="none" d="M5.2-5.8Q10.0-7.2 14.9-5.7"/>
+                  </g>
+                  <circle cx="18.2" cy="-2.2" r="4.2" fill="#ff4d45" opacity=".45"/>
+                  <circle cx="18.2" cy="-2.2" r="2.3" fill="#ff4d45"/>
+                </g>
+              </g>
+            </svg>`;
+            const rudSpeed = runner.querySelector('.hrh-speed');
+            layer.appendChild(runner);
+
+            const stolenHat = hatEl.cloneNode(true);
+            stolenHat.classList.remove('winter-hat', 'is-hat-boop', 'is-hat-stolen', 'is-hat-return');
+            stolenHat.classList.add('hrh-stolen-hat');
+            const stolenPath = stolenHat.querySelector('path:first-child');
+            if (stolenPath) stolenPath.style.fill = hatFill;
+            stolenHat.style.opacity = '0';
+            layer.appendChild(stolenHat);
+
+            const santa = document.createElement('div');
+            santa.className = 'hrh-santa';
+            santa.style.display = 'none';
+            santa.innerHTML = `<svg viewBox="0 0 52 48" aria-hidden="true">
+              <path fill="#d93848" d="M18 24q-7 2-12-2 4 6 11 5z"/>
+              <path fill="#ad3445" d="M16 40q0-14 9-17 9 3 9 17z"/>
+              <path stroke="#fff3dc" stroke-width="3" stroke-linecap="round" d="M16.5 39.5h17"/>
+              <g class="hrh-santa-arm"><path stroke="#ad3445" stroke-width="3.4" stroke-linecap="round" d="M26 26l10-6"/><circle cx="37" cy="19.5" r="2.2" fill="#fff3dc"/></g>
+              <circle cx="25" cy="17.5" r="6.8" fill="#f5dcbd"/>
+              <ellipse class="hrh-bald-shine" cx="23" cy="13.2" rx="2.8" ry="1.35" transform="rotate(-18 23 13.2)" fill="#ffffff"/>
+              <path class="hrh-bald-shine" fill="none" stroke="#fde047" stroke-width="1.35" stroke-linecap="round" d="M25 7.8v-2.8M29.6 9.2l1.8-2M20.4 9.2l-1.7-2"/>
+              <path class="hrh-sweat" d="M19.8 14.2q-1.5 2.4 0 3.4 1.5-1 0-3.4z" fill="#38bdf8"/>
+              <circle cx="28.3" cy="17.1" r="1.05" fill="#1e293b"/>
+              <circle cx="29.6" cy="19.1" r="1.25" fill="#f87171" opacity=".68"/>
+              <path fill="#fff3dc" d="M19.4 20.2q5.6 3.5 10.8-1.2-1.8 8.6-9.4 8.6z"/>
+              <g class="hrh-santa-hat">
+                <path fill="${hatFill}" d="M18 14.5q3-9.4 9.4-8.4 5.2 0.8 7.2 7.8l-4.2 1.2-3.5-3.2 1.4 3.4z"/>
+                <circle cx="34.6" cy="14" r="2.2" fill="#fff4df"/>
+                <path stroke="#fff4df" stroke-width="2.7" stroke-linecap="round" d="M17.8 14.5l12.4-1.1"/>
+              </g>
+              <g class="hrh-notice" fill="#f97316">
+                <rect x="36.2" y="2" width="2.6" height="7.5" rx="1.3"/>
+                <circle cx="37.5" cy="12" r="1.45"/>
+              </g>
+            </svg>`;
+            layer.appendChild(santa);
+            document.body.appendChild(layer);
+
+            // Always enter and exit completely off-screen at the right edge (no opacity fade!)
+            const farX = window.innerWidth + 72;
+            const grabX = Math.max(4, logoRect.left + logoRect.width * 0.14);
+            const baseY = Math.max(3, logoRect.top - 5);
+            const santaNoticeX = Math.min(farX - 80, logoRect.right + 52);
+            const santaGiveX = Math.max(6, logoRect.right + 4);
+            const santaY = Math.max(3, logoRect.top - 6);
+
+            // Scale travel durations gently for wider screens so speed feels natural edge-to-edge
+            const travelDist = Math.max(280, farX - grabX);
+            const distScale = Math.min(2.1, Math.max(1.0, travelDist / 410));
+            const t1 = 1.25 * distScale;       // Act 1A: Rudolph enters from right edge
+            const t2 = t1 + 0.68;              // Act 1B: Dip, snatch hat & equip onto Rudolph's head
+            const t3 = t2 + 1.55 * distScale;  // Act 1C: Rudolph runs off completely past right edge
+            const t4 = t3 + 0.70;              // Pause: Bare logo
+            const t5 = t4 + 1.45 * distScale;  // Act 2A: Santa strolls in from right edge
+            const t6 = t5 + 0.72;              // Act 2B: Santa freezes & notices ("!")
+            const t7 = t6 + 0.52;              // Act 2C: Santa glides closer to logo
+            const t8 = t7 + 0.82;              // Act 2D: Santa takes off own hat (bald!) & arcs onto logo
+            const t9 = t8 + 0.78;              // Act 2E: Hat lands, sparkles/sheen/snow, bald Santa waves & turns
+            const t10 = t9 + 1.65 * distScale; // Act 2F: Bald Santa strolls completely past right edge
+
+            const startAt = performance.now();
+            let snatched = false;
+            let hatEquipped = false;
+            let hatLifted = false;
+            let hatPlaced = false;
+
+            const easeOut = p => 1 - Math.pow(1 - p, 2.4);
+            const easeInOut = p => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+            function finishHeist() {
+              layer.remove();
+              hatEl.classList.remove('is-hat-stolen');
+              document.body.classList.remove('is-hat-heist-active');
+              hatFeverBusy = false;
+            }
+
+            function step(now) {
+              const t = (now - startAt) / 1000;
+              if (t < t1) {
+                // Act 1A: Rudolph trots in leisurely from completely off-screen right
+                const p = easeOut(t / t1);
+                const rx = farX + (grabX - farX) * p;
+                const ry = baseY - Math.sin(p * Math.PI) * 9 + Math.sin(t * 14) * 2;
+                runner.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) scaleX(-1) rotate(${(-4 + p * 6).toFixed(1)}deg)`;
+              } else if (t < t2) {
+                // Act 1B: Cheeky pause, dip, snatch hat, and pop it snugly onto Rudolph's head!
+                const p = (t - t1) / (t2 - t1);
+                if (!snatched && p >= 0.34) {
+                  snatched = true;
+                  hatEl.classList.add('is-hat-stolen');
+                  stolenHat.style.opacity = '1';
+                  spawnHeistPuffs(layer, hatRect.left + hatRect.width / 2, hatRect.top + hatRect.height / 2);
+                  if (typeof triggerHaptic === 'function') { try { triggerHaptic([14]); } catch (_) {} }
+                }
+                const hop = p < 0.32 ? Math.sin((p / 0.32) * Math.PI) * 3 : Math.sin(((p - 0.32) / 0.68) * Math.PI) * -7.5;
+                const face = p < 0.78 ? -1 : 1;
+                const tilt = p < 0.34 ? -8 * Math.sin((p / 0.34) * Math.PI) : hop * 1.05;
+                runner.style.transform = `translate3d(${grabX.toFixed(1)}px, ${(baseY + hop).toFixed(1)}px, 0) scaleX(${face}) rotate(${tilt.toFixed(1)}deg)`;
+                if (snatched && !hatEquipped) {
+                  const ap = Math.min(1, (p - 0.34) / 0.34);
+                  const headX = grabX + 4;
+                  const headY = baseY + hop + 1;
+                  const hx = hatRect.left + (headX - hatRect.left) * easeInOut(ap);
+                  const hy = hatRect.top + (headY - hatRect.top) * easeInOut(ap) - Math.sin(ap * Math.PI) * 11;
+                  stolenHat.style.transform = `translate3d(${hx.toFixed(1)}px, ${hy.toFixed(1)}px, 0) rotate(${(-15 + ap * 18).toFixed(1)}deg)`;
+                  if (ap >= 1) {
+                    hatEquipped = true;
+                    stolenHat.style.opacity = '0';
+                    runner.classList.add('has-hat');
+                  }
+                }
+              } else if (t < t3) {
+                // Act 1C: Rudolph runs off happily all the way past the right edge wearing the hat
+                if (!hatEquipped) {
+                  hatEquipped = true;
+                  stolenHat.style.opacity = '0';
+                  runner.classList.add('has-hat');
+                }
+                const p = Math.pow((t - t2) / (t3 - t2), 1.28);
+                if (rudSpeed) rudSpeed.style.opacity = '0.78';
+                const rx = grabX + (farX - grabX) * p;
+                const bob = Math.sin(t * 20) * 3 - Math.sin(p * Math.PI) * 8;
+                const ry = baseY + bob;
+                runner.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) scaleX(1) rotate(${(-5 + Math.sin(t * 18) * 3.2).toFixed(1)}deg)`;
+              } else if (t < t4) {
+                // Pause: Bare logo sits quietly after Rudolph is completely off-screen
+                runner.style.display = 'none';
+                stolenHat.style.opacity = '0';
+              } else if (t < t5) {
+                // Act 2A: Santa strolls casually from completely off-screen right (no fade)
+                santa.style.display = 'block';
+                const p = easeInOut((t - t4) / (t5 - t4));
+                const sx = farX + (santaNoticeX - farX) * p;
+                const sy = santaY + Math.sin(t * 10) * 2.4;
+                santa.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scaleX(-1) rotate(${(Math.sin(t * 10) * 2.2).toFixed(1)}deg)`;
+              } else if (t < t6) {
+                // Act 2B: Santa suddenly notices the logo is hatless! ("!")
+                const p = (t - t5) / (t6 - t5);
+                santa.classList.add('is-noticing');
+                const jolt = p < 0.35 ? Math.sin((p / 0.35) * Math.PI) * -6.5 : 0;
+                santa.style.transform = `translate3d(${santaNoticeX.toFixed(1)}px, ${(santaY + jolt).toFixed(1)}px, 0) scaleX(-1) rotate(${(p < 0.35 ? 6 : -3).toFixed(1)}deg)`;
+              } else if (t < t7) {
+                // Act 2C: Santa glides gently over to the logo
+                const p = easeInOut((t - t6) / (t7 - t6));
+                if (p > 0.3) santa.classList.remove('is-noticing');
+                const sx = santaNoticeX + (santaGiveX - santaNoticeX) * p;
+                const sy = santaY + Math.sin(p * Math.PI) * -3;
+                santa.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scaleX(-1) rotate(${(-3 + p * 2).toFixed(1)}deg)`;
+              } else if (t < t8) {
+                // Act 2D: Santa takes off his own hat (revealing shiny bald head!) and arcs it onto the logo
+                const p = (t - t7) / (t8 - t7);
+                if (!hatLifted && p >= 0.12) {
+                  hatLifted = true;
+                  santa.classList.add('is-bald', 'is-giving');
+                  stolenHat.style.opacity = '1';
+                }
+                const lean = Math.sin(p * Math.PI) * 5;
+                santa.style.transform = `translate3d(${santaGiveX.toFixed(1)}px, ${(santaY + lean * 0.4).toFixed(1)}px, 0) scaleX(-1) rotate(${(-lean).toFixed(1)}deg)`;
+                if (hatLifted) {
+                  const ap = easeInOut(Math.min(1, (p - 0.12) / 0.88));
+                  const hx0 = santaGiveX + 12;
+                  const hy0 = santaY + 2;
+                  const hx = hx0 + (hatRect.left - hx0) * ap;
+                  const hy = hy0 + (hatRect.top - hy0) * ap - Math.sin(ap * Math.PI) * 16;
+                  stolenHat.style.transform = `translate3d(${hx.toFixed(1)}px, ${hy.toFixed(1)}px, 0) rotate(${(12 - ap * 27).toFixed(1)}deg)`;
+                }
+              } else if (t < t9) {
+                // Act 2E: Hat settles onto logo, sparkles + gold sheen + snow, bald Santa waves & turns
+                const p = (t - t8) / (t9 - t8);
+                if (!hatPlaced) {
+                  hatPlaced = true;
+                  stolenHat.style.opacity = '0';
+                  santa.classList.remove('is-giving');
+                  santa.classList.add('is-waving');
+                  hatEl.classList.remove('is-hat-stolen');
+                  hatEl.classList.remove('is-hat-return');
+                  void hatEl.offsetWidth;
+                  hatEl.classList.add('is-hat-return');
+                  flipTimer = setTimeout(() => hatEl.classList.remove('is-hat-return'), 450);
+                  spawnHeistPuffs(layer, hatRect.left + hatRect.width / 2, hatRect.top + hatRect.height / 2);
+                  triggerHeaderSnowfall();
+                  if (brandH1) {
+                    clearTimeout(sheenTimer);
+                    brandH1.classList.remove('is-gold-sheen');
+                    void brandH1.offsetWidth;
+                    brandH1.classList.add('is-gold-sheen');
+                    sheenTimer = setTimeout(() => brandH1.classList.remove('is-gold-sheen'), 1300);
+                  }
+                  if (typeof triggerHaptic === 'function') { try { triggerHaptic([12, 22, 12]); } catch (_) {} }
+                }
+                const face = p < 0.45 ? -1 : 1;
+                const nod = Math.sin(p * Math.PI) * -2.5;
+                santa.style.transform = `translate3d(${santaGiveX.toFixed(1)}px, ${(santaY + nod).toFixed(1)}px, 0) scaleX(${face}) rotate(${(nod * 1.2).toFixed(1)}deg)`;
+              } else if (t < t10) {
+                // Act 2F: Bald Santa glides leisurely all the way past the right edge (no fade)
+                const p = easeInOut((t - t9) / (t10 - t9));
+                const sx = santaGiveX + (farX - santaGiveX) * p;
+                const sy = santaY + Math.sin(t * 11) * 2.5 - Math.sin(p * Math.PI) * 5;
+                santa.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scaleX(1) rotate(${(-2 + Math.sin(t * 11) * 2.8).toFixed(1)}deg)`;
+              } else {
+                finishHeist();
+                return;
+              }
+              requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+          }
+
           function feverHat() {
             if (hatFeverBusy) return;
             hatFeverBusy = true;
@@ -31239,19 +31644,8 @@ body[data-dark="true"] #lounge-christmas-tree {
             clearTimeout(resetTimer);
             clearTimeout(holdTimer);
             clearTimeout(flipTimer);
-            hatEl.classList.remove('is-hat-boop', 'is-hat-flip');
-            void hatEl.offsetWidth;
-            hatEl.classList.add('is-hat-flip');
-            flipTimer = setTimeout(() => hatEl.classList.remove('is-hat-flip'), 960);
-            triggerHeaderSnowfall();
-            if (brandH1) {
-              clearTimeout(sheenTimer);
-              brandH1.classList.remove('is-gold-sheen');
-              void brandH1.offsetWidth;
-              brandH1.classList.add('is-gold-sheen');
-              sheenTimer = setTimeout(() => brandH1.classList.remove('is-gold-sheen'), 1300);
-            }
-            if (typeof triggerHaptic === 'function') { try { triggerHaptic([14, 24, 14]); } catch (_) {} }
+            hatEl.classList.remove('is-hat-boop');
+            triggerRudolphHeist();
           }
 
           let holdStartX = 0, holdStartY = 0;
