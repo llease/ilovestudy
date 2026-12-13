@@ -5150,6 +5150,7 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
 
 
 
+
 <!-- LOUNGE_CHRISTMAS_TREE_STYLE_START -->
 <style id="lounge-christmas-tree-style">
 #lounge-christmas-tree-wrap {
@@ -5773,25 +5774,29 @@ body[data-dark="true"] #lounge-christmas-tree {
   display: block;
 }
 
-/* Floating popover inside tree stage */
+/* Viewport-anchored popover (portaled to body so mobile keyboard never scrolls page away) */
 #lt-popover-backdrop {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  background: rgba(10, 8, 7, 0.44);
-  backdrop-filter: blur(2.5px);
-  -webkit-backdrop-filter: blur(2.5px);
-  z-index: 20;
+  background: rgba(10, 8, 7, 0.5);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 14px;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
 }
 #lt-popover-backdrop[hidden] { display: none; }
 #lt-popover {
   position: relative;
-  width: min(336px, 100%);
-  max-height: 92%;
+  width: min(356px, 100%);
+  max-height: calc(100% - 8px);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   border-radius: 16px;
   padding: 15px 16px;
   background: rgba(24, 20, 18, 0.95);
@@ -5887,6 +5892,10 @@ body[data-dark="true"] #lounge-christmas-tree {
   color: #fff; font-size: 11px; font-weight: 800; cursor: pointer; flex: none;
 }
 
+@media (max-width: 768px) {
+  #lt-popover .lt-dark-input,
+  #lt-popover .lt-wish-input { font-size: 16px; }
+}
 @media (max-width: 520px) {
   #lounge-christmas-tree { border-radius: 16px; }
   #lounge-christmas-tree .lt-toolbar { top: 8px; right: 8px; }
@@ -29105,6 +29114,7 @@ body[data-dark="true"] #lounge-christmas-tree {
 
 
 
+
 <!-- LOUNGE_CHRISTMAS_TREE_SCRIPT_START -->
 <script>
 (function initLoungeChristmasTree() {
@@ -29156,7 +29166,14 @@ body[data-dark="true"] #lounge-christmas-tree {
   let battleBannerTimer = null;
   let searchTimer = null;
   let searchAbort = null;
+  let searchSeq = 0;
   let searchResultsCache = [];
+  let vvCleanup = null;
+  let savedScrollY = null;
+  let backdropPointerDown = false;
+  if (popBackdrop && popBackdrop.parentElement !== document.body) {
+    document.body.appendChild(popBackdrop);
+  }
 
   let lightIndex = 0;
   try {
@@ -29255,9 +29272,59 @@ body[data-dark="true"] #lounge-christmas-tree {
     pillMain?.setAttribute('aria-expanded', 'false');
   }
 
+  function bindPopoverViewport() {
+    if (vvCleanup) vvCleanup();
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    const sync = () => {
+      if (!popBackdrop || popBackdrop.hidden) return;
+      const vv = window.visualViewport;
+      if (vv) {
+        popBackdrop.style.top = `${Math.round(vv.offsetTop)}px`;
+        popBackdrop.style.left = `${Math.round(vv.offsetLeft)}px`;
+        popBackdrop.style.width = `${Math.round(vv.width)}px`;
+        popBackdrop.style.height = `${Math.round(vv.height)}px`;
+      } else {
+        popBackdrop.style.top = '0';
+        popBackdrop.style.left = '0';
+        popBackdrop.style.width = '100%';
+        popBackdrop.style.height = '100%';
+      }
+    };
+    sync();
+    const vv = window.visualViewport;
+    vv?.addEventListener('resize', sync);
+    vv?.addEventListener('scroll', sync);
+    window.addEventListener('resize', sync);
+    vvCleanup = () => {
+      vv?.removeEventListener('resize', sync);
+      vv?.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+      if (popBackdrop) {
+        popBackdrop.style.top = '';
+        popBackdrop.style.left = '';
+        popBackdrop.style.width = '';
+        popBackdrop.style.height = '';
+      }
+      vvCleanup = null;
+    };
+  }
+
+  function focusNoScroll(el) {
+    if (!el) return;
+    const y = typeof savedScrollY === 'number' ? savedScrollY : (window.scrollY || window.pageYOffset || 0);
+    try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (__) {} }
+    if (Math.abs((window.scrollY || window.pageYOffset || 0) - y) > 2) {
+      window.scrollTo(0, y);
+    }
+  }
+
   function closePopover() {
     if (!popBackdrop) return;
+    clearTimeout(searchTimer);
+    searchTimer = null;
+    searchSeq++;
     if (searchAbort) { try { searchAbort.abort(); } catch (_) {} searchAbort = null; }
+    if (vvCleanup) vvCleanup();
     popBackdrop.hidden = true;
     popEl.innerHTML = '';
     popEl.classList.remove('is-kraft');
@@ -29265,15 +29332,21 @@ body[data-dark="true"] #lounge-christmas-tree {
 
   function openPopover(html, { kraft = false } = {}) {
     if (!popBackdrop || !popEl) return;
+    if (popBackdrop.parentElement !== document.body) document.body.appendChild(popBackdrop);
     closeTray();
     popEl.classList.toggle('is-kraft', kraft);
     popEl.innerHTML = `<button type="button" class="lt-pop-close" aria-label="닫기">×</button>${html}`;
     popBackdrop.hidden = false;
+    bindPopoverViewport();
     popEl.querySelector('.lt-pop-close')?.addEventListener('click', closePopover);
   }
 
+  popBackdrop?.addEventListener('pointerdown', e => {
+    backdropPointerDown = (e.target === popBackdrop);
+  });
   popBackdrop?.addEventListener('click', e => {
-    if (e.target === popBackdrop) closePopover();
+    if (backdropPointerDown && e.target === popBackdrop) closePopover();
+    backdropPointerDown = false;
   });
   document.addEventListener('click', e => {
     if (musicTray && !musicTray.hidden && !e.target.closest('#lt-music-dock')) closeTray();
@@ -29366,7 +29439,7 @@ body[data-dark="true"] #lounge-christmas-tree {
         </form>
       `, { kraft: true });
       const inp = document.getElementById('lt-bauble-input');
-      setTimeout(() => inp?.focus(), 30);
+      focusNoScroll(inp);
       document.getElementById('lt-bauble-form')?.addEventListener('submit', ev => {
         ev.preventDefault();
         const val = (inp?.value || '').trim();
@@ -29524,6 +29597,10 @@ body[data-dark="true"] #lounge-christmas-tree {
       return;
     }
 
+    if (forceAutoplay) {
+      stopTodayMusic();
+      return;
+    }
     const links = getServiceLinks(track);
     window.open(links.ytMusic, '_blank', 'noopener');
   }
@@ -29645,10 +29722,18 @@ body[data-dark="true"] #lounge-christmas-tree {
   }
 
   async function runSongSearch(query, resEl) {
+    if (!resEl || !resEl.isConnected) return;
     const q = String(query || '').trim();
+    const mySeq = ++searchSeq;
     if (!q) {
       resEl.innerHTML = '';
       searchResultsCache = [];
+      return;
+    }
+    const directYt = parseYtId(q);
+    if (directYt) {
+      searchResultsCache = [];
+      resEl.innerHTML = '<div style="font-size:11px;opacity:.82;padding:6px 2px">유튜브 링크가 인식됐어요. [저장 (바로 반영)]을 누르면 바로 재생할 수 있어요.</div>';
       return;
     }
     if (searchAbort) { try { searchAbort.abort(); } catch (_) {} }
@@ -29678,6 +29763,7 @@ body[data-dark="true"] #lounge-christmas-tree {
     } catch (e) {
       if (e?.name === 'AbortError') return;
     }
+    if (mySeq !== searchSeq || !resEl.isConnected) return;
 
     searchResultsCache = tracks;
     if (!tracks.length) {
@@ -29711,7 +29797,7 @@ body[data-dark="true"] #lounge-christmas-tree {
       <div style="font-size:13px;font-weight:800">🎵 오늘의 음악 등록</div>
       ${curHtml}
       <form class="lt-wish-form" id="lt-music-form" style="margin-top:10px" autocomplete="off">
-        <input type="text" class="lt-dark-input" id="lt-song-query" maxlength="80" placeholder="노래 · 가수 정보 입력" required>
+        <input type="text" class="lt-dark-input" id="lt-song-query" maxlength="240" placeholder="노래 · 가수 또는 유튜브 링크 입력" required>
         <button type="submit" class="lt-music-submit">저장 (바로 반영)</button>
       </form>
       <div class="lt-song-results" id="lt-song-results"></div>
@@ -29719,7 +29805,7 @@ body[data-dark="true"] #lounge-christmas-tree {
 
     const inp = document.getElementById('lt-song-query');
     const resEl = document.getElementById('lt-song-results');
-    setTimeout(() => inp?.focus(), 30);
+    focusNoScroll(inp);
 
     inp?.addEventListener('input', () => {
       clearTimeout(searchTimer);
