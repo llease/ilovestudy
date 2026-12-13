@@ -4797,7 +4797,7 @@ body[data-christmas] #focus-overlay .focus-view-switch{background:color-mix(in s
 body[data-christmas] #focus-overlay .focus-view-switch{align-self:center;padding:.2rem .45rem}
 #focus-snowfield .bank{position:absolute;inset:auto 0 0;width:100%;height:calc(26px + (34svh - 26px) * var(--winter-growth,0));opacity:.84}
 #focus-snowfield .friend{position:absolute;display:block;aspect-ratio:730 / 1044;width:auto;max-width:none;overflow:visible;transform-origin:50% 100%;translate:-50% 0;will-change:height,transform}
-#focus-snowfield .friend-a{z-index:1;left:50%;bottom:calc(4px - 8svh * var(--g));height:calc(74px + (min(calc(var(--snow-u) * 1.38),98svh) - 74px) * var(--g));rotate:calc(-3.5deg * var(--sq));scale:calc(1 + .09 * var(--sq)) calc(1 - .04 * var(--sq));filter:drop-shadow(0 10px 22px rgba(15,35,58,.24))}
+#focus-snowfield .friend-a{z-index:1;left:50%;bottom:calc(clamp(112px, 16svh, 152px) * (1 - var(--g)) - 8svh * var(--g));height:calc(88px + (min(calc(var(--snow-u) * 1.38),98svh) - 88px) * var(--g));rotate:calc(-3.5deg * var(--sq));scale:calc(1 + .09 * var(--sq)) calc(1 - .04 * var(--sq));filter:drop-shadow(0 10px 22px rgba(15,35,58,.24))}
 #focus-snowfield .glass-sheen{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:calc(var(--sq,0) * .84);background:linear-gradient(126deg,transparent 6%,rgba(255,255,255,.32) 6.5%,rgba(255,255,255,.22) 14.5%,transparent 15.2%,transparent 19%,rgba(255,255,255,.17) 19.4%,rgba(255,255,255,.12) 22.8%,transparent 23.3%,transparent 49%,rgba(255,255,255,.24) 49.5%,rgba(255,255,255,.16) 57%,transparent 57.6%,transparent 62.5%,rgba(255,255,255,.12) 63%,rgba(255,255,255,.09) 65.5%,transparent 66%),radial-gradient(ellipse 52% 40% at 50% 48%,rgba(255,255,255,.14),transparent 72%);box-shadow:inset 16px 0 26px -12px rgba(24,48,72,.18),inset -16px 0 26px -12px rgba(24,48,72,.18),inset 0 0 38px rgba(255,255,255,.30);transition:opacity 320ms ease}
 body[data-dark="true"] #focus-snowfield .glass-sheen{opacity:calc(var(--sq,0) * .40);box-shadow:inset 14px 0 24px -10px rgba(0,0,0,.35),inset -14px 0 24px -10px rgba(0,0,0,.35),inset 0 0 30px rgba(186,230,253,.14)}
 #focus-snowfield .cap-dust{opacity:calc(.16 + .84 * var(--winter-growth,0))}
@@ -4806,7 +4806,7 @@ body[data-dark="true"] #focus-snowfield .glass-sheen{opacity:calc(var(--sq,0) * 
 #focus-winter-air svg{position:absolute;overflow:visible;color:#d9f5ff;filter:drop-shadow(0 0 1px #417295);pointer-events:none}
 #focus-winter-air .powder{position:absolute;top:-12px;border-radius:100%;background:#e9f7ff;box-shadow:inset -.6px -1px 1px #93bad0,0 0 1px #57819a;pointer-events:none}
 #focus-winter-air .crystal{color:#effbff;filter:drop-shadow(0 0 1px #39708e) drop-shadow(0 1px 2px #5595b977)}
-@media(max-height:530px){#focus-snowfield .friend-a{height:calc(58px + (min(calc(var(--snow-u) * 1.32),94svh) - 58px) * var(--g))}}
+@media(max-height:530px){#focus-snowfield .friend-a{bottom:calc(92px * (1 - var(--g)) - 8svh * var(--g));height:calc(70px + (min(calc(var(--snow-u) * 1.32),94svh) - 70px) * var(--g))}}
 @media(prefers-reduced-motion:reduce){#focus-snowfield.is-dusted .cap-dust,#focus-snowfield .friend.is-grazed,#focus-snowfield .friend-motion,#focus-snowfield .glass-sheen,#focus-winter-air .timer-sleigh *{animation:none!important}}
 #winter-dialog #winter-grade:empty,#winter-dialog .winter-face[hidden]{display:none!important}
 #winter-dialog #winter-grade:not(:empty){display:inline-block;margin:4px auto 6px}
@@ -5141,6 +5141,8 @@ body .medal-special,body[data-dark="true"] .medal-special{background:var(--medal
       }
     }
 </style>
+
+
 
 
 
@@ -5714,22 +5716,152 @@ body[data-dark="true"] #lounge-christmas-tree {
   z-index: -1;
 }
 #lt-yt-player-wrap[data-expanded="true"] {
-  position: absolute;
-  left: 10px;
+  position: fixed;
+  left: 50%;
   top: auto;
-  bottom: 54px;
-  width: min(304px, calc(100% - 20px));
+  bottom: max(68px, calc(env(safe-area-inset-bottom, 0px) + 64px));
+  transform: translateX(-50%);
+  width: min(328px, calc(100vw - 24px));
   height: auto;
   opacity: 1;
   pointer-events: auto;
-  z-index: 16;
+  z-index: 9998;
   border-radius: 14px;
-  background: rgba(18, 15, 13, 0.94);
+  background: rgba(18, 15, 13, 0.95);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 232, 188, 0.24);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.54);
+  border: 1px solid rgba(255, 232, 188, 0.26);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58);
 }
+#lt-yt-player-wrap[data-expanded="true"][data-in-focus="true"] {
+  bottom: auto;
+  top: max(62px, calc(env(safe-area-inset-top, 0px) + 58px));
+}
+
+/* Cross-tab / Focus-mode floating mini music bar (portaled to body) */
+#lt-global-music-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, calc(env(safe-area-inset-bottom, 0px) + 10px));
+  transform: translateX(-50%);
+  z-index: 9995;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(368px, calc(100vw - 20px));
+  padding: 6px 8px 6px 7px;
+  border-radius: 999px;
+  background: rgba(18, 14, 12, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 232, 188, 0.28);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.44);
+  color: #fff8ee;
+  font-family: inherit;
+}
+#lt-global-music-bar[hidden] { display: none !important; }
+#lt-global-music-bar[data-in-focus="true"] {
+  bottom: auto;
+  top: max(10px, calc(env(safe-area-inset-top, 0px) + 8px));
+  left: 12px;
+  transform: none;
+  max-width: min(320px, calc(100vw - 140px));
+}
+#lt-global-music-bar .lt-gbar-play {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 224, 150, 0.22);
+  color: #fde68a;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  flex: none;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+#lt-global-music-bar .lt-gbar-play img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+}
+#lt-global-music-bar .lt-gbar-play span {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+#lt-global-music-bar .lt-gbar-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#lt-global-music-bar .lt-gbar-eq {
+  display: none;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 10px;
+  flex: none;
+}
+#lt-global-music-bar[data-playing="true"] .lt-gbar-eq { display: inline-flex; }
+#lt-global-music-bar .lt-gbar-eq i {
+  width: 2px;
+  height: 100%;
+  border-radius: 99px;
+  background: #fde68a;
+  animation: lt-eq-bar 0.8s ease-in-out infinite alternate;
+}
+#lt-global-music-bar .lt-gbar-eq i:nth-child(2) { animation-delay: 0.22s; height: 65%; }
+#lt-global-music-bar .lt-gbar-eq i:nth-child(3) { animation-delay: 0.44s; height: 82%; }
+#lt-global-music-bar .lt-gbar-text {
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+#lt-global-music-bar .lt-gbar-yt {
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff6e6;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+}
+#lt-global-music-bar .lt-gbar-yt[hidden] { display: none; }
+#lt-global-music-bar .lt-gbar-yt[data-active="true"] {
+  background: rgba(251, 191, 36, 0.3);
+  color: #fde68a;
+}
+#lt-global-music-bar .lt-gbar-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 248, 238, 0.82);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+#lt-global-music-bar .lt-gbar-close:hover { background: rgba(255, 255, 255, 0.22); }
 #lt-yt-player-wrap .lt-yt-bar {
   display: flex;
   align-items: center;
@@ -5907,7 +6039,6 @@ body[data-dark="true"] #lounge-christmas-tree {
   #lt-music-pill .lt-pill-who { display: none; }
   #lt-music-pill .lt-pill-yt { padding: 3px 6px; font-size: 10px; }
   #lt-music-pill .lt-pill-edit { padding: 3px 7px; font-size: 10px; }
-  #lt-yt-player-wrap[data-expanded="true"] { left: 8px; bottom: 48px; width: min(296px, calc(100% - 16px)); }
 }
 
 /* Galaxy Z Flip Isolation Fix ONLY (<= 368px unfolded & Cover/Flex <= 420x460; excludes iPhones >= 375px & standard Androids) */
@@ -5922,7 +6053,8 @@ body[data-dark="true"] #lounge-christmas-tree {
   #lt-music-pill .lt-pill-text { font-size: 10px; }
   #lt-music-pill .lt-pill-yt { padding: 3px 5.5px; font-size: 9.5px; }
   #lt-music-pill .lt-pill-edit { padding: 3px 6px; font-size: 9.5px; }
-  #lt-yt-player-wrap[data-expanded="true"] { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(328px, calc(100vw - 24px)); z-index: 9998; }
+  #lt-global-music-bar { gap: 6px; padding: 5px 7px 5px 6px; }
+  #lt-global-music-bar .lt-gbar-text { font-size: 10.5px; }
   #lt-music-battle-banner { top: 36px; font-size: 10px; padding: 4px 10px; }
   /* Fixed full-viewport backdrop so music search & wish popovers never get crushed inside the compact 280px tree height */
   #lt-popover-backdrop { position: fixed; inset: 0; z-index: 9999; padding: 14px; }
@@ -6833,6 +6965,16 @@ body[data-dark="true"] #lounge-christmas-tree {
 
             <div id="lt-popover-backdrop" hidden>
               <div id="lt-popover" role="dialog" aria-modal="false" aria-label="트리 상세 정보"></div>
+            </div>
+
+            <div id="lt-global-music-bar" hidden data-playing="false" data-in-focus="false" role="region" aria-label="라운지 음악 미니 컨트롤">
+              <button type="button" class="lt-gbar-play" id="lt-gbar-play" aria-label="음악 재생 또는 정지"><span>▶</span></button>
+              <div class="lt-gbar-info">
+                <span class="lt-gbar-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="lt-gbar-text" id="lt-gbar-text">오늘의 음악</span>
+              </div>
+              <button type="button" class="lt-gbar-yt" id="lt-gbar-yt" hidden aria-expanded="false">영상</button>
+              <button type="button" class="lt-gbar-close" id="lt-gbar-close" aria-label="음악 끄고 바 닫기" title="음악 끄기">×</button>
             </div>
           </section>
         </div>
@@ -10160,7 +10302,30 @@ body[data-dark="true"] #lounge-christmas-tree {
             },
             buildMusicServiceLinks: (song) => typeof buildMusicServiceLinks === 'function' ? buildMusicServiceLinks(song) : null,
             handleMusicAppLinkClick: (ev, svc, song) => typeof handleMusicAppLinkClick === 'function' ? handleMusicAppLinkClick(ev, svc, song) : undefined,
-            extractYouTubeId: (url) => typeof extractYouTubeId === 'function' ? extractYouTubeId(url) : ''
+            extractYouTubeId: (url) => typeof extractYouTubeId === 'function' ? extractYouTubeId(url) : '',
+            getCurrentUser: () => {
+              const id = prefs?.currentUserId || '';
+              const me = Array.isArray(shared?.members) ? shared.members.find(x => x && x.id === id) : null;
+              return { id, name: me?.name || '나' };
+            },
+            notifySongStolen: (prevTrack, nextTrack) => {
+              try {
+                if (!prevTrack || !prevTrack.setById || !prevTrack.title || !nextTrack || !nextTrack.title) return;
+                if (prevTrack.setById === nextTrack.setById) return;
+                if (!shared || !Array.isArray(shared.members)) return;
+                if (!shared.members.some(m => m && m.id === prevTrack.setById)) return;
+                const prevLabel = prevTrack.artist ? `${prevTrack.title} - ${prevTrack.artist}` : prevTrack.title;
+                const nextLabel = nextTrack.artist ? `${nextTrack.title} - ${nextTrack.artist}` : nextTrack.title;
+                const thief = nextTrack.setByName || '누군가';
+                const msgKey = `lounge_music_stolen_${nextTrack.updatedAt || Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+                addDirectMessage(
+                  prevTrack.setById,
+                  `🎵 라운지에 설정한 노래 '${prevLabel}'이(가) ${thief}님의 '${nextLabel}'(으)로 뺏겼습니다! 라운지에서 다시 되찾아보세요 🔥`,
+                  msgKey
+                );
+                saveSharedData();
+              } catch (_) {}
+            }
           };
         }
         // LOUNGE_MUSIC_FB_END
@@ -29115,6 +29280,8 @@ body[data-dark="true"] #lounge-christmas-tree {
 
 
 
+
+
 <!-- LOUNGE_CHRISTMAS_TREE_SCRIPT_START -->
 <script>
 (function initLoungeChristmasTree() {
@@ -29153,6 +29320,11 @@ body[data-dark="true"] #lounge-christmas-tree {
   const ytWrap = document.getElementById('lt-yt-player-wrap');
   const ytHost = document.getElementById('lt-yt-frame');
   const ytCollapseBtn = document.getElementById('lt-yt-collapse');
+  const globalBar = document.getElementById('lt-global-music-bar');
+  const gbarPlay = document.getElementById('lt-gbar-play');
+  const gbarText = document.getElementById('lt-gbar-text');
+  const gbarYt = document.getElementById('lt-gbar-yt');
+  const gbarClose = document.getElementById('lt-gbar-close');
 
   let wishesMap = {};
   let currentMusic = null;
@@ -29171,8 +29343,15 @@ body[data-dark="true"] #lounge-christmas-tree {
   let vvCleanup = null;
   let savedScrollY = null;
   let backdropPointerDown = false;
+  let hasUsedMusicBar = false;
   if (popBackdrop && popBackdrop.parentElement !== document.body) {
     document.body.appendChild(popBackdrop);
+  }
+  if (ytWrap && ytWrap.parentElement !== document.body) {
+    document.body.appendChild(ytWrap);
+  }
+  if (globalBar && globalBar.parentElement !== document.body) {
+    document.body.appendChild(globalBar);
   }
 
   let lightIndex = 0;
@@ -29463,11 +29642,51 @@ body[data-dark="true"] #lounge-christmas-tree {
     return Boolean(currentMusic && (currentMusic.ytId || parseYtId(currentMusic.ytMusicUrl)));
   }
 
+  function isFocusOverlayOpen() {
+    const fo = document.getElementById('focus-overlay');
+    return Boolean(fo && !fo.classList.contains('hidden'));
+  }
+
+  function isTreeVisible() {
+    if (isFocusOverlayOpen()) return false;
+    if (!root || !root.isConnected) return false;
+    const r = root.getBoundingClientRect();
+    return r.width > 40 && r.height > 40;
+  }
+
+  function syncGlobalMusicBar() {
+    const inFocus = isFocusOverlayOpen();
+    if (ytWrap) ytWrap.dataset.inFocus = String(inFocus);
+    if (!globalBar) return;
+    const show = Boolean(hasUsedMusicBar && currentMusic && currentMusic.title && !isTreeVisible());
+    globalBar.hidden = !show;
+    globalBar.dataset.inFocus = String(inFocus);
+    globalBar.dataset.playing = String(isMusicPlaying);
+    if (gbarText && currentMusic?.title) {
+      const artistPart = currentMusic.artist ? ` · ${currentMusic.artist}` : '';
+      gbarText.textContent = `${currentMusic.title}${artistPart}`;
+    }
+    const icon = isMusicPlaying ? '■' : '▶';
+    if (gbarPlay) {
+      gbarPlay.innerHTML = currentMusic?.artworkUrl
+        ? `<img src="${esc(currentMusic.artworkUrl)}" alt=""><span>${icon}</span>`
+        : `<span>${icon}</span>`;
+    }
+    if (gbarYt) {
+      const hasYt = hasCurrentYt();
+      gbarYt.hidden = !hasYt;
+      gbarYt.dataset.active = String(isYtExpanded);
+      gbarYt.setAttribute('aria-expanded', String(isYtExpanded));
+      gbarYt.textContent = isYtExpanded ? '축소' : '영상';
+    }
+  }
+
   function setYtExpanded(next) {
     const canOpen = Boolean(next) && hasCurrentYt();
     isYtExpanded = canOpen;
     if (ytWrap) {
       ytWrap.dataset.expanded = String(canOpen);
+      ytWrap.dataset.inFocus = String(isFocusOverlayOpen());
       ytWrap.setAttribute('aria-hidden', String(!canOpen));
     }
     if (pillYt) {
@@ -29479,9 +29698,11 @@ body[data-dark="true"] #lounge-christmas-tree {
       musicTray.hidden = true;
       pillMain?.setAttribute('aria-expanded', 'false');
     }
+    syncGlobalMusicBar();
   }
 
   function updatePlayVisual() {
+    if (isMusicPlaying) hasUsedMusicBar = true;
     if (miniSnowman) miniSnowman.dataset.playing = String(isMusicPlaying);
     if (musicPill) musicPill.dataset.playing = String(isMusicPlaying);
     if (pillYt) {
@@ -29489,11 +29710,13 @@ body[data-dark="true"] #lounge-christmas-tree {
       pillYt.hidden = !hasYt;
       if (!hasYt && isYtExpanded) setYtExpanded(false);
     }
-    if (!pillPlay) return;
-    const icon = isMusicPlaying ? '■' : '▶';
-    pillPlay.innerHTML = currentMusic?.artworkUrl
-      ? `<img src="${esc(currentMusic.artworkUrl)}" alt=""><span>${icon}</span>`
-      : `<span>${icon}</span>`;
+    if (pillPlay) {
+      const icon = isMusicPlaying ? '■' : '▶';
+      pillPlay.innerHTML = currentMusic?.artworkUrl
+        ? `<img src="${esc(currentMusic.artworkUrl)}" alt=""><span>${icon}</span>`
+        : `<span>${icon}</span>`;
+    }
+    syncGlobalMusicBar();
   }
 
   function sendYtCommand(func) {
@@ -29695,7 +29918,7 @@ body[data-dark="true"] #lounge-christmas-tree {
   window.onLoungeMusicSync = applyIncomingMusic;
 
   async function submitTodayMusic(track) {
-    const me = window.__loungeCurrentUser || { id: '', name: '나' };
+    const me = window.__loungeMusicBridge?.getCurrentUser?.() || window.__loungeCurrentUser || { id: '', name: '나' };
     const prev = currentMusic;
     const nextTrack = {
       title: String(track.title || '').trim().slice(0, 80),
@@ -29717,6 +29940,9 @@ body[data-dark="true"] #lounge-christmas-tree {
     try {
       if (window.__loungeMusicBridge?.saveMusic) {
         await window.__loungeMusicBridge.saveMusic(nextTrack);
+      }
+      if (prev && prev.setById && prev.setById !== nextTrack.setById && window.__loungeMusicBridge?.notifySongStolen) {
+        window.__loungeMusicBridge.notifySongStolen(prev, nextTrack);
       }
     } catch (_) {}
   }
@@ -29899,6 +30125,32 @@ body[data-dark="true"] #lounge-christmas-tree {
     snowmanTimer = setTimeout(() => miniSnowman.classList.remove('is-bonked'), 1100);
     toggleTodayMusic();
   });
+
+  gbarPlay?.addEventListener('click', e => { e.stopPropagation(); toggleTodayMusic(); });
+  gbarYt?.addEventListener('click', e => {
+    e.stopPropagation();
+    if (!hasCurrentYt()) return;
+    if (!isMusicPlaying || (preloadedAudio && !preloadedAudio.paused)) playTodayMusic(currentMusic);
+    setYtExpanded(!isYtExpanded);
+  });
+  gbarClose?.addEventListener('click', e => {
+    e.stopPropagation();
+    hasUsedMusicBar = false;
+    stopTodayMusic();
+    syncGlobalMusicBar();
+  });
+
+  // Watch tab switches & focus-mode overlay to show/hide floating mini music bar immediately
+  const scheduleBarSync = () => requestAnimationFrame(syncGlobalMusicBar);
+  if (typeof MutationObserver !== 'undefined') {
+    const barObs = new MutationObserver(scheduleBarSync);
+    ['tab-members', 'members-sub-live', 'focus-overlay'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) barObs.observe(el, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+    });
+  }
+  window.addEventListener('resize', scheduleBarSync);
+  syncGlobalMusicBar();
 })();
 </script>
 <!-- LOUNGE_CHRISTMAS_TREE_SCRIPT_END -->
