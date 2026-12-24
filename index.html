@@ -4239,23 +4239,28 @@
       82%{transform:rotate(calc(2deg * var(--swing-dir, 1)))}
       100%{transform:rotate(0deg)}
     }
-    /* Organic bumpy localized-brush SVG snowdrifts (~60s slow accumulation, seated cleanly on outer top edge) */
+    /* The SVG baseline sits on the top edge. Only the drift and its snowballs are interactive. */
     .xmas-snow-host { position:relative; overflow:visible !important; }
+    #home-top-banners { position:relative; overflow:visible; }
+    body[data-christmas] #home-card-grid { row-gap:46px; }
+    body[data-christmas] #tab-dashboard > .ed-card,
+    body[data-christmas] #tab-dashboard > #home-card-grid { margin-top:46px; }
+    body[data-christmas] #winter-strip { overflow:visible; padding-top:24px; row-gap:36px; }
+    #winter-strip .snow-seat { display:inline-flex; position:relative; max-width:100%; }
+    #winter-strip .snow-seat:has(> button[hidden]) { display:none; }
     .xmas-snow-cap {
-      display:none; pointer-events:none; position:absolute;
-      top:-15px; left:12px; right:12px; height:18px; z-index:5;
-      overflow:visible;
+      --drift:20px; --sky:44px; --figure:42px;
+      display:none; pointer-events:none; position:absolute; overflow:visible;
+      top:calc(-1 * var(--drift)); height:var(--drift); left:10px; right:10px; z-index:5;
     }
     body[data-christmas] .xmas-snow-cap { display:block; }
     .xmas-snow-cap.is-btn-cap {
-      top:-12px; left:10px; right:10px; height:14px; z-index:6;
+      --drift:14px; --sky:33px; --figure:32px; z-index:6;
     }
-    #home-top-banners { position:relative; overflow:visible; }
-    #winter-strip { overflow:visible; padding-top:4px; }
-    #winter-strip button { position:relative; overflow:visible !important; }
     .xmas-snow-cap.is-banner-cap {
-      top:-15px; left:22px; right:22px; height:18px; z-index:8;
+      --drift:29px; --sky:66px; --figure:60px; left:16px; right:16px; z-index:8;
     }
+    .xmas-snow-cap > svg:first-child { height:122%; }
     .xmas-snow-cap svg {
       width:100%; height:100%; display:block; overflow:visible;
       filter:drop-shadow(0 1.2px 1.6px rgba(126,156,190,.35));
@@ -4271,20 +4276,23 @@
       margin-top:68px;
     }
     body[data-christmas] #home-top-banners > #main-live-banner { margin-top:0; }
-    .is-banner-cap .snow-yard {
-      position:absolute; left:0; right:0; bottom:3px; height:66px; pointer-events:none;
+    .xmas-snow-cap .snow-yard {
+      position:absolute; left:0; right:0; bottom:0; height:var(--sky); pointer-events:none;
       user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
     }
     .snow-yard .snow-bank, .snow-yard .snow-stack {
       position:absolute; bottom:0; pointer-events:auto; touch-action:none; cursor:grab;
       outline-offset:2px; border-radius:14px;
     }
-    .snow-yard .snow-bank { left:0; right:0; height:22px; }
+    .snow-yard .snow-bank {
+      left:0; right:0; height:max(20px,var(--drift)); touch-action:pan-y;
+    }
     .snow-yard .snow-stack {
       width:38px; margin-left:-19px; transform-origin:center bottom;
     }
     .snow-yard .snow-stack svg {
-      position:absolute; bottom:0; left:-5px; width:48px; height:60px;
+      position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+      width:calc(var(--figure) * .8); height:var(--figure);
       pointer-events:none; filter:drop-shadow(0 1px 1.8px #42679855);
     }
     .snow-yard .snow-stack[data-size="1"] .snow-middle,
@@ -4298,16 +4306,10 @@
     }
     @keyframes banner-flurry {
       15% { opacity:.85; }
-      60% { transform:translate(6px,36px); opacity:.68; }
-      100% { transform:translate(-2px,63px); opacity:0; }
+      60% { transform:translate(5px,calc(var(--sky) * .52)); opacity:.68; }
+      100% { transform:translate(-2px,calc(var(--sky) * .92)); opacity:0; }
     }
     @media (prefers-reduced-motion:reduce) { .snow-yard i { animation:none; } }
-    .xmas-snow-puff {
-      position:fixed; pointer-events:none; z-index:9999; border-radius:50%;
-      background:radial-gradient(circle at 35% 30%, #ffffff, #dcecff);
-      box-shadow:0 1px 2px rgba(120,152,185,.35);
-      will-change:transform, opacity;
-    }
     .xmas-fly-spark {
       position:absolute; pointer-events:none; z-index:4; border-radius:50%;
       background:radial-gradient(circle, #fffdf0 0%, #ffe699 55%, rgba(255,220,120,0) 100%);
@@ -8446,11 +8448,11 @@ body[data-dark="true"] #lounge-christmas-tree {
     </section>
 
     <div class="winter-strip" hidden id="winter-strip">
-      <button type="button" id="winter-countdown" aria-expanded="false" aria-controls="winter-teaser"></button>
+      <span class="snow-seat"><button type="button" id="winter-countdown" aria-expanded="false" aria-controls="winter-teaser"></button></span>
       <small id="winter-teaser" hidden>크리스마스에 무슨 선물을 받을까요?</small>
-      <button type="button" id="season-mail" hidden>선물 우편함 열기</button>
-      <button type="button" id="winter-resume" hidden>루돌프 출석 선물 받기</button>
-      <button type="button" id="season-replay" hidden>크리스마스 카드 보기</button>
+      <span class="snow-seat"><button type="button" id="season-mail" hidden>선물 우편함 열기</button></span>
+      <span class="snow-seat"><button type="button" id="winter-resume" hidden>루돌프 출석 선물 받기</button></span>
+      <span class="snow-seat"><button type="button" id="season-replay" hidden>크리스마스 카드 보기</button></span>
     </div>
     <section id="burning-event-bar" class="burning-event-bar hidden" aria-label="LP 2배 버닝 이벤트">
       <div class="burning-event-left">
@@ -25509,7 +25511,7 @@ body[data-dark="true"] #lounge-christmas-tree {
         requestAnimationFrame(tick);
       })();
 
-      // Interactive Christmas string lights (brush/tap to swing, sparkle & chime) + snow caps on cards & buttons that shed snowflakes on touch/click
+      // Interactive Christmas lights, focus weather and home snowman building.
       (function initChristmasTouchMagic() {
         const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -26743,79 +26745,44 @@ body[data-dark="true"] #lounge-christmas-tree {
           });
         });
 
-        // --- 2. Accumulated Snow Caps on Cards & Buttons + Falling Snow Puffs ---
-        const shedTimers = new WeakMap();
-
-        // Real 2D Newtonian physics engine for falling/shed snow particles (inertia + gravity + air drag + flutter!)
-        const activeParticles = [];
-        const MAX_PARTICLES = 140;
-
-        function spawnPhysicsSnow(x, y, initVx, initVy, count) {
-          if (reduced.matches) return;
-          for (let i = 0; i < count; i++) {
-            if (activeParticles.length >= MAX_PARTICLES) {
-              const oldest = activeParticles.shift();
-              oldest?.el?.remove();
-            }
-            const isClump = Math.random() < 0.38;
-            const size = isClump ? (3.8 + Math.random() * 2.8) : (2.0 + Math.random() * 1.8);
-            const el = document.createElement('span');
-            el.className = 'xmas-snow-puff';
-            el.style.width = size.toFixed(1) + 'px';
-            el.style.height = size.toFixed(1) + 'px';
-            el.style.left = '0px';
-            el.style.top = '0px';
-            el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-            homeAir.appendChild(el);
-
-            const spread = isClump ? 0.85 : 1.25;
-            const vx = initVx * (0.55 + Math.random() * 0.7) + (Math.random() - 0.5) * 95 * spread;
-            const vy = initVy * (0.45 + Math.random() * 0.65) - (25 + Math.random() * 65);
-            activeParticles.push({
-              el, x, y, vx, vy,
-              drag: isClump ? 1.35 : 2.85,
-              termVy: isClump ? 290 : 155,
-              gravity: isClump ? 740 : 520,
-              flutterAmp: isClump ? 12 : 34,
-              flutterFreq: 4.5 + Math.random() * 4.5,
-              phase: Math.random() * Math.PI * 2,
-              age: 0,
-              life: (isClump ? 0.72 : 1.05) + Math.random() * 0.45
-            });
-          }
-        }
-
-        function spawnSnowPuffs(host, clientX, clientY, count = 9, impulseVx = 0, impulseVy = 0) {
-          const rect = host.getBoundingClientRect();
-          const baseX = typeof clientX === 'number' ? clientX : rect.left + rect.width * 0.5;
-          const baseY = typeof clientY === 'number' ? clientY : rect.top + 2;
-          spawnPhysicsSnow(baseX, baseY, impulseVx, impulseVy, count);
-        }
-
+        // Home snow is collected only by interacting directly with a drift.
         const snowHosts = new Set();
         const snowState = new WeakMap();
         let snowUidSeq = 0;
 
-        function createSnowModel(isBtn) {
-          const N = isBtn ? 22 : 30;
+        // Overlap broad, soft banks with a few steeper crests. Each sample
+        // retains its own depth so rolling cuts a track without moving its neighbours.
+        function createSnowModel(width, isBtn) {
+          const N = Math.max(24, Math.min(160, Math.ceil(width / 6)));
           const bins = new Float32Array(N);
           const rates = new Float32Array(N);
           const profile = new Float32Array(N);
           const droop = new Float32Array(N);
           const clearedAt = new Float64Array(N);
-          const raw = Array.from({ length: N }, () => 0.62 + Math.random() * 0.56);
+          const count = Math.max(2, Math.round(width / (isBtn ? 58 : 110)));
+          const crests = Array.from({ length:count }, (_, i) => ({
+            center:(i + rand(.23,.77)) / count,
+            spread:rand(.11,.29) / count,
+            height:i % 3 === 0 ? rand(.59,.76) : rand(.22,.53)
+          }));
+          const wave = rand(0, 2 * Math.PI);
           for (let i = 0; i < N; i++) {
-            const prev = raw[Math.max(0, i - 1)];
-            const next = raw[Math.min(N - 1, i + 1)];
             const t = i / (N - 1);
-            const edgeTaper = Math.pow(Math.sin(Math.PI * t), 0.58);
-            profile[i] = ((prev * 0.25 + raw[i] * 0.5 + next * 0.25)) * edgeTaper;
-            droop[i] = (isBtn ? (0.35 + Math.random() * 0.85) : (0.5 + Math.random() * 1.5)) * edgeTaper;
-            rates[i] = 1 / (55 + Math.random() * 12);
+            const edge = Math.min(1, Math.min(t, 1 - t) * width / 11);
+            const ripple = Math.sin(wave + t * count * Math.PI * 2);
+            let height = .31 + .055 * ripple;
+            for (const peak of crests) {
+              const d = (t - peak.center) / peak.spread;
+              height += peak.height * Math.exp(-.5 * d * d);
+            }
+            profile[i] = Math.sqrt(edge) * Math.min(1.08, height);
+            droop[i] = edge * (1 + .46 * ripple);
+            bins[i] = .57 + .08 * ripple;
+            rates[i] = (1 + .2 * ripple) / 19;
           }
-          return { N, bins, rates, profile, droop, clearedAt, isBtn, lastBrushAt: 0, at:Date.now(), full:false };
+          return { N, bins, rates, profile, droop, clearedAt, at:Date.now(), full:false };
         }
-        // Integral of the original smoothstep recovery rate (3.2 s delay, then a 5 s ramp).
+        // Fresh snow starts settling gradually into a cleared track.
         function snowDepositAge(seconds) {
           const x=Math.max(0,seconds-3.2);
           if(x>=5) return x-2.5;
@@ -26836,7 +26803,7 @@ body[data-dark="true"] #lounge-christmas-tree {
 
         function renderSnowPaths(cap, m) {
           const baseY = 20.5;
-          const maxLift = m.isBtn ? 13.5 : 16.5;
+          const maxLift = 18;
           const { N, bins, profile, droop } = m;
           const mainPath = cap.querySelector('.sn-main');
           const hiPath = cap.querySelector('.sn-hi');
@@ -26905,29 +26872,25 @@ body[data-dark="true"] #lounge-christmas-tree {
           hiPath.setAttribute('d', dHi);
         }
 
-        // The banner uses the same snow bins as the other cards. Collect only
-        // snow swept by the ball, including the gap between fast pointer events.
-        function initBannerSnow(cap, model) {
-          model.bins.fill(0.75);
-          model.rates.fill(1 / 18);
-          renderSnowPaths(cap, model);
-          cap.removeAttribute('aria-hidden');
+        function initHomeSnow(cap, isBtn, isBanner, gid) {
+          let model;
           const yard = document.createElement('span');
           yard.className = 'snow-yard';
           yard.innerHTML = `<span class="snow-bank" role="button" tabindex="0"
             aria-label="눈덩이 만들기" title="눈을 옆으로 굴리고 눈덩이 세 개를 쌓아 보세요"></span>`;
           cap.appendChild(yard);
           const bank = yard.firstElementChild;
-          for (let i = 0; i < 18; i++) {
+          const flakes = isBanner ? 18 : isBtn ? 3 : 8;
+          for (let i = 0; i < flakes; i++) {
             const flake = document.createElement('i');
-            flake.style.left = ((i + Math.random()) * 100 / 18) + '%';
+            flake.style.left = ((i + Math.random()) * 100 / flakes) + '%';
             flake.style.animationDelay = -Math.random() * 5 + 's';
             flake.style.animationDuration = (3 + Math.random() * 2) + 's';
             yard.appendChild(flake);
           }
 
           const stacks = [];
-          const heights = [0, 28, 45, 59];
+          const heights = isBanner ? [0,28,45,59] : isBtn ? [0,21,26,32] : [0,23,32,42];
           const clampX = x => Math.max(20, Math.min(yard.clientWidth - 20, x));
           const center = s => clampX(s.position * yard.clientWidth);
           let drag = null;
@@ -26936,12 +26899,14 @@ body[data-dark="true"] #lounge-christmas-tree {
             const now = Date.now();
             advanceHomeSnow(model, now);
             let amount = 0;
+            const width = yard.clientWidth;
+            const step = width * 232 / (240 * (model.N - 1));
             for (let i = 0; i < model.N; i++) {
-              const x = (4 + 232 * i / (model.N - 1)) * yard.clientWidth / 240;
+              const x = width / 60 + step * i;
               const distance = Math.max(0, Math.min(from, to) - x, x - Math.max(from, to));
-              const take = Math.min(model.bins[i], Math.max(0, 1 - distance / 17));
+              const take = Math.min(model.bins[i], Math.max(0, (18 - distance) / 8));
               if (!take) continue;
-              amount += take;
+              amount += take * model.profile[i] * step;
               model.bins[i] -= take;
               model.clearedAt[i] = now;
             }
@@ -26957,7 +26922,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             el.className = 'snow-stack';
             el.tabIndex = 0;
             el.setAttribute('role', 'button');
-            el.innerHTML = `<svg aria-hidden="true" viewBox="0 0 48 60" fill="url(#banner-powder)">
+            el.innerHTML = `<svg aria-hidden="true" viewBox="0 0 48 60" fill="url(#${gid}-powder)">
               <circle cx="24" cy="46" r="14"/>
               <circle class="snow-middle" cx="24" cy="26" r="11.5"/>
               <g class="snow-face">
@@ -26994,10 +26959,9 @@ body[data-dark="true"] #lounge-christmas-tree {
 
           function settle(s, lift = 6) {
             paint(s);
-            const r = s.el.getBoundingClientRect();
-            spawnPhysicsSnow(r.left + r.width / 2, r.top + 8, 0, -20, s.size === 3 ? 14 : 4);
             if (!reduced.matches && s.el.animate) {
               const base = s.el.style.transform;
+              lift = Math.min(lift, Math.max(0, yard.clientHeight - heights[s.size]));
               s.el.animate([
                 {transform:'translateY(-' + lift + 'px) ' + base},
                 {transform:'scale(' + s.scale + ', ' + s.scale * 0.94 + ')', offset:0.72},
@@ -27021,7 +26985,7 @@ body[data-dark="true"] #lounge-christmas-tree {
               if (x > width - 20 || stacks.some(other => Math.abs(center(other) - x) < 38)) return;
               const ball = makeBall();
               ball.position = x / width;
-              ball.scale = Math.min(1, 0.65 + collect(x - 9, x + 9) * 0.08);
+              ball.scale = Math.min(1, .68 + collect(x - 9, x + 9) / 52);
               stacks.push(ball);
               settle(ball);
               if (keyboard) ball.el.focus({preventScroll:true});
@@ -27031,16 +26995,23 @@ body[data-dark="true"] #lounge-christmas-tree {
               collect(center(s) - 24, center(s) + 24);
               addLayer(s);
             } else {
-              const r = s.el.getBoundingClientRect();
-              spawnPhysicsSnow(r.left + r.width / 2, r.top + 28, 0, -65, 26);
+              // Melt in place so no falling particles cover controls underneath.
               stacks.splice(stacks.indexOf(s), 1);
-              s.el.remove();
+              if (reduced.matches || !s.el.animate) s.el.remove();
+              else {
+                s.el.style.pointerEvents = 'none';
+                s.el.tabIndex = -1;
+                s.el.setAttribute('aria-hidden','true');
+                const fade = s.el.animate([{opacity:1, transform:'scale(1)'}, {opacity:0, transform:'scale(.4)'}],
+                  {duration:180, easing:'ease-in'});
+                fade.onfinish = fade.oncancel = () => s.el.remove();
+              }
               if (keyboard) bank.focus({preventScroll:true});
             }
           }
 
           function start(e) {
-            if (drag || e.button !== 0 || !e.isPrimary || !homeExposed()) return;
+            if (!model || drag || e.button !== 0 || !e.isPrimary || !homeExposed()) return;
             const r = yard.getBoundingClientRect();
             const source = stacks.find(s => s.el === e.target);
             drag = { id:e.pointerId, source, x0:e.clientX, y0:e.clientY, r,
@@ -27054,6 +27025,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             if (!d || d.id !== e.pointerId) return;
             const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
             if (!d.ball) {
+              if (!d.source && Math.abs(dy) > Math.abs(dx) && e.pointerType === 'touch') return;
               if (Math.hypot(dx, dy) < 4) return;
               d.ball = d.source || makeBall();
               d.ball.el.classList.add('is-rolling');
@@ -27064,7 +27036,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             const lift = Math.max(0, Math.min(88, -dy));
             if (s.size === 1 && lift < 13) {
               d.amount += collect(d.x, x);
-              s.scale = Math.min(1, d.initialScale + d.amount * 0.09);
+              s.scale = Math.min(1, d.initialScale + d.amount / 64);
             }
             d.x = x;
             d.lift = lift;
@@ -27084,7 +27056,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             drag = null;
             if (yard.hasPointerCapture(d.id)) yard.releasePointerCapture(d.id);
             if (!d.ball) {
-              if (drop) tap(d.source, d.x);
+              if (drop && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 4) tap(d.source, d.x);
               return;
             }
             const s = d.ball;
@@ -27109,14 +27081,19 @@ body[data-dark="true"] #lounge-christmas-tree {
           yard.addEventListener('pointermove', move);
           for (const type of ['pointerup','pointercancel','lostpointercapture']) yard.addEventListener(type, finish);
           yard.addEventListener('keydown', e => {
-            if (!['Enter',' '].includes(e.key)) return;
+            if (!model || !homeExposed() || !['Enter',' '].includes(e.key)) return;
             e.preventDefault();
             if (!drag && !e.repeat) tap(stacks.find(s => s.el === e.target), 0, true);
           });
-          new ResizeObserver(() => {
+          function layout() {
             finish();
             const width = yard.clientWidth;
             if (!width) return;
+            if (!model) {
+              model = createSnowModel(width, isBtn);
+              snowState.set(cap, model);
+              renderSnowPaths(cap, model);
+            }
             const gap = Math.min(38, (width - 40) / Math.max(1, stacks.length - 1));
             stacks.sort((a, b) => a.position - b.position);
             let left = 20;
@@ -27127,182 +27104,13 @@ body[data-dark="true"] #lounge-christmas-tree {
               left = x + gap;
               paint(s);
             });
-          }).observe(yard);
+          }
+          layout();
+          new ResizeObserver(layout).observe(yard);
           document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); });
         }
 
-        function brushSnowAt(host, clientX, clientY, isButton, vx = 0, vy = 0) {
-          const cap = host.querySelector(':scope > .xmas-snow-cap');
-          const m = cap && snowState.get(cap);
-          if (!cap || !m) return;
-          const now = performance.now();
-          if (now - m.lastBrushAt < 38) return;
-
-          const rect = host.getBoundingClientRect();
-          if (!rect.width) return;
-          const u = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-          const centerIdx = u * (m.N - 1);
-          const radiusPx = isButton ? Math.max(38, rect.width * 0.34) : Math.max(58, Math.min(82, rect.width * 0.22));
-          const radiusBins = (radiusPx / rect.width) * m.N;
-
-          const wall=Date.now();advanceHomeSnow(m,wall);
-          let removedTotal = 0;
-          for (let i = 0; i < m.N; i++) {
-            const dist = Math.abs(i - centerIdx);
-            if (dist <= radiusBins) {
-              const norm = dist / (radiusBins + 0.25);
-              const strength = Math.pow(Math.cos(norm * Math.PI * 0.5), 1.25);
-              const before = m.bins[i];
-              const next = Math.max(0, before - strength * 1.35);
-              removedTotal += (before - next);
-              m.bins[i] = next;
-              if (strength > 0.25) m.clearedAt[i] = wall;
-              if (next < before) m.full=false;
-            }
-          }
-
-          if (removedTotal > 0.05) {
-            m.lastBrushAt = now;
-            renderSnowPaths(cap, m);
-            const puffCount = Math.max(3, Math.min(10, Math.round(removedTotal * 2.2)));
-            const clampedX = Math.max(rect.left + 8, Math.min(rect.right - 8, clientX));
-            spawnSnowPuffs(host, clampedX, rect.top - 3, puffCount, vx * 0.22, vy * 0.14);
-          }
-        }
-
-        // Global physics-based snow shedding across ALL cards & buttons when screen moves/shakes at moderate+ speed!
-        let lastGlobalShakeAt = 0;
-        function shakeAllSnow(intensity, impulseVx, impulseVy) {
-          if (!homeExposed()) return;
-          const now = performance.now();
-          if (now - lastGlobalShakeAt < 65) return;
-          lastGlobalShakeAt = now;
-
-          // Non-linear response: moderate shake -> gradual shed; strong shake -> rapid all-at-once clear!
-          const clamped = Math.max(0, Math.min(1, intensity));
-          const shedFraction = 0.08 + Math.pow(clamped, 1.55) * 0.92;
-
-          snowHosts.forEach(host => {
-            if (!host.isConnected || host.offsetParent === null) return;
-            const r = host.getBoundingClientRect();
-            if (r.width < 10 || r.height < 10 || r.bottom < 0 || r.top > window.innerHeight) return;
-            const cap = host.querySelector(':scope > .xmas-snow-cap');
-            const m = cap && snowState.get(cap);
-            if (!m) return;
-
-            let removed = 0;
-            const wall=Date.now();advanceHomeSnow(m,wall);
-            let activeBins = [];
-            for (let i = 0; i < m.N; i++) {
-              const before = m.bins[i];
-              if (before < 0.03) continue;
-              const jitter = 0.72 + Math.random() * 0.56;
-              const drop = Math.min(before, shedFraction * jitter);
-              m.bins[i] = Math.max(0, before - drop);
-              if(drop>0)m.full=false;
-              removed += drop;
-              if (drop > 0.04) {
-                activeBins.push(i);
-                if (m.bins[i] < 0.15 || clamped > 0.6) m.clearedAt[i] = wall;
-              }
-            }
-
-            if (removed > 0.06) {
-              renderSnowPaths(cap, m);
-              const totalPuffs = Math.max(2, Math.min(14, Math.round(removed * (1.2 + clamped * 2.2))));
-              const spots = Math.min(totalPuffs, 5);
-              for (let s = 0; s < spots; s++) {
-                const binIdx = activeBins.length
-                  ? activeBins[Math.floor(Math.random() * activeBins.length)]
-                  : Math.floor(Math.random() * m.N);
-                const sx = r.left + (binIdx / (m.N - 1)) * r.width;
-                const sy = r.top - 3;
-                const perSpot = Math.max(1, Math.round(totalPuffs / spots));
-                spawnPhysicsSnow(sx, sy, impulseVx, impulseVy, perSpot);
-              }
-            }
-          });
-        }
-
-        // 1) Localized touch/drag brushing + sturdy high-threshold global swipe-shake
-        function handleSnowPointer(clientX, clientY, vx, vy) {
-          if (!homeExposed()) return false;
-          let brushed = false;
-          snowHosts.forEach(host => {
-            if (!host.isConnected || host.offsetParent === null) return;
-            const r = host.getBoundingClientRect();
-            if (r.width < 10 || r.height < 10) return;
-            const cap = host.querySelector(':scope > .xmas-snow-cap');
-            const m = cap && snowState.get(cap);
-            if (!m) return;
-            const inX = clientX >= r.left - 12 && clientX <= r.right + 12;
-            const inY = m.isBtn
-              ? (clientY >= r.top - 20 && clientY <= r.bottom + 4)
-              : (clientY >= r.top - 24 && clientY <= r.top + 32);
-            if (inX && inY) {
-              brushSnowAt(host, clientX, clientY, m.isBtn, vx, vy);
-              brushed = true;
-            }
-          });
-          return brushed;
-        }
-
-        let snowPointerActive = false;
-        let lastPtrX = 0, lastPtrY = 0, lastPtrT = 0;
-        document.addEventListener('pointerdown', e => {
-          if (!homeExposed() || !mainScene.contains(e.target) || e.target.closest('.snow-yard')) return;
-          snowPointerActive = true;
-          lastPtrX = e.clientX; lastPtrY = e.clientY; lastPtrT = performance.now();
-          handleSnowPointer(e.clientX, e.clientY, 0, 0);
-        }, { passive: true });
-        document.addEventListener('pointerup', () => { snowPointerActive = false; }, { passive: true });
-        document.addEventListener('pointercancel', () => { snowPointerActive = false; }, { passive: true });
-        document.addEventListener('pointermove', e => {
-          const now = performance.now();
-          if (!homeExposed() || !mainScene.contains(e.target) || e.target.closest('.snow-yard')) return;
-          const rawDt = now - lastPtrT;
-          const dt = Math.max(10, rawDt) / 1000;
-          const vx = (lastPtrT && rawDt < 250) ? (e.clientX - lastPtrX) / dt : 0;
-          const vy = (lastPtrT && rawDt < 250) ? (e.clientY - lastPtrY) / dt : 0;
-          lastPtrX = e.clientX; lastPtrY = e.clientY; lastPtrT = now;
-
-          // Direct brushing ONLY when touching/dragging (never accidentally on passive hover!)
-          if (snowPointerActive || e.buttons > 0) {
-            const didLocalBrush = handleSnowPointer(e.clientX, e.clientY, vx, vy);
-            if (didLocalBrush) return; // Keep localized touch strictly local!
-            // Global shake requires an intentional fast swipe (> 1850 px/s) away from snow caps
-            const speed = Math.hypot(vx, vy);
-            if (speed > 720) {
-              const intensity = Math.min(1, (speed - 720) / 1900);
-              const launchVx = Math.max(-340, Math.min(340, vx * 0.18));
-              const launchVy = Math.max(-220, Math.min(120, vy * 0.14 - 30));
-              shakeAllSnow(intensity, launchVx, launchVy);
-            }
-          }
-        }, { passive: true });
-
-        // 2) Fast flick-scroll inertia detector (sturdy threshold > 1550 px/s so gentle scrolling keeps snow intact!)
-        let lastScrollY = window.scrollY || 0;
-        let lastScrollT = 0;
-        window.addEventListener('scroll', () => {
-          const now = performance.now();
-          const sy = window.scrollY || 0;
-          if (!homeExposed()) {lastScrollT=0;lastScrollY=sy;return;}
-          const rawDt = now - lastScrollT;
-          if (lastScrollT > 0 && rawDt > 8 && rawDt < 260) {
-            const dt = rawDt / 1000;
-            const vScroll = (sy - lastScrollY) / dt;
-            const absV = Math.abs(vScroll);
-            if (absV > 580) {
-              const intensity = Math.min(1, (absV - 580) / 2100);
-              const inertiaVy = Math.max(-200, Math.min(110, -Math.sign(vScroll) * (35 + intensity * 130)));
-              shakeAllSnow(intensity, (Math.random() - 0.5) * 55, inertiaVy);
-            }
-          }
-          lastScrollY = sy; lastScrollT = now;
-        }, { passive: true });
-
-        // 3) Mobile physical device shake detector (timer snowfall only; home snow stays intact)
+        // Physical shaking affects the focus timer only.
         let gravX = 0, gravY = 0, gravZ = 0, gravInit = false;
         window.addEventListener('devicemotion', e => {
           if (!isSeason() || document.hidden || !timerVisible()) return;
@@ -27325,71 +27133,41 @@ body[data-dark="true"] #lounge-christmas-tree {
           }
         }, { passive: true });
 
-        // Unified 60fps loop: continuous snow accumulation (~60s) + real Newtonian particle physics!
-        let lastSnowTs = 0, lastCapPaint = -Infinity;
         function switchWeatherScene(){
-          snowPointerActive=false; lastPtrT=0;lastScrollT=0;gravInit=false;lastCapPaint=-Infinity;
-          if(!homeExposed()){activeParticles.length=0;homeAir.replaceChildren();}
+          gravInit = false;
+          if (!homeExposed()) homeAir.replaceChildren();
           if(!timerExposed())clearTimerWeather();
         }
         new MutationObserver(switchWeatherScene).observe(focusScene,{attributes:true,attributeFilter:['class','inert']});
         document.addEventListener('visibilitychange',switchWeatherScene);
-        function tickSnow(now) {
-          requestAnimationFrame(tickSnow);
-          if (!homeExposed()) {
-            lastSnowTs = now;
-            return;
-          }
-          const dtSec = Math.min(0.05, Math.max(0, (now - lastSnowTs) / 1000));
-          lastSnowTs = now;
-          if (dtSec <= 0) return;
-
-          for (let i = activeParticles.length - 1; i >= 0; i--) {
-            const p = activeParticles[i];
-            p.age += dtSec;
-            if (p.age >= p.life) {
-              p.el.remove();
-              activeParticles.splice(i, 1);
-              continue;
-            }
-            const dragFactor = Math.exp(-p.drag * dtSec);
-            p.vx *= dragFactor;
-            p.vy = Math.min(p.termVy, p.vy + p.gravity * dtSec);
-            const flutterVx = Math.sin(p.age * p.flutterFreq + p.phase) * p.flutterAmp;
-            p.x += (p.vx + flutterVx) * dtSec;
-            p.y += p.vy * dtSec;
-            const prog = p.age / p.life;
-            const alpha = prog < 0.65 ? 0.92 : Math.max(0, 0.92 * (1 - (prog - 0.65) / 0.35));
-            const sc = 1 - prog * 0.45;
-            p.el.style.opacity = alpha.toFixed(2);
-            p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) scale(${sc.toFixed(2)})`;
-          }
-
-          if(now-lastCapPaint<100)return; lastCapPaint=now;
+        // No global drag, scroll or shake handlers for home snow.
+        function tickSnow() {
+          if (!homeExposed()) return;
           const wall=Date.now();
           snowHosts.forEach(host => {
             if (!host.isConnected) { snowHosts.delete(host); return; }
             const cap = host.querySelector(':scope > .xmas-snow-cap');
             const m = cap && snowState.get(cap);
-            if (!m) return;
+            if (!m || m.full || !cap.offsetWidth) return;
             if (advanceHomeSnow(m,wall)) renderSnowPaths(cap,m);
           });
         }
-        requestAnimationFrame(tickSnow);
+        setInterval(tickSnow, 160);
 
         function decorateSnowHosts() {
           if (!document.body.hasAttribute('data-christmas')) return;
           const cardTargets = document.querySelectorAll('#tab-dashboard .ed-card, #home-top-banners');
-          const btnTargets = document.querySelectorAll('#winter-strip button, #winter-countdown');
+          const btnTargets = document.querySelectorAll('#winter-strip .snow-seat');
           const attach = (el, isBtn) => {
             if (!el || el.querySelector(':scope > .xmas-snow-cap')) return;
             el.dataset.xmasSnowReady = '1';
-            if (getComputedStyle(el).position === 'static') el.classList.add('xmas-snow-host');
+            el.classList.add('xmas-snow-host');
             const gid = 'xsn' + (++snowUidSeq);
             const isBanner = el.id === 'home-top-banners';
             const cap = document.createElement('span');
             cap.className = 'xmas-snow-cap' + (isBtn ? ' is-btn-cap' : '') + (isBanner ? ' is-banner-cap' : '');
-            cap.setAttribute('aria-hidden', 'true');
+            cap.setAttribute('role', 'group');
+            cap.setAttribute('aria-label', '눈사람 만들기');
             cap.innerHTML = `<svg viewBox="0 0 240 25" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id="${gid}-g" x1="0" y1="0" x2="0" y2="1">
@@ -27397,22 +27175,17 @@ body[data-dark="true"] #lounge-christmas-tree {
                   <stop offset="65%" stop-color="#eef7ff" stop-opacity=".96"/>
                   <stop offset="100%" stop-color="#cfe4f8" stop-opacity=".82"/>
                 </linearGradient>
+                <radialGradient id="${gid}-powder" cx="33%" cy="25%" r="78%">
+                  <stop stop-color="#fff"/><stop offset=".63" stop-color="#f4faff"/>
+                  <stop offset="1" stop-color="#c3dcf2"/>
+                </radialGradient>
               </defs>
               <path class="sn-main" fill="url(#${gid}-g)" d=""/>
               <path class="sn-hi" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="1.35" stroke-linecap="round" d=""/>
             </svg>`;
             el.prepend(cap);
-            const model = createSnowModel(isBtn);
-            snowState.set(cap, model);
+            initHomeSnow(cap, isBtn, isBanner, gid);
             snowHosts.add(el);
-            if (isBanner) {
-              cap.querySelector('defs').insertAdjacentHTML('beforeend', `
-                <radialGradient id="banner-powder" cx="33%" cy="25%" r="78%">
-                  <stop stop-color="#fff"/><stop offset=".63" stop-color="#f4faff"/>
-                  <stop offset="1" stop-color="#c3dcf2"/>
-                </radialGradient>`);
-              initBannerSnow(cap, model);
-            }
           };
           cardTargets.forEach(el => attach(el, false));
           btnTargets.forEach(el => attach(el, true));
@@ -27501,10 +27274,9 @@ body[data-dark="true"] #lounge-christmas-tree {
           const label = '크리스마스 ' + (days ? 'D-' + days : 'D-Day');
           let lblEl = winterCountdown.querySelector(':scope > .wc-label');
           if (!lblEl) {
-            const capKeep = winterCountdown.querySelector(':scope > .xmas-snow-cap');
             lblEl = document.createElement('span');
             lblEl.className = 'wc-label';
-            winterCountdown.replaceChildren(...(capKeep ? [capKeep, lblEl] : [lblEl]));
+            winterCountdown.replaceChildren(lblEl);
           }
           if (lblEl.textContent !== label) lblEl.textContent = label;
         }
