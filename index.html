@@ -1338,6 +1338,23 @@
     #header-tools > button {min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--soft)!important;color:var(--ink)!important;font-size:1rem}
     #header-tools > button:hover, #header-tools > button[aria-expanded="true"] {border-color:var(--focus-ring)!important;background:var(--tint)!important}
     #header-more-menu {top:calc(100% + .5rem);width:min(17rem,calc(100vw - 2rem - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 5.5rem);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+    #christmas-themes-switch {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      flex-shrink:0; min-height:44px; padding:6px 10px;
+      border:1px solid var(--line); border-radius:14px; background:var(--soft);
+      color:var(--ink); font-size:12px; font-weight:800; cursor:pointer;
+    }
+    #christmas-themes-switch:disabled { opacity:.66; cursor:default; }
+    .theme-switch-track {
+      display:block; background:#64748b; border-radius:999px; width:38px; padding:3px;
+    }
+    .theme-switch-track::after {
+      display:block; content:""; width:16px; height:16px;
+      border-radius:50%; background:white; box-shadow:0 1px 3px #10284c33;
+    }
+    #christmas-themes-switch[aria-checked="true"] .theme-switch-track { background:#07855b; }
+    #christmas-themes-switch[aria-checked="true"] .theme-switch-track::after { transform:translateX(16px); }
+    #christmas-themes-note { font-size:11px; font-weight:700; color:var(--link); }
     #header-more-menu button:not([data-set-theme]) {min-height:42px;font-size:.83rem}
     #header-more-menu [data-set-theme] {position:relative;transition:transform 140ms,box-shadow 140ms,filter 140ms}
     #header-more-menu .theme-swatch-basic {width:24px;height:24px;border-radius:9999px;box-shadow:inset 0 0 0 2px var(--surface);border:1px solid var(--line)}
@@ -8333,6 +8350,7 @@ body[data-dark="true"] #lounge-christmas-tree {
                 <span class="text-[11px] font-black text-slate-700 whitespace-nowrap">티어 해금 에디션</span>
                 <span class="text-[10px] font-semibold text-slate-400">그라데이션 · 광택</span>
               </div>
+              <p id="christmas-themes-note" hidden>🎄 1월 2일까지 전체 테마 개방</p>
               <div class="grid grid-cols-5 gap-2 place-items-center">
                 <button type="button" data-set-theme="iron" data-theme-label="아이언 스틸" data-min-lp="0" data-tier-name="아이언" class="theme-swatch-tier" style="background:linear-gradient(135deg,#e2e8f0,#94a3b8 55%,#64748b)" title="아이언 스틸 (아이언 0 LP)"></button>
                 <button type="button" data-set-theme="bronze" data-theme-label="브론즈 코퍼" data-min-lp="80" data-tier-name="브론즈" class="theme-swatch-tier" style="background:linear-gradient(135deg,#fed7aa,#fb923c 55%,#c26a33)" title="브론즈 코퍼 (브론즈 80 LP)"></button>
@@ -9720,6 +9738,21 @@ body[data-dark="true"] #lounge-christmas-tree {
 
       <!-- Admin Sub-Tab 3: Challenges & Badges -->
       <div id="admin-sub-rewards" class="hidden space-y-3.5">
+        <section id="admin-christmas-themes" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-2" aria-labelledby="christmas-themes-heading">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h4 id="christmas-themes-heading" class="text-sm font-black text-slate-900">🎄 크리스마스 전체 테마 개방</h4>
+              <p class="text-xs font-semibold text-slate-500 mt-1">2026. 12. 25. ~ 2027. 1. 2. (한국 시간)</p>
+            </div>
+            <button type="button" id="christmas-themes-switch" role="switch" aria-checked="false" disabled
+              aria-label="모든 멤버에게 전체 테마 개방" aria-describedby="christmas-themes-status">
+              <span class="theme-switch-track" aria-hidden="true"></span>
+              <span id="christmas-themes-label">확인 중</span>
+            </button>
+          </div>
+          <p id="christmas-themes-status" role="status" class="text-xs font-semibold text-slate-600 leading-relaxed"></p>
+          <p class="text-xs text-slate-500 leading-relaxed">1월 3일 0시에 자동 종료돼요. 이벤트가 끝나면 임시로 선택한 테마는 이전 테마로 돌아가요.</p>
+        </section>
         <!-- Admin Challenge Completion & Editor (Card View) -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -11764,10 +11797,18 @@ body[data-dark="true"] #lounge-christmas-tree {
         dbRef = database.ref('studyData');
         connectionRef = database.ref('.info/connected');
         const binding = dbRef;
+        themeClockRef = database.ref('.info/serverTimeOffset');
+        themeClockRef.on('value', snap => {
+          if (dbRef !== binding) return;
+          const offset = snap.val();
+          themeClockOffset = Number.isFinite(offset) ? offset : 0;
+          refreshThemeWindow();
+        });
         connectionRef.on('value', snap => {
           if (dbRef !== binding) return;
           cloudLinkLive = snap.val() === true;
           if (cloudLinkLive) { retryCloudWrite(); retryPlannerSync(); }
+          if (prefs.adminMode) renderThemeEventSwitch();
           updateCloudPill();
         });
         receiveCloudValue = value => {
@@ -12060,7 +12101,14 @@ body[data-dark="true"] #lounge-christmas-tree {
         }
         // LOUNGE_MUSIC_FB_END
         dbRef.on('value', snap => {
-          if (dbRef === binding) receiveCloudValue?.(snap.val());
+          if (dbRef !== binding) return;
+          const value = snap.val();
+          const enabled = value?.christmasThemes2026 !== false;
+          const changed = themeEventEnabled !== enabled;
+          themeEventEnabled = enabled;
+          receiveCloudValue?.(value);
+          // Even while the focus timer is open, an admin change must take effect.
+          if (changed) renderThemeAccess();
         }, err => {
           if (dbRef !== binding) return;
           cloudConnected = false; cloudErrorMsg = err?.message || 'Firebase 규칙 확인 필요'; updateCloudPill();
@@ -12096,6 +12144,11 @@ body[data-dark="true"] #lounge-christmas-tree {
                 detachPrivateDb();
                 if (typeof detachSocialRealtimeDb === 'function') detachSocialRealtimeDb();
                 if (dbRef) { dbRef.child('loungeMusic').off(); dbRef.child('loungeWishes').off(); dbRef.off(); }
+                if (themeClockRef) themeClockRef.off();
+                themeClockRef = null;
+                themeClockOffset = 0;
+                themeEventEnabled = null;
+                themeEventSaving = false;
                 dbRef = null;
                 dbListenerAttached = false;
                 if (connectionRef) connectionRef.off();
@@ -13186,20 +13239,7 @@ body[data-dark="true"] #lounge-christmas-tree {
           guideBtn.classList.toggle('ring-2', showHint);
           guideBtn.classList.toggle('ring-rose-400', showHint);
         }
-        const myTierIndex = meHdr ? getMemberTier(meHdr).idx : 0;
-        const activeThemeKey = prefs.theme || 'white';
-        const activeThemeLabelEl = document.getElementById('active-theme-label');
-        document.querySelectorAll('[data-set-theme]').forEach(btn => {
-          const themeTier = LOL_TIERS.findIndex(tier => tier.name === btn.dataset.tierName);
-          const unlocked = prefs.adminMode || themeTier <= myTierIndex || btn.dataset.setTheme === activeThemeKey;
-          btn.dataset.locked = unlocked ? 'false' : 'true';
-          btn.style.opacity = '';
-          const isCur = btn.dataset.setTheme === activeThemeKey;
-          btn.setAttribute('aria-pressed', String(isCur));
-          if (isCur && activeThemeLabelEl && btn.dataset.themeLabel) {
-            activeThemeLabelEl.textContent = btn.dataset.themeLabel;
-          }
-        });
+        renderThemeAccess();
         const accEl = document.getElementById('auth-account-info');
         const logoutBtn = document.getElementById('btn-google-logout');
         if (accEl && logoutBtn) {
@@ -14833,6 +14873,7 @@ body[data-dark="true"] #lounge-christmas-tree {
       }
 
       function renderAdminTab() {
+        renderThemeEventSwitch();
         if (typeof renderAdminAppNoticesList === 'function') renderAdminAppNoticesList();
         const di = document.getElementById('admin-date-input');
         if (!di.value || di.value === di.dataset.automaticDate) {
@@ -18370,28 +18411,142 @@ body[data-dark="true"] #lounge-christmas-tree {
         }
       }
 
+      // A missing override means the Christmas event is on within this one KST window.
+      // Keep this admin flag outside shared so regular member saves never write it.
+      const CHRISTMAS_THEMES_START = Date.parse('2026-12-25T00:00:00+09:00');
+      const CHRISTMAS_THEMES_END = Date.parse('2027-01-03T00:00:00+09:00');
+      const themeButtons = Array.from(document.querySelectorAll('[data-set-theme]'));
+      const themeEventSwitch = document.getElementById('christmas-themes-switch');
+      let themeEventEnabled = filePreview ? true : null;
+      let themeEventSaving = false;
+      let themeClockOffset = 0;
+      let themeClockRef = null;
+      let themeBoundaryTimer;
+
+      function themeEventState() {
+        const now = Date.now() + themeClockOffset;
+        if (now >= CHRISTMAS_THEMES_END) return 'ended';
+        if (now < CHRISTMAS_THEMES_START) return 'upcoming';
+        if (themeEventEnabled === null) return 'loading';
+        return themeEventEnabled ? 'open' : 'closed';
+      }
+
+      function renderThemeEventSwitch() {
+        const state = themeEventState();
+        const active = state === 'open';
+        const canToggle = state === 'open' || state === 'closed';
+        const online = dbRef && cloudConnected && cloudLinkLive === true;
+        const labels = { open:'켜짐', closed:'꺼짐', ended:'종료', upcoming:'예정', loading:'확인 중' };
+        let status = {
+          open:'모든 멤버가 티어와 관계없이 전체 테마를 쓸 수 있어요.',
+          closed:'현재 멤버별 티어에 맞는 테마만 열려 있어요.',
+          ended:'이벤트가 종료되어 원래 테마 이용 조건이 적용돼요.',
+          upcoming:'12월 25일 0시부터 모든 테마가 열려요.',
+          loading:'이벤트 설정을 불러오고 있어요.'
+        }[state];
+        if (canToggle && !online) status = '연결이 복구되면 설정을 변경할 수 있어요.';
+        themeEventSwitch.disabled = themeEventSaving || !canToggle || !online || !prefs.adminMode || !isAdminUser();
+        themeEventSwitch.setAttribute('aria-checked', String(active));
+        document.getElementById('christmas-themes-label').textContent = themeEventSaving ? '저장 중' : labels[state];
+        document.getElementById('christmas-themes-status').textContent = themeEventSaving ? '전체 멤버에게 적용 중이에요.' : status;
+      }
+
+      function currentThemeTier() {
+        const member = shared.members.find(m => m.id === prefs.currentUserId) || shared.members[0];
+        return member ? getMemberTier(member).idx : 0;
+      }
+
+      function normallyAvailable(btn, currentTier = currentThemeTier()) {
+        const tier = LOL_TIERS.findIndex(t => t.name === btn.dataset.tierName);
+        return tier <= currentTier || btn.dataset.setTheme === prefs.theme;
+      }
+
+      function renderThemeAccess() {
+        const state = themeEventState();
+        const active = state === 'open';
+        const owner = currentAuthUser?.uid || (filePreview ? prefs.currentUserId : null);
+        const temporary = prefs.christmasTheme2026;
+        if (temporary && !themeEventSaving && (state === 'ended' || state === 'closed')) {
+          delete prefs.christmasTheme2026;
+          savePrefs();
+        }
+        const key = active && owner && temporary?.uid === owner ? temporary.key : (prefs.theme || 'white');
+        const selected = themeButtons.find(btn => btn.dataset.setTheme === key)
+          || themeButtons.find(btn => btn.dataset.setTheme === 'white');
+        const admin = prefs.adminMode && isAdminUser();
+        const currentTier = currentThemeTier();
+        for (const btn of themeButtons) {
+          const unlocked = active || admin || normallyAvailable(btn, currentTier);
+          btn.dataset.locked = String(!unlocked);
+          btn.setAttribute('aria-pressed', String(btn === selected));
+        }
+        document.getElementById('active-theme-label').textContent = selected.dataset.themeLabel;
+        document.getElementById('christmas-themes-note').hidden = !active;
+        if (document.body.dataset.theme !== selected.dataset.setTheme) {
+          applyThemeLayout(selected.dataset.setTheme);
+          syncFocusBrowserColor();
+        }
+        if (prefs.adminMode) renderThemeEventSwitch();
+        return active;
+      }
+
+      function refreshThemeWindow() {
+        clearTimeout(themeBoundaryTimer);
+        renderThemeAccess();
+        const now = Date.now() + themeClockOffset;
+        const next = now < CHRISTMAS_THEMES_START ? CHRISTMAS_THEMES_START : CHRISTMAS_THEMES_END;
+        if (now < next) themeBoundaryTimer = setTimeout(refreshThemeWindow, Math.min(next - now, 86400000));
+      }
+
+      themeEventSwitch.addEventListener('click', async () => {
+        const state = themeEventState();
+        if (!prefs.adminMode || !isAdminUser() || themeEventSaving || !dbRef ||
+            !cloudConnected || cloudLinkLive !== true || !['open', 'closed'].includes(state)) return;
+        const binding = dbRef;
+        const enabled = state === 'closed';
+        themeEventSaving = true;
+        renderThemeEventSwitch();
+        try {
+          await binding.child('christmasThemes2026').set(enabled);
+          if (binding !== dbRef) return;
+          showToast(enabled ? '모든 멤버에게 전체 테마를 열었어요.' : '전체 테마 개방을 껐어요.', 'success');
+        } catch (err) {
+          if (binding === dbRef) showToast('설정을 저장하지 못했어요. 연결과 관리자 권한을 확인해 주세요.', 'error');
+        } finally {
+          if (binding === dbRef) {
+            themeEventSaving = false;
+            renderThemeAccess();
+          }
+        }
+      });
+
       applyThemeLayout(prefs.theme || 'white');
       syncFocusBrowserColor();
-      document.querySelectorAll('[data-set-theme]').forEach(btn => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.setTheme === (prefs.theme || 'white')));
+      themeButtons.forEach(btn => {
         btn.setAttribute('aria-label', btn.title);
         btn.addEventListener('click', ev => {
+          // Recheck at click time, even if a sleeping tab missed midnight.
+          const active = renderThemeAccess();
           if (btn.dataset.locked === 'true') {
             ev.stopPropagation();
             showToast(`🔒 ${btn.dataset.tierName} 티어에 도달하면 열려요.`, 'warn');
             return;
           }
-          prefs.theme = btn.dataset.setTheme;
-          applyThemeLayout(prefs.theme);
-          syncFocusBrowserColor();
-          const activeThemeLabelEl = document.getElementById('active-theme-label');
-          if (activeThemeLabelEl && btn.dataset.themeLabel) activeThemeLabelEl.textContent = btn.dataset.themeLabel;
-          document.querySelectorAll('[data-set-theme]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.setTheme === prefs.theme)));
+          if (active && !normallyAvailable(btn)) {
+            prefs.christmasTheme2026 = { uid:currentAuthUser?.uid || prefs.currentUserId, key:btn.dataset.setTheme };
+          } else {
+            delete prefs.christmasTheme2026;
+            prefs.theme = btn.dataset.setTheme;
+          }
+          renderThemeAccess();
           unlockChallengeFor(prefs.currentUserId, 'ch_theme', false);
           saveSharedData();
           savePrefs();
         });
       });
+      window.addEventListener('pageshow', refreshThemeWindow);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshThemeWindow(); });
+      refreshThemeWindow();
 
 
       // Fullscreen Focus Stopwatch Logic (Counts up from 00:00)
