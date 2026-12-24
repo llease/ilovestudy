@@ -4318,17 +4318,27 @@
     }
     .snow-yard .snow-stack.is-rolling { z-index:2; cursor:grabbing; }
     .snow-yard .snow-stack.is-target { filter:drop-shadow(0 0 4px #6dbbff); }
-    .snow-yard i {
-      position:absolute; top:0; width:3px; height:3px; border-radius:50%;
-      background:white; box-shadow:0 0 2px #749ccacc; opacity:0;
-      animation:banner-flurry 3.8s linear infinite;
+    /* The air expands with the host, without changing the yard's drag coordinates. */
+    .snow-air {
+      position:absolute; left:0; right:0; bottom:0;
+      height:calc(var(--sky) + var(--snow-rise, 0px));
+      overflow:hidden; pointer-events:none;
+      -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 85%,transparent);
+      mask-image:linear-gradient(transparent,#000 12%,#000 85%,transparent);
     }
-    @keyframes banner-flurry {
-      15% { opacity:.85; }
-      60% { transform:translate(5px,calc(var(--sky) * .52)); opacity:.68; }
-      100% { transform:translate(-2px,calc(var(--sky) * .92)); opacity:0; }
+    .snow-air > span {
+      position:absolute; top:-192px; bottom:0; left:-14px; right:-14px;
+      background-repeat:repeat; background-size:256px 192px;
+      animation:home-snow-fall var(--fall-time) linear infinite;
     }
-    @media (prefers-reduced-motion:reduce) { .snow-yard i { animation:none; } }
+    @keyframes home-snow-fall {
+      0%   { transform:translate3d(0,0,0); }
+      25%  { transform:translate3d(var(--wind),48px,0); }
+      50%  { transform:translate3d(0,96px,0); }
+      75%  { transform:translate3d(calc(-1 * var(--wind)),144px,0); }
+      100% { transform:translate3d(0,192px,0); }
+    }
+    @media (prefers-reduced-motion:reduce) { .snow-air { display:none; } }
     .xmas-fly-spark {
       position:absolute; pointer-events:none; z-index:4; border-radius:50%;
       background:radial-gradient(circle, #fffdf0 0%, #ffe699 55%, rgba(255,220,120,0) 100%);
@@ -27029,6 +27039,20 @@ body[data-dark="true"] #lounge-christmas-tree {
           hiPath.setAttribute('d', dHi);
         }
 
+        // Snow at terminal velocity moves in page coordinates. In the viewport
+        // y = y0 + speed * t - scrollY. Scroll naturally cancels matching speeds.
+        // Repeat small tiles so even a very tall stack needs only three layers.
+        const snowPlanes = [24, 42, 68].map((speed, plane) => {
+          const dots = [];
+          for (let i = 0; i < 17 - plane * 3; i++) {
+            const x = rand(4, 252).toFixed(1), y = rand(4, 188).toFixed(1);
+            const r = (.95 + plane * .35 + Math.random() * .38).toFixed(2);
+            dots.push(`<circle cx="${x}" cy="${y}" r="${r}" opacity="${rand(.55,1).toFixed(2)}"/>`);
+          }
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="192" fill="white" stroke="#89adce" stroke-opacity=".55" stroke-width=".65">${dots.join('')}</svg>`;
+          return { speed, image:'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")' };
+        });
+
         function initHomeSnow(cap, isBtn, isBanner, gid) {
           let model;
           const yard = document.createElement('span');
@@ -27037,13 +27061,17 @@ body[data-dark="true"] #lounge-christmas-tree {
             aria-label="눈덩이 만들기" title="한 방향으로 굴릴 때마다 조금씩 커져요. 100번 굴리면 최대 크기가 돼요."></span>`;
           cap.appendChild(yard);
           const bank = yard.firstElementChild;
-          const flakes = isBanner ? 18 : isBtn ? 3 : 8;
-          for (let i = 0; i < flakes; i++) {
-            const flake = document.createElement('i');
-            flake.style.left = ((i + Math.random()) * 100 / flakes) + '%';
-            flake.style.animationDelay = -Math.random() * 5 + 's';
-            flake.style.animationDuration = (3 + Math.random() * 2) + 's';
-            yard.appendChild(flake);
+          const air = document.createElement('span');
+          air.className = 'snow-air';
+          air.setAttribute('aria-hidden', 'true');
+          yard.prepend(air);
+          for (const {speed, image} of snowPlanes) {
+            const plane = document.createElement('span');
+            plane.style.backgroundImage = image;
+            plane.style.backgroundPosition = rand(0,256) + 'px ' + rand(0,192) + 'px';
+            plane.style.setProperty('--fall-time', (192 / speed) + 's');
+            plane.style.setProperty('--wind', rand(-9,9) + 'px');
+            air.appendChild(plane);
           }
 
           // Radii and offsets are stored in unscaled pixels, bottom to top.
@@ -27106,7 +27134,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             s.width = right - left;
             s.height = head.y + head.r;
             s.el.dataset.size = n;
-            s.el.title = n + '단 · 눌러서 쌓기 · 아래를 굴려 키우기 · 길게 눌러 한 단 빼기';
+            s.el.title = n + '단 · 눌러서 쌓기 · 아래를 굴려 키우기 · 길게 눌러 한 단 빼기 또는 전체 지우기';
             s.el.setAttribute('aria-label', s.el.title);
             s.el.innerHTML = '<svg aria-hidden="true" viewBox="' + [left, -s.height, s.width, s.height].join(' ') +
               '">' + parts.join('') + '</svg>';
@@ -27184,8 +27212,8 @@ body[data-dark="true"] #lounge-christmas-tree {
             }
           }
 
-          function pop(s) {
-            if (s.layers.length === 1) {
+          function pop(s, all = false) {
+            if (all || s.layers.length === 1) {
               if (s.el === document.activeElement) bank.focus({preventScroll:true});
               remove(s);
               fit();
@@ -27193,6 +27221,24 @@ body[data-dark="true"] #lounge-christmas-tree {
               s.layers.pop();
               settle(s);
             }
+          }
+
+          function chooseSnowRemoval(s) {
+            const single = s.layers.length === 1;
+            openModal(single ? '눈덩이 지우기' : '눈사람 정리하기', `
+              <div class="space-y-3">
+                <p class="text-sm font-semibold text-slate-600">${single ? '이 눈덩이를 지울까요?' : '선택한 ' + s.layers.length + '단 눈사람을 어떻게 할까요?'}</p>
+                ${single ? '' : '<button type="button" id="snow-pop" class="w-full rounded-xl bg-slate-100 text-slate-800 py-3 text-sm font-bold">맨 위 한 단 빼기</button>'}
+                <button type="button" id="snow-clear" class="w-full rounded-xl bg-rose-600 text-white py-3 text-sm font-bold">${single ? '눈덩이 지우기' : '이 눈사람 전체 지우기'}</button>
+                <button type="button" id="snow-cancel" class="w-full rounded-xl border border-slate-300 py-3 text-sm font-bold">취소</button>
+              </div>`);
+            const erase = all => {
+              closeModal();
+              if (stacks.includes(s)) pop(s, all);
+            };
+            document.getElementById('snow-pop')?.addEventListener('click', () => erase(false));
+            document.getElementById('snow-clear').addEventListener('click', () => erase(true));
+            document.getElementById('snow-cancel').addEventListener('click', closeModal);
           }
 
           function tap(s, x, keyboard = false) {
@@ -27233,7 +27279,8 @@ body[data-dark="true"] #lounge-christmas-tree {
             }
             const x = source ? source.x + source.layers[index].x * zoom : e.clientX - r.left;
             drag = { id:e.pointerId, source, index, x0:e.clientX, y0:e.clientY,
-              startX:x, x, startTime:performance.now(), turnX:x, direction:0 };
+              startX:x, x, startTime:performance.now(), turnX:x, direction:0,
+              slop:e.pointerType === 'touch' && source ? 9 : 4 };
             yard.setPointerCapture(e.pointerId);
             e.preventDefault();
           }
@@ -27263,7 +27310,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
             if (!d.ball) {
               if (!d.source && Math.abs(dy) > Math.abs(dx) && e.pointerType === 'touch') return;
-              if (Math.hypot(dx, dy) < 4) return;
+              if (Math.hypot(dx, dy) < d.slop) return;
               if (d.index) {
                 // Lift the selected ball and everything balanced on it.
                 const lifted = d.source.layers.splice(d.index);
@@ -27327,8 +27374,8 @@ body[data-dark="true"] #lounge-christmas-tree {
             drag = null;
             if (yard.hasPointerCapture(d.id)) yard.releasePointerCapture(d.id);
             if (!d.ball) {
-              if (!drop || Math.hypot(e.clientX - d.x0, e.clientY - d.y0) >= 4) return;
-              if (d.source && performance.now() - d.startTime >= 600) pop(d.source);
+              if (!drop || Math.hypot(e.clientX - d.x0, e.clientY - d.y0) >= d.slop) return;
+              if (d.source && performance.now() - d.startTime >= 600) chooseSnowRemoval(d.source);
               else tap(d.source, d.x);
               return;
             }
@@ -27371,7 +27418,10 @@ body[data-dark="true"] #lounge-christmas-tree {
             e.preventDefault();
             const s = stacks.find(s => s.el === e.target);
             if (e.key === 'Backspace' || e.key === 'Delete') {
-              if (s) pop(s);
+              if (s && !e.repeat) {
+                if (e.key === 'Delete') chooseSnowRemoval(s);
+                else pop(s);
+              }
             } else if (!e.repeat) tap(s, 0, true);
           });
           function layout() {
