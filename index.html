@@ -4263,6 +4263,45 @@
     body[data-christmas][data-dark="true"] .xmas-snow-cap svg {
       filter:drop-shadow(0 1.4px 2.2px rgba(0,0,0,.46)) brightness(.93);
     }
+    /* Leave room for a three-ball snowman between the sticky nav and the banner. */
+    body[data-christmas] #home-top-banners {
+      margin-top:calc(68px - clamp(1rem,3vw,2.25rem));
+    }
+    body[data-christmas] :is(#pwa-install-banner,#admin-inspect-bar):not(.hidden) ~ #home-top-banners {
+      margin-top:68px;
+    }
+    body[data-christmas] #home-top-banners > #main-live-banner { margin-top:0; }
+    .is-banner-cap .snow-yard {
+      position:absolute; left:0; right:0; bottom:3px; height:66px; pointer-events:none;
+      user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+    }
+    .snow-yard .snow-bank, .snow-yard .snow-stack {
+      position:absolute; bottom:0; pointer-events:auto; touch-action:none; cursor:grab;
+      outline-offset:2px; border-radius:14px;
+    }
+    .snow-yard .snow-bank { left:0; right:0; height:22px; }
+    .snow-yard .snow-stack {
+      width:38px; margin-left:-19px; transform-origin:center bottom;
+    }
+    .snow-yard .snow-stack svg {
+      position:absolute; bottom:0; left:-5px; width:48px; height:60px;
+      pointer-events:none; filter:drop-shadow(0 1px 1.8px #42679855);
+    }
+    .snow-yard .snow-stack[data-size="1"] .snow-middle,
+    .snow-yard .snow-stack:not([data-size="3"]) .snow-face { display:none; }
+    .snow-yard .snow-stack.is-rolling { z-index:2; cursor:grabbing; }
+    .snow-yard .snow-stack.is-target { filter:drop-shadow(0 0 4px #6dbbff); }
+    .snow-yard i {
+      position:absolute; top:0; width:3px; height:3px; border-radius:50%;
+      background:white; box-shadow:0 0 2px #749ccacc; opacity:0;
+      animation:banner-flurry 3.8s linear infinite;
+    }
+    @keyframes banner-flurry {
+      15% { opacity:.85; }
+      60% { transform:translate(6px,36px); opacity:.68; }
+      100% { transform:translate(-2px,63px); opacity:0; }
+    }
+    @media (prefers-reduced-motion:reduce) { .snow-yard i { animation:none; } }
     .xmas-snow-puff {
       position:fixed; pointer-events:none; z-index:9999; border-radius:50%;
       background:radial-gradient(circle at 35% 30%, #ffffff, #dcecff);
@@ -26866,6 +26905,232 @@ body[data-dark="true"] #lounge-christmas-tree {
           hiPath.setAttribute('d', dHi);
         }
 
+        // The banner uses the same snow bins as the other cards. Collect only
+        // snow swept by the ball, including the gap between fast pointer events.
+        function initBannerSnow(cap, model) {
+          model.bins.fill(0.75);
+          model.rates.fill(1 / 18);
+          renderSnowPaths(cap, model);
+          cap.removeAttribute('aria-hidden');
+          const yard = document.createElement('span');
+          yard.className = 'snow-yard';
+          yard.innerHTML = `<span class="snow-bank" role="button" tabindex="0"
+            aria-label="눈덩이 만들기" title="눈을 옆으로 굴리고 눈덩이 세 개를 쌓아 보세요"></span>`;
+          cap.appendChild(yard);
+          const bank = yard.firstElementChild;
+          for (let i = 0; i < 18; i++) {
+            const flake = document.createElement('i');
+            flake.style.left = ((i + Math.random()) * 100 / 18) + '%';
+            flake.style.animationDelay = -Math.random() * 5 + 's';
+            flake.style.animationDuration = (3 + Math.random() * 2) + 's';
+            yard.appendChild(flake);
+          }
+
+          const stacks = [];
+          const heights = [0, 28, 45, 59];
+          const clampX = x => Math.max(20, Math.min(yard.clientWidth - 20, x));
+          const center = s => clampX(s.position * yard.clientWidth);
+          let drag = null;
+
+          function collect(from, to) {
+            const now = Date.now();
+            advanceHomeSnow(model, now);
+            let amount = 0;
+            for (let i = 0; i < model.N; i++) {
+              const x = (4 + 232 * i / (model.N - 1)) * yard.clientWidth / 240;
+              const distance = Math.max(0, Math.min(from, to) - x, x - Math.max(from, to));
+              const take = Math.min(model.bins[i], Math.max(0, 1 - distance / 17));
+              if (!take) continue;
+              amount += take;
+              model.bins[i] -= take;
+              model.clearedAt[i] = now;
+            }
+            if (amount) {
+              model.full = false;
+              renderSnowPaths(cap, model);
+            }
+            return amount;
+          }
+
+          function makeBall() {
+            const el = document.createElement('span');
+            el.className = 'snow-stack';
+            el.tabIndex = 0;
+            el.setAttribute('role', 'button');
+            el.innerHTML = `<svg aria-hidden="true" viewBox="0 0 48 60" fill="url(#banner-powder)">
+              <circle cx="24" cy="46" r="14"/>
+              <circle class="snow-middle" cx="24" cy="26" r="11.5"/>
+              <g class="snow-face">
+                <path d="M14 29L6 24 3 19M6 24L2 23M34 28L41 23 43 18M41 23L46 21"
+                  stroke="#915d43" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="24" cy="10" r="9"/>
+                <g fill="#26364c">
+                  <circle cx="22" cy="8.6" r="1.15"/><circle cx="29" cy="8.6" r="1.15"/>
+                  <circle cx="25" cy="26" r="1.15"/><circle cx="25" cy="31" r="1.15"/>
+                </g>
+                <ellipse cx="19.5" cy="12" rx="2" ry="1.2" fill="#ffb9ae"/>
+                <path d="M25 10Q26 9 35 12Q25 14 25 12Z" fill="#fa8a29"/>
+                <path d="M23 14q2 2 4 0" stroke="#52657f" fill="none" stroke-linecap="round"/>
+                <path d="M29 19q3 3 4 11" stroke="#d84523" stroke-width="4.5" fill="none"/>
+                <path d="M16 18q8 3 16 0" stroke="#ff6939" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                <path d="M30 26l5-1" stroke="#ffca80" stroke-width="1.5"/>
+              </g>
+            </svg>`;
+            yard.appendChild(el);
+            const ball = { el, size:1, position:0.5, scale:0.55 };
+            paint(ball);
+            return ball;
+          }
+
+          function paint(s) {
+            const label = ['','눈덩이 한 단 · 눌러서 쌓기','눈덩이 두 단 · 눌러서 완성하기','눈사람 · 눌러서 흩뜨리기'][s.size];
+            s.el.title = label;
+            s.el.setAttribute('aria-label', label);
+            s.el.dataset.size = s.size;
+            s.el.style.height = heights[s.size] + 'px';
+            s.el.style.left = center(s) + 'px';
+            s.el.style.transform = 'scale(' + s.scale + ')';
+          }
+
+          function settle(s, lift = 6) {
+            paint(s);
+            const r = s.el.getBoundingClientRect();
+            spawnPhysicsSnow(r.left + r.width / 2, r.top + 8, 0, -20, s.size === 3 ? 14 : 4);
+            if (!reduced.matches && s.el.animate) {
+              const base = s.el.style.transform;
+              s.el.animate([
+                {transform:'translateY(-' + lift + 'px) ' + base},
+                {transform:'scale(' + s.scale + ', ' + s.scale * 0.94 + ')', offset:0.72},
+                {transform:base}
+              ], {duration:180 + 20 * Math.sqrt(lift), easing:'ease-in'});
+            }
+          }
+          function addLayer(s) {
+            s.size++;
+            s.scale = 1;
+            settle(s);
+          }
+
+          function tap(s, x, keyboard = false) {
+            if (!s) {
+              const width = yard.clientWidth;
+              if (keyboard) {
+                x = 22;
+                while (x <= width - 20 && stacks.some(other => Math.abs(center(other) - x) < 38)) x += 40;
+              }
+              if (x > width - 20 || stacks.some(other => Math.abs(center(other) - x) < 38)) return;
+              const ball = makeBall();
+              ball.position = x / width;
+              ball.scale = Math.min(1, 0.65 + collect(x - 9, x + 9) * 0.08);
+              stacks.push(ball);
+              settle(ball);
+              if (keyboard) ball.el.focus({preventScroll:true});
+              return;
+            }
+            if (s.size < 3) {
+              collect(center(s) - 24, center(s) + 24);
+              addLayer(s);
+            } else {
+              const r = s.el.getBoundingClientRect();
+              spawnPhysicsSnow(r.left + r.width / 2, r.top + 28, 0, -65, 26);
+              stacks.splice(stacks.indexOf(s), 1);
+              s.el.remove();
+              if (keyboard) bank.focus({preventScroll:true});
+            }
+          }
+
+          function start(e) {
+            if (drag || e.button !== 0 || !e.isPrimary || !homeExposed()) return;
+            const r = yard.getBoundingClientRect();
+            const source = stacks.find(s => s.el === e.target);
+            drag = { id:e.pointerId, source, x0:e.clientX, y0:e.clientY, r,
+              x:source ? center(source) : clampX(e.clientX - r.left), amount:0 };
+            yard.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          }
+
+          function move(e) {
+            const d = drag;
+            if (!d || d.id !== e.pointerId) return;
+            const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+            if (!d.ball) {
+              if (Math.hypot(dx, dy) < 4) return;
+              d.ball = d.source || makeBall();
+              d.ball.el.classList.add('is-rolling');
+              d.initialScale = d.ball.scale;
+            }
+            const s = d.ball;
+            const x = clampX(d.source ? center(s) + dx : e.clientX - d.r.left);
+            const lift = Math.max(0, Math.min(88, -dy));
+            if (s.size === 1 && lift < 13) {
+              d.amount += collect(d.x, x);
+              s.scale = Math.min(1, d.initialScale + d.amount * 0.09);
+            }
+            d.x = x;
+            d.lift = lift;
+            d.target?.el.classList.remove('is-target');
+            d.target = stacks.find(other => s.size === 1 &&
+              other !== s && other.size < 3 && Math.abs(center(other) - x) < 32);
+            if (d.target) d.target.el.classList.add('is-target');
+            s.el.style.left = x + 'px';
+            s.el.style.transform = 'translateY(-' + lift + 'px) scale(' + s.scale + ')';
+          }
+
+          function finish(e) {
+            const d = drag;
+            if (!d || (e && d.id !== e.pointerId)) return;
+            const drop = e?.type === 'pointerup' && homeExposed();
+            if (drop) move(e);
+            drag = null;
+            if (yard.hasPointerCapture(d.id)) yard.releasePointerCapture(d.id);
+            if (!d.ball) {
+              if (drop) tap(d.source, d.x);
+              return;
+            }
+            const s = d.ball;
+            s.el.classList.remove('is-rolling');
+            if (d.target) d.target.el.classList.remove('is-target');
+            if (drop && d.target) {
+              if (d.source) stacks.splice(stacks.indexOf(s), 1);
+              s.el.remove();
+              addLayer(d.target);
+            } else if (drop && !stacks.some(other => other !== s && Math.abs(center(other) - d.x) < 38)) {
+              s.position = d.x / yard.clientWidth;
+              if (!d.source) stacks.push(s);
+              settle(s, Math.max(3, d.lift));
+            } else if (d.source) {
+              paint(s);
+            } else {
+              s.el.remove();
+            }
+          }
+
+          yard.addEventListener('pointerdown', start);
+          yard.addEventListener('pointermove', move);
+          for (const type of ['pointerup','pointercancel','lostpointercapture']) yard.addEventListener(type, finish);
+          yard.addEventListener('keydown', e => {
+            if (!['Enter',' '].includes(e.key)) return;
+            e.preventDefault();
+            if (!drag && !e.repeat) tap(stacks.find(s => s.el === e.target), 0, true);
+          });
+          new ResizeObserver(() => {
+            finish();
+            const width = yard.clientWidth;
+            if (!width) return;
+            const gap = Math.min(38, (width - 40) / Math.max(1, stacks.length - 1));
+            stacks.sort((a, b) => a.position - b.position);
+            let left = 20;
+            stacks.forEach((s, i) => {
+              const right = width - 20 - gap * (stacks.length - 1 - i);
+              const x = Math.min(right, Math.max(left, center(s)));
+              s.position = x / width;
+              left = x + gap;
+              paint(s);
+            });
+          }).observe(yard);
+          document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); });
+        }
+
         function brushSnowAt(host, clientX, clientY, isButton, vx = 0, vy = 0) {
           const cap = host.querySelector(':scope > .xmas-snow-cap');
           const m = cap && snowState.get(cap);
@@ -26985,7 +27250,7 @@ body[data-dark="true"] #lounge-christmas-tree {
         let snowPointerActive = false;
         let lastPtrX = 0, lastPtrY = 0, lastPtrT = 0;
         document.addEventListener('pointerdown', e => {
-          if (!homeExposed() || !mainScene.contains(e.target)) return;
+          if (!homeExposed() || !mainScene.contains(e.target) || e.target.closest('.snow-yard')) return;
           snowPointerActive = true;
           lastPtrX = e.clientX; lastPtrY = e.clientY; lastPtrT = performance.now();
           handleSnowPointer(e.clientX, e.clientY, 0, 0);
@@ -26994,7 +27259,7 @@ body[data-dark="true"] #lounge-christmas-tree {
         document.addEventListener('pointercancel', () => { snowPointerActive = false; }, { passive: true });
         document.addEventListener('pointermove', e => {
           const now = performance.now();
-          if (!homeExposed() || !mainScene.contains(e.target)) return;
+          if (!homeExposed() || !mainScene.contains(e.target) || e.target.closest('.snow-yard')) return;
           const rawDt = now - lastPtrT;
           const dt = Math.max(10, rawDt) / 1000;
           const vx = (lastPtrT && rawDt < 250) ? (e.clientX - lastPtrX) / dt : 0;
@@ -27140,6 +27405,14 @@ body[data-dark="true"] #lounge-christmas-tree {
             const model = createSnowModel(isBtn);
             snowState.set(cap, model);
             snowHosts.add(el);
+            if (isBanner) {
+              cap.querySelector('defs').insertAdjacentHTML('beforeend', `
+                <radialGradient id="banner-powder" cx="33%" cy="25%" r="78%">
+                  <stop stop-color="#fff"/><stop offset=".63" stop-color="#f4faff"/>
+                  <stop offset="1" stop-color="#c3dcf2"/>
+                </radialGradient>`);
+              initBannerSnow(cap, model);
+            }
           };
           cardTargets.forEach(el => attach(el, false));
           btnTargets.forEach(el => attach(el, true));
