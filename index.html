@@ -4373,11 +4373,6 @@
     #home-snow-toggle[aria-checked="true"] span { background:#197da9; }
     #home-snow-toggle[aria-checked="true"] span::after { transform:translateX(14px); }
     body[data-home-snow-off] #main-live-banner .winter-snow { display:none; }
-    .snow-yard .snow-tumble {
-      position:absolute; border-radius:50%; pointer-events:none; z-index:3;
-      background:radial-gradient(circle at 33% 25%,#fff,#f4faff 55%,#c3dcf2);
-      box-shadow:0 1px 3px #42679844;
-    }
     .snow-hand { transform-box:fill-box; transform-origin:left bottom; }
     @media (prefers-reduced-motion:no-preference) {
       .snow-yard .snow-stack:not(.is-rolling) .snow-eyes {
@@ -27434,35 +27429,100 @@ body[data-dark="true"] #lounge-christmas-tree {
           }
 
           function remove(s) {
-            stacks.splice(stacks.indexOf(s), 1);
+            const index = stacks.indexOf(s);
+            if (index >= 0) stacks.splice(index,1);
             s.el.remove();
           }
 
-          function settle(s, fall = 3, stacked = false) {
-            draw(s);
-            fit();
-            if (!gazeFrame) gazeFrame = requestAnimationFrame(updateGaze);
-            if (reduced.matches || !s.el.animate) return;
-            const n = s.layers.length;
-            const distance = clamp(fall, 3, 360);
-            const tall = n > 3 && stacked;
-            const tilt = (top(s).dx < 0 ? -1 : 1) * Math.min(tall ? 8 : 2, 720/(s.height*zoom));
-            // Keep the feet planted as the new weight settles. Taller stacks sway more.
-            const duration = (tall ? 610 : 320) + Math.min(230, Math.sqrt(distance)*16);
-            const frames = [
-              {transform:'translateY(-' + (stacked ? 0 : distance) + 'px)', easing:'ease-in'},
-              {transform:'scale(1.035,.94)', offset:.28, easing:'ease-out'},
-              {transform:'rotate(' + tilt + 'deg) scale(.99,1.018)', offset:.48},
-              {transform:'rotate(' + -tilt*.57 + 'deg)', offset:.69},
-              {transform:'rotate(' + tilt*.21 + 'deg)', offset:.86},
-              {transform:'none'}
-            ];
-            s.el.animate(frames,{duration});
-            if (stacked) {
-              const hand = s.el.querySelector('.snow-hand');
-              hand?.animate([0,-32,8,-29,0].map(a => ({transform:'rotate('+a+'deg)'})),
-                {delay:duration*.5,duration:570,easing:'ease-in-out'});
+          // Distances are CSS pixels and time is in milliseconds. Treat each
+          // snowball as a sphere of uniform density, with a compacted contact patch.
+          const gravity = .0046;
+          const mass = b => b.r ** 3;
+          function imbalance(s) {
+            let weight = 0, moment = 0, failure = null;
+            for (let i = s.layers.length - 1; i >= 0; i--) {
+              const b = s.layers[i], support = s.layers[Math.max(0,i-1)];
+              weight += mass(b);
+              moment += mass(b)*b.x;
+              const arm = moment/weight - support.x;
+              const foot = support.r * (i ? .56 : .68);
+              if (Math.abs(arm) > foot) {
+                failure = {cut:i, dir:Math.sign(arm), excess:Math.abs(arm)-foot};
+              }
             }
+            return failure;
+          }
+
+          // Split at the lowest failed joint. Every detached layer becomes a
+          // normal, reusable ball. Its initial position is the pre-impact centre.
+          function breakApart(s, cut, dir, kick) {
+            const pivot = cut ? s.layers[cut-1].y : 0;
+            const loose = s.layers.splice(cut);
+            if (cut) draw(s);
+            else remove(s);
+            const falls = [];
+            let distance = 0;
+            for (const b of loose) {
+              const x = s.x + b.x*zoom, y = Math.max(0,(b.y-b.r)*zoom);
+              const lever = Math.max(0,(b.y-pivot)*zoom);
+              distance += Math.max(9,b.r*zoom);
+              const travel = Math.max(distance,lever*.63 + kick*55);
+              const dest = clamp(s.x + dir*travel,0,yard.clientWidth);
+              const radius = b.r*zoom;
+              b.dx = 0;
+              const ball = makeStack([b],dest);
+              stacks.push(ball);
+              falls.push({ball,x,y,radius,lever,dir,kick});
+              distance += Math.max(9,b.r*zoom);
+            }
+            return falls;
+          }
+
+          function landPieces(falls, delay, oldBottom) {
+            if (!falls.length || reduced.matches) return;
+            const shift = yard.getBoundingClientRect().bottom - oldBottom;
+            for (const {ball,x,y,radius,lever,dir,kick} of falls) {
+              if (!ball.el.animate) continue;
+              const speed = Math.min(.34, .055 + kick*.16 + lever*.001);
+              const time = (speed+Math.sqrt(speed*speed+2*gravity*y))/gravity;
+              const duration = Math.max(170,time + 110);
+              const frames = [];
+              for (let k=0;k<=20;k++) {
+                const t = duration*k/20, u = t/duration;
+                const bounce = Math.min(6, y*.07+kick*3);
+                const above = t < time ? y + speed*t - gravity*t*t/2 :
+                  bounce*Math.sin(Math.PI*(t-time)/(duration-time));
+                const dx = (x-ball.x)*(1-u)**2;
+                const dy = -above - shift*(1-u);
+                const angle = dir*180*(u-1)*Math.min(1,Math.abs(x-ball.x)/(Math.PI*Math.max(2,radius)));
+                frames.push({transform:'translate('+dx+'px,'+dy+'px) rotate('+angle+'deg)'});
+              }
+              if (delay) {
+                frames[0].opacity = 0;
+                frames[1].opacity = 1;
+              }
+              ball.el.animate(frames,{delay,duration,fill:'backwards'});
+            }
+          }
+
+          function settle(s, stacked = false) {
+            draw(s);
+            const failure = imbalance(s);
+            if (failure) {
+              const bottom = yard.getBoundingClientRect().bottom;
+              const kick = Math.min(.85, Math.sqrt(2*gravity*failure.excess*zoom)+.16);
+              const falls = breakApart(s,failure.cut,failure.dir,kick);
+              fit();
+              landPieces(falls,0,bottom);
+            } else {
+              fit();
+              if (!reduced.matches && stacked && s.el.animate) {
+                s.el.querySelector('.snow-hand')?.animate([0,-32,8,-29,0].map(a => ({
+                  transform:'rotate('+a+'deg)'
+                })), {duration:570,easing:'ease-in-out'});
+              }
+            }
+            if (!gazeFrame) gazeFrame = requestAnimationFrame(updateGaze);
           }
 
           function melt(s) {
@@ -27523,7 +27583,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             const b = layer(Math.sqrt(area*packing));
             if (s) {
               s.layers.push(b);
-              settle(s,3,true);
+              settle(s,true);
             } else {
               const ball = makeStack([b], x);
               stacks.push(ball);
@@ -27568,129 +27628,153 @@ body[data-dark="true"] #lounge-christmas-tree {
             d.vy = dt > 0 && dt <= 110 ? (e.clientY - a.clientY) / dt : 0;
           }
 
-          // Follow a released ball in screen pixels, testing the actual round layers.
-          // A gentle placement always wins over a throw near the top of a stack.
-          function traceBall(d) {
-            const s = d.ball, r = s.layers[0].r * zoom;
-            const vx = clamp(d.vx, -1.65, 1.65), vy = clamp(d.vy, -1.2, 1.2);
-            const width = yard.clientWidth;
-            const frames = [];
-            for (let ms = 0; ms <= 900; ms += 6) {
-              const x = s.x + ms*vx;
-              const lift = d.lift - ms*vy - .0025*ms*ms;
-              frames.push({transform:'translate(' + (x-s.x) + 'px,' + (d.lift-lift) + 'px)'});
-              const flight = {x, lift:Math.max(0,lift), frames, duration:Math.max(50,ms)};
-              if (x < 0 || x > width) return {...flight, off:true};
-              for (const other of stacks) {
-                if (other === s || other === d.source) continue;
-                for (const b of other.layers) {
-                  const dx = other.x + b.x*zoom - x, dy = b.y*zoom - (lift+r);
-                  if (dx*vx < 0 || dx*dx + dy*dy > (r+b.r*zoom)**2) continue;
-                  return {...flight, hit:other};
+          function sideThrow(d,e) {
+            return Math.abs(d.vx) > .78 && Math.abs(d.vx) > 1.25*Math.abs(d.vy) &&
+              Math.abs(e.clientX-d.x0) > 25;
+          }
+
+          // Integrate a ballistic path, sweeping the bottom ball against all
+          // exposed layers. The floor stops a fall. Only a side flick can exit.
+          function flightPath(s,x,height,vx,vy,toss) {
+            const rect = yard.getBoundingClientRect();
+            const r = s.layers[0].r*zoom;
+            const path = [];
+            const incoming = s.layers.reduce((sum,b) => sum+mass(b),0);
+            const time = (Math.sqrt(vy*vy + 2*gravity*height)-vy)/gravity;
+            const steps = Math.max(1,Math.ceil(time/4));
+            for (let k = 0; k <= steps; k++) {
+              const t = time*k/steps;
+              const px = x + vx*t;
+              const y = Math.max(0,height-vy*t-gravity*t*t/2);
+              if (k%3 === 0 || k === steps) path.push({x:px,y,t});
+              if (toss && (rect.left+px < -r || rect.left+px > innerWidth+r)) {
+                return {off:true,x:px,y,t,path};
+              }
+              for (const target of stacks) {
+                if (target === s) continue;
+                for (let i=target.layers.length-1;i>=0;i--) {
+                  const b = target.layers[i];
+                  const dx = target.x + b.x*zoom - px;
+                  const dy = y + r - b.y*zoom;
+                  const reach = r + b.r*zoom;
+                  if (dx*dx + dy*dy > reach*reach) continue;
+                  const speed = vy+gravity*t;
+                  const normal = (vx*dx + speed*dy)/Math.max(.01,Math.hypot(dx,dy));
+                  if (normal <= 0 || (!toss && dy < 0)) continue;
+                  const dir = Math.sign(vx || dx || top(target).x || (px < rect.width/2 ? 1 : -1));
+                  const kick = normal * 2*incoming/(incoming+mass(b));
+                  return {x:px,y,t,path,target,i,dir,kick};
                 }
               }
-              if (lift <= 0) return flight;
             }
-            return {off:true};
+            return {x:x+vx*time,y:0,t:time,path};
           }
 
-          function deposit(x, radius) {
-            const width = yard.clientWidth;
-            const reach = clamp(radius * 2, 20, width * .4);
-            for (let i = 0; i < model.N; i++) {
-              const dist = Math.abs(width * (4 + 232*i/(model.N-1))/240 - x);
-              if (dist >= reach) continue;
-              model.bins[i] = Math.min(1, model.bins[i] + .75*(1-dist/reach)**2);
-              model.clearedAt[i] = 0;
-            }
-            renderSnowPaths(cap, model);
-          }
-
-          function tumble(victim, d, delay) {
-            if (reduced.matches || !victim.el.animate) return;
-            const copy = victim.el.cloneNode(true);
-            copy.removeAttribute('tabindex');
-            copy.setAttribute('aria-hidden','true');
-            copy.style.pointerEvents = 'none';
-            yard.appendChild(copy);
-            const dir = Math.sign(d.vx) || 1;
-            copy.animate([{transform:'none',opacity:1},
-              {transform:'rotate(' + dir*10 + 'deg)',opacity:1,offset:.55},
-              {transform:'rotate(' + dir*16 + 'deg)',opacity:0}],
-              {delay,duration:125,fill:'both'}).finished.then(() => copy.remove(), () => copy.remove());
-            // Keep even extremely tall stacks inexpensive on mobile.
-            const stride = Math.max(1, Math.ceil(victim.layers.length/14));
-            for (let i = victim.layers.length-1; i >= 0; i -= stride) {
-              const b = victim.layers[i], chip = document.createElement('span');
-              const r = b.r*zoom, y = (b.y-b.r)*zoom;
-              chip.className = 'snow-tumble';
-              chip.style.left = (victim.x+b.x*zoom-r) + 'px';
-              chip.style.bottom = y + 'px';
-              chip.style.width = chip.style.height = 2*r+'px';
-              yard.appendChild(chip);
-              const v = rand(.07,.22), g = .005;
-              const duration = Math.min(760,(v+Math.sqrt(v*v+2*g*y))/g + 70);
-              const speed = dir*rand(.04,.17);
-              const frames = Array.from({length:13}, (_, k) => {
-                const t = duration*k/12;
-                return {transform:'translate('+speed*t+'px,'+Math.min(y,.5*g*t*t-v*t)+'px)',
-                  opacity:k===0 ? 0 : Math.min(1,(12-k)/4)};
+          function impactSnow(f) {
+            if (reduced.matches || !yard.animate) return;
+            const force = Math.min(1.6,f.kick);
+            for (let i=0;i<9;i++) {
+              const p = document.createElement('span');
+              p.className = 'snow-puff';
+              p.style.left = f.x+'px';
+              p.style.bottom = f.y+'px';
+              yard.appendChild(p);
+              const vx = rand(-.24,.24)*force, vy = rand(.16,.46)*force;
+              const frames = Array.from({length:9}, (_,k) => {
+                const t = k*30;
+                return {transform:'translate('+vx*t+'px,'+(.5*gravity*t*t-vy*t)+'px)',
+                  opacity:k ? (8-k)/7 : 0};
               });
-              chip.animate(frames,{delay:delay+40,duration,fill:'both'}).finished
-                .then(() => chip.remove(), () => chip.remove());
+              p.animate(frames,{delay:f.t,duration:240,fill:'backwards'}).finished
+                .then(() => p.remove(), () => p.remove());
             }
           }
 
-          function scatter(d, flight = null) {
-            const s = d.ball;
-            if (!reduced.matches && s.el.animate) {
-              const x = clamp(d.vx * 145, -200, 200);
-              const y = clamp(d.vy * 110, -155, 85);
-              const ghost = s.el.cloneNode(true);
-              ghost.removeAttribute('tabindex');
-              ghost.setAttribute('aria-hidden', 'true');
-              ghost.style.pointerEvents = 'none';
-              ghost.style.zIndex = '3';
-              ghost.classList.add('snow-flight');
-              yard.appendChild(ghost);
-              if (!gazeFrame) gazeFrame = requestAnimationFrame(updateGaze);
-              if (flight) {
-                ghost.animate(flight.frames, {duration:flight.duration, fill:'forwards'})
-                  .finished.then(() => ghost.remove(), () => ghost.remove());
-              } else ghost.animate([0,.25,.5,.75,1].map(t => ({
-                transform:'translate(' + x*t + 'px,' + (y*t + 75*t*t) + 'px) rotate(' +
-                  x*t*.4 + 'deg) scale(' + (1 - .65*t*t) + ')', opacity:1-t*t
-              })), {duration:260}).finished.then(() => ghost.remove(), () => ghost.remove());
-              for (let i = 0; i < 12; i++) {
-                const flake = document.createElement('span');
-                flake.className = 'snow-puff';
-                flake.style.left = (flight?.x ?? s.x) + 'px';
-                flake.style.bottom = ((flight?.lift ?? d.lift) + s.layers[0].r * zoom) + 'px';
-                yard.appendChild(flake);
-                const drift = rand(-44,44), rise = rand(10,40);
-                flake.animate([
-                  {transform:'translate(0,0)',opacity:0},
-                  {transform:'translate(0,0)',opacity:1,offset:.025},
-                  {transform:'translate(' + drift*.6 + 'px,' + -rise + 'px)', opacity:.95},
-                  {transform:'translate(' + drift + 'px,14px)', opacity:0}
-                ], {delay:flight?.duration || 0, fill:'backwards', duration:rand(310,540)}).finished.then(() => flake.remove(), () => flake.remove());
+          function release(s,x,height,vx,vy,toss) {
+            const width = yard.clientWidth;
+            const bottom = yard.getBoundingClientRect().bottom;
+            const startScale = zoom;
+            const v = toss ? clamp(vx,-1.9,1.9) : 0;
+            const down = clamp(vy,-.95,1.45);
+            const f = flightPath(s,x,Math.max(0,height),v,down,toss);
+            if (f.off) {
+              remove(s);
+              fit();
+              if (!reduced.matches && s.el.animate) {
+                const ghost = s.el;
+                ghost.removeAttribute('tabindex');
+                ghost.setAttribute('aria-hidden','true');
+                ghost.style.pointerEvents = 'none';
+                ghost.classList.add('snow-flight');
+                yard.appendChild(ghost);
+                place(s,0);
+                const frames = f.path.concat(f).map(p => ({
+                  transform:'translate('+p.x+'px,'+(-p.y)+'px)'
+                }));
+                ghost.animate(frames,{duration:Math.max(70,f.t)}).finished
+                  .then(() => ghost.remove(), () => ghost.remove());
               }
+              return;
             }
-            if (flight) {
-              const victim = flight.hit;
-              if (victim) {
-                tumble(victim,d,flight.duration);
-                remove(victim);
+
+            let falls = [], landingX = f.x;
+            if (f.target) {
+              const hit = f.target, layerHit = hit.layers[f.i];
+              const lever = layerHit.y / Math.max(1,hit.height);
+              const impulse = f.kick*(.72+.62*lever);
+              const radius = (s.layers[0].r+layerHit.r)*zoom;
+              impactSnow(f);
+              if (hit.layers.length > 1 && impulse > .42) {
+                if (f.t > 0 && !reduced.matches && hit.el.animate) {
+                  const copy = hit.el.cloneNode(true);
+                  copy.removeAttribute('tabindex');
+                  copy.setAttribute('aria-hidden','true');
+                  copy.style.pointerEvents = 'none';
+                  yard.appendChild(copy);
+                  copy.animate([{opacity:1},{opacity:1}],{duration:f.t}).finished
+                    .then(() => copy.remove(), () => copy.remove());
+                }
+                const cut = impulse > .77 ? 0 : Math.max(1,f.i);
+                falls = breakApart(hit,cut,f.dir,impulse);
+              } else if (hit.layers.length === 1) {
+                hit.position = clamp((hit.x + f.dir*impulse*55)/width,0,1);
               }
-              deposit(flight.x, (victim || s).layers[0].r * zoom);
+              landingX -= f.dir*Math.max(8,radius*.62);
             }
-            if (s === d.source) remove(s);
-            else s.el.remove();
+            s.position = clamp(landingX/width,0,1);
+            if (!stacks.includes(s)) stacks.push(s);
             fit();
+            landPieces(falls,f.t,bottom);
+            if (reduced.matches || !s.el.animate) return;
+            const shift = yard.getBoundingClientRect().bottom-bottom;
+            const tail = f.target ? Math.sqrt(2*f.y/gravity)+115 : 0;
+            const total = f.t + tail;
+            if (total < 24) return;
+            const frames = [];
+            function frame(px,y,t) {
+              const u = Math.min(1,t/total);
+              const dx = px-s.x + (f.target ? 0 : (s.x-f.x)*u*u);
+              const dy = -y-shift*(1-u);
+              const scale = 1 + (startScale/zoom-1)*(1-u);
+              frames.push({offset:u,transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'});
+            }
+            for (const p of f.path) if (p.t < f.t) frame(p.x,p.y,p.t);
+            if (f.target) {
+              frame(f.x,f.y,f.t);
+              for (let k=1;k<14;k++) {
+                const u=k/14, t=u*tail;
+                const y=Math.max(0,f.y+.12*t-gravity*t*t/2);
+                frame(f.x+(s.x-f.x)*u,y,f.t+t);
+              }
+            }
+            frames.push({offset:1,transform:'none'});
+            s.el.classList.add('snow-flight');
+            const motion = s.el.animate(frames,{duration:total});
+            const done = () => s.el.classList.remove('snow-flight');
+            motion.finished.then(done,done);
+            if (!gazeFrame) gazeFrame = requestAnimationFrame(updateGaze);
           }
 
-          // The original yard keeps pointer capture. Only the receiving yard owns
-          // the new DOM node and SVG paint references after a transfer.
           // Use the destination's scale and actual head coordinates for both
           // the preview and the final join, even above the yard's normal height.
           function supportAt(x, base, touch, exclude, y = null) {
@@ -27708,8 +27792,11 @@ body[data-dark="true"] #lounge-christmas-tree {
                   y > topY + pad + Math.min(36,base.r*zoom))) continue;
               const score = Math.abs(delta) + (y == null ? 0 : Math.abs(y-topY)*.25);
               if (best && best.score <= score) continue;
-              const limit = Math.min(head.r,base.r)*.72;
-              const offset = clamp(delta/zoom, -limit, limit);
+              // Allow genuinely unbalanced drops, with a small centering dead
+              // zone so that an aligned finger can still build a tall tower.
+              const limit = head.r*.9;
+              const dead = touch ? 5 : 2;
+              const offset = clamp(Math.sign(delta)*Math.max(0,Math.abs(delta)-dead)/zoom,-limit,limit);
               const spacing = head.r + base.r - .26*Math.min(head.r,base.r);
               const lift = (head.y + Math.sqrt(spacing*spacing-offset*offset) - base.r)*zoom;
               best = {target, offset, score, lift, x:cx+offset*zoom, scale:zoom};
@@ -27717,22 +27804,25 @@ body[data-dark="true"] #lounge-christmas-tree {
             return best;
           }
 
-          function joinStack(layers, snap, fall = 0) {
+          function joinStack(layers, snap) {
             layers[0].dx = snap.offset;
             snap.target.layers = snap.target.layers.concat(layers);
-            settle(snap.target, fall, true);
+            settle(snap.target, true);
           }
 
           const site = {
             yard, collect, supportAt,
-            receive(layers, x, snap) {
+            receive(layers, x, snap, height, vx, vy, toss) {
               if (snap && stacks.includes(snap.target)) {
                 joinStack(layers,snap);
                 return;
               }
-              const ball = makeStack(layers, x);
-              stacks.push(ball);
-              settle(ball);
+              const ball = makeStack(layers,x);
+              if (toss || height > 8) release(ball,x,toss ? Math.max(20,height) : height,vx,vy,toss);
+              else {
+                stacks.push(ball);
+                settle(ball);
+              }
             }
           };
           snowSites.set(cap, site);
@@ -27751,12 +27841,35 @@ body[data-dark="true"] #lounge-christmas-tree {
               const x = e.clientX - rect.left, y = rect.bottom - e.clientY;
               const margin = d.touch ? 14 : 6;
               if (x < -margin || x > rect.width + margin || y < -margin) continue;
-              const snap = other.supportAt(x,d.ball.layers[0],d.touch,null,y);
+              const snap = sideThrow(d,e) || (d.vy > .65 && y > 16) ? null :
+                other.supportAt(x,d.ball.layers[0],d.touch,null,y);
               if (!snap && y > rect.height + margin) continue;
               const distance = snap ? snap.score : 1000 + Math.abs(y - 12) + 2*Math.max(0,-x,x-rect.width);
               if (distance < score) {
                 score = distance;
                 best = {site:other, x:clamp(x,0,rect.width), y, rect, snap};
+              }
+            }
+            return best;
+          }
+
+          // Between cards, catch the drop on the first bank beneath the pointer.
+          // When no bank lies below, keep the object on the last reachable bank.
+          function bankBelow(e) {
+            let best = null, score = Infinity;
+            for (const h of snowHosts) {
+              if (!h.isConnected) continue;
+              const receiver = snowSites.get(h.querySelector(':scope > .xmas-snow-cap'));
+              if (!receiver) continue;
+              const rect = receiver.yard.getBoundingClientRect();
+              if (!rect.width) continue;
+              const x = e.clientX - rect.left, y = rect.bottom - e.clientY;
+              const miss = Math.max(0,-x,x-rect.width);
+              const distance = (y < -8 ? 100000 : 0) + (miss > 10 ? 10000 : 0) +
+                Math.abs(y) + 2*miss;
+              if (distance < score) {
+                best = {site:receiver,x:clamp(x,0,rect.width),y,rect,snap:null};
+                score = distance;
               }
             }
             return best;
@@ -27779,7 +27892,8 @@ body[data-dark="true"] #lounge-christmas-tree {
             const scale = snap ? snap.scale : Math.min(zoom, 106/s.width, 128/s.height);
             const w = s.width*scale, h = s.height*scale;
             const cx = next ? next.rect.left + (snap?.x ?? next.x) : e.clientX;
-            const bottom = next ? next.rect.bottom - (snap?.lift || 0) : e.clientY - (d.touch ? 22 : 4);
+            const bottom = next ? next.rect.bottom - (snap?.lift ?? Math.max(0,next.y-14)) :
+              e.clientY - (d.touch ? 22 : 4);
             Object.assign(d.preview.style, {
               width:w+'px',height:h+'px', left:clamp(cx-s.left*scale,0,innerWidth-w)+'px',
               top:Math.max(0,bottom-h)+'px'
@@ -27923,12 +28037,11 @@ body[data-dark="true"] #lounge-christmas-tree {
             const width = yard.clientWidth;
             const rawX = d.startX + dx;
             const x = clamp(rawX, 0, width);
-            const high = Math.max(yard.clientHeight + d.room, d.baseLift);
-            const lift = clamp(d.baseLift - dy, 0, high + 56);
+            const lift = Math.max(0, d.baseLift - dy);
             d.lift = lift;
             const pointerX = e.clientX - yard.getBoundingClientRect().left;
             const sideMargin = d.touch ? 5 : 10;
-            d.outside = pointerX < -sideMargin || pointerX > width + sideMargin || dy - d.baseLift > (d.touch ? 64 : 42);
+            d.outside = pointerX < -sideMargin || pointerX > width + sideMargin || dy - d.baseLift > 32;
             const rise = rideDrift(d,s,x,width,e);
             if (lift < 10 && !d.outside && x !== d.x && !d.wasAirborne &&
                 (!d.ride || rise <= d.ride.level + 1)) {
@@ -27945,10 +28058,11 @@ body[data-dark="true"] #lounge-christmas-tree {
             d.wasAirborne = lift >= 10 || d.outside;
             d.x = x;
             d.target?.el.classList.remove('is-target');
-            d.snap = !d.outside && lift >= (d.touch ? 13 : 9)
+            d.snap = !d.outside && lift >= (d.touch ? 13 : 9) && !sideThrow(d,e) && d.vy < .65
               ? supportAt(x,s.layers[0],d.touch,s) : null;
+            // Above the contact zone gravity takes precedence over snap-to-stack.
+            if (d.snap && lift > d.snap.lift + (d.touch ? 30 : 22)) d.snap = null;
             d.target = d.snap?.target;
-            if ((!d.target || d.target === d.source) && d.baseLift - dy > high + 50) d.outside = true;
             landing.hidden = !d.target || d.outside;
             if (!landing.hidden) {
               d.target.el.classList.add('is-target');
@@ -27957,7 +28071,7 @@ body[data-dark="true"] #lounge-christmas-tree {
               landing.style.left = (d.snap.x - size/2) + 'px';
               landing.style.bottom = d.snap.lift + 'px';
             }
-            s.el.classList.toggle('is-discarding', d.outside);
+            s.el.classList.toggle('is-discarding', d.outside && sideThrow(d,e));
             const visibleX = clamp(x, s.left * zoom, width - (s.width - s.left) * zoom);
             place(s, d.outside ? clamp(rawX, 0, width) : visibleX, lift + rise - clamp(dy - d.baseLift, 0, 48));
           }
@@ -27968,12 +28082,11 @@ body[data-dark="true"] #lounge-christmas-tree {
             let drop = e?.type === 'pointerup' && snowExposed();
             if (drop) move(e);
             if (d.frame) cancelAnimationFrame(d.frame);
-            const transfer = drop && d.over;
-            // A missed destination on a slow carry must not delete a built stack.
-            if (d.preview && !transfer) {
-              if (d.held || d.scrolled || Math.hypot(d.vx,d.vy) < .75) drop = false;
-              else d.outside = true;
-            }
+            const tossing = drop && d.ball && sideThrow(d,e) &&
+              (d.preview || d.outside || d.lift > 15);
+            const transfer = drop && d.ball && (d.over ||
+              ((d.preview || (d.outside && !tossing)) ? bankBelow(e) : null));
+            const airborne = !!d.preview && !d.over;
             clearCarry(d);
             drag = null;
             landing.hidden = true;
@@ -28001,57 +28114,24 @@ body[data-dark="true"] #lounge-christmas-tree {
               return;
             }
             if (transfer) {
+              const height = Math.max(0, transfer.y + (airborne ? (d.touch ? 22 : 4) : -14));
               if (s === d.source) remove(s);
               else s.el.remove();
-              fit();
-              transfer.site.receive(s.layers,transfer.x,transfer.snap);
-              return;
-            }
-            // Require a distinct lift and a brisk sideways release. Ordinary rolling,
-            // including the 100th stroke, cannot knock over another snowman.
-            const single = s.layers.length === 1;
-            const flick = single && d.lift > 18 && Math.abs(d.vx) > .78 &&
-              Math.abs(d.vx) > Math.abs(d.vy) && Math.abs(e.clientX - d.x0) > 25;
-            const highDrop = single && d.lift > Math.max(84, d.baseLift + 70) && Math.abs(d.vx) < .4 && d.vy >= -.2;
-            if (!d.outside && !d.target && (flick || highDrop)) {
-              const flight = traceBall(d);
-              if (flight.off) {
-                scatter(d);
-              } else if (flight.hit || highDrop || flight.duration > 225) {
-                scatter(d, flight);
-              } else {
-                s.position = flight.x / yard.clientWidth;
-                if (s !== d.source) stacks.push(s);
-                const start = s.x;
-                fit();
-                if (!reduced.matches && s.el.animate) {
-                  const offset = start - s.x;
-                  const frames = flight.frames.map(frame => ({
-                    transform:'translate(' + offset + 'px,' + (-d.lift) + 'px) ' + frame.transform
-                  }));
-                  frames.push({transform:'translate(0,0)'});
-                  s.el.animate(frames, {duration:flight.duration});
-                }
-              }
-              return;
-            }
-            // Project only lifted throws, so fast strokes along the bank still grow the base.
-            const projectedX = d.x + d.vx * 150;
-            const thrown = (!d.target || d.target === d.source) && d.lift > 18 &&
-              ((Math.abs(d.vx) > .85 && (projectedX < 0 || projectedX > yard.clientWidth)) ||
-               (d.vy < -1 && d.lift > d.baseLift + 30));
-            if (d.outside || thrown) {
-              scatter(d);
-              return;
-            }
-            if (d.target) {
+              if (transfer.site !== site) fit();
+              transfer.site.receive(s.layers,transfer.x,transfer.snap,height,
+                d.vx,d.vy,!!tossing);
+            } else if (d.target) {
               if (s === d.source) remove(s);
               else s.el.remove();
-              joinStack(s.layers, d.snap, d.lift - d.target.height * zoom);
+              joinStack(s.layers, d.snap);
+            } else if (tossing || d.lift > 9) {
+              const rect = yard.getBoundingClientRect();
+              const x = tossing ? e.clientX-rect.left : s.x;
+              release(s,x,Math.max(tossing ? 20 : 0,d.lift),d.vx,d.vy,!!tossing);
             } else {
               s.position = s.x / yard.clientWidth;
               if (s !== d.source) stacks.push(s);
-              settle(s, d.lift + (d.ride?.height || 0));
+              settle(s);
             }
           }
 
