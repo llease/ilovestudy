@@ -27063,74 +27063,49 @@ body[data-dark="true"] #lounge-christmas-tree {
         }
 
         function renderSnowPaths(cap, m) {
-          const baseY = 20.5;
-          const maxLift = 18;
+          const path = cap.querySelector('.sn-main');
+          if (!path) return;
           const { N, bins, profile, droop } = m;
-          const mainPath = cap.querySelector('.sn-main');
-          const hiPath = cap.querySelector('.sn-hi');
-          if (!mainPath || !hiPath) return;
-
-          let dMain = '';
-          let dHi = '';
-          const stepX = 232 / (N - 1);
-          const xAt = i => 4 + i * stepX;
-
+          const base = 20.5, step = 232 / (N - 1);
+          const x = i => 4 + step*i;
+          // Ease shallow deposits in from zero. Each patch is one filled shape,
+          // with no stroke connecting distant peaks across a cleared track.
+          const depth = i => {
+            const h = bins[i]*profile[i];
+            const t = Math.min(1, Math.max(0, (h-.025)/.06));
+            return h*t*t*(3-2*t);
+          };
+          const pt = (a,b) => a.toFixed(2)+' '+b.toFixed(3);
+          let outline = '';
+          function curve(points) {
+            for (let j = 1; j < points.length-1; j++) {
+              const [a,b] = points[j], [c,d] = points[j+1];
+              outline += 'Q'+pt(a,b)+' '+pt((a+c)/2,(b+d)/2);
+            }
+            const end = points[points.length-1];
+            outline += 'Q'+pt(...end)+' '+pt(...end);
+          }
           let i = 0;
           while (i < N) {
-            while (i < N && bins[i] * profile[i] < 0.025) i++;
-            if (i >= N) break;
-            const start = i;
-            while (i < N && bins[i] * profile[i] >= 0.025) i++;
-            const end = i - 1;
-
-            const leftX = Math.max(2, xAt(start) - stepX * 0.5);
-            const rightX = Math.min(238, xAt(end) + stepX * 0.5);
-            const pts = [[leftX, baseY]];
-            for (let k = start; k <= end; k++) {
-              const h = Math.min(1.15, bins[k] * profile[k]);
-              pts.push([xAt(k), baseY - h * maxLift]);
+            if (!depth(i)) { i++; continue; }
+            const first = i;
+            const upper = [], lower = [];
+            while (i < N && depth(i) > 0) {
+              const h = depth(i);
+              upper.push([x(i), base - 18*h]);
+              lower.push([x(i), base + droop[i]*Math.min(1,h*1.4)]);
+              i++;
             }
-            pts.push([rightX, baseY]);
-
-            dMain += `M ${pts[0][0].toFixed(1)} ${(baseY + 0.3).toFixed(1)} `;
-            for (let k = 0; k < pts.length - 1; k++) {
-              const p0 = pts[k], p1 = pts[k + 1];
-              const mx = ((p0[0] + p1[0]) * 0.5).toFixed(1);
-              const my = ((p0[1] + p1[1]) * 0.5).toFixed(1);
-              dMain += `Q ${p0[0].toFixed(1)} ${p0[1].toFixed(1)}, ${mx} ${my} `;
-            }
-            const last = pts[pts.length - 1];
-            dMain += `T ${last[0].toFixed(1)} ${(baseY + 0.4).toFixed(1)} `;
-
-            for (let k = end; k >= start; k--) {
-              const h = bins[k] * profile[k];
-              const yUnder = baseY + droop[k] * Math.min(1, h * 1.4);
-              const xPrev = k === start ? leftX : xAt(k - 1);
-              const xm = ((xAt(k) + xPrev) * 0.5).toFixed(1);
-              dMain += `Q ${xAt(k).toFixed(1)} ${yUnder.toFixed(1)}, ${xm} ${(baseY + 0.4).toFixed(1)} `;
-            }
-            dMain += 'Z ';
-
-            if (end - start >= 1) {
-              const hiPts = [];
-              for (let k = start; k <= end; k++) {
-                const h = bins[k] * profile[k];
-                if (h > 0.34) hiPts.push([xAt(k), baseY - h * maxLift + 1.4]);
-              }
-              if (hiPts.length >= 2) {
-                dHi += `M ${hiPts[0][0].toFixed(1)} ${hiPts[0][1].toFixed(1)} `;
-                for (let k = 1; k < hiPts.length; k++) {
-                  const p0 = hiPts[k - 1], p1 = hiPts[k];
-                  const mx = ((p0[0] + p1[0]) * 0.5).toFixed(1);
-                  const my = ((p0[1] + p1[1]) * 0.5).toFixed(1);
-                  dHi += `Q ${p0[0].toFixed(1)} ${p0[1].toFixed(1)}, ${mx} ${my} `;
-                }
-              }
-            }
+            const left = [Math.max(2,x(first-1)),base];
+            const right = [Math.min(238,x(i)),base];
+            outline += 'M'+pt(...left);
+            const startTangent = [left[0]+step*.28,base];
+            const endTangent = [right[0]-step*.28,base];
+            curve([left,startTangent,...upper,endTangent,right]);
+            curve([right,endTangent,...lower.reverse(),startTangent,left]);
+            outline += 'Z';
           }
-
-          mainPath.setAttribute('d', dMain);
-          hiPath.setAttribute('d', dHi);
+          path.setAttribute('d', outline);
         }
 
         // Snow at terminal velocity moves in page coordinates. In the viewport
@@ -27716,9 +27691,45 @@ body[data-dark="true"] #lounge-christmas-tree {
 
           // The original yard keeps pointer capture. Only the receiving yard owns
           // the new DOM node and SVG paint references after a transfer.
+          // Use the destination's scale and actual head coordinates for both
+          // the preview and the final join, even above the yard's normal height.
+          function supportAt(x, base, touch, exclude, y = null) {
+            let best = null;
+            for (const target of stacks) {
+              if (target === exclude) continue;
+              const head = top(target);
+              const cx = target.x + head.x*zoom;
+              const delta = x - cx;
+              const reach = Math.max(touch ? 23 : 18, (head.r + base.r)*zoom*.85);
+              const pad = touch ? 24 : 14;
+              const topY = (head.y + head.r)*zoom;
+              if (Math.abs(delta) >= reach) continue;
+              if (y != null && (y < Math.max(0,(head.y-head.r)*zoom-pad*.4) ||
+                  y > topY + pad + Math.min(36,base.r*zoom))) continue;
+              const score = Math.abs(delta) + (y == null ? 0 : Math.abs(y-topY)*.25);
+              if (best && best.score <= score) continue;
+              const limit = Math.min(head.r,base.r)*.72;
+              const offset = clamp(delta/zoom, -limit, limit);
+              const spacing = head.r + base.r - .26*Math.min(head.r,base.r);
+              const lift = (head.y + Math.sqrt(spacing*spacing-offset*offset) - base.r)*zoom;
+              best = {target, offset, score, lift, x:cx+offset*zoom, scale:zoom};
+            }
+            return best;
+          }
+
+          function joinStack(layers, snap, fall = 0) {
+            layers[0].dx = snap.offset;
+            snap.target.layers = snap.target.layers.concat(layers);
+            settle(snap.target, fall, true);
+          }
+
           const site = {
-            yard, collect,
-            receive(layers, x) {
+            yard, collect, supportAt,
+            receive(layers, x, snap) {
+              if (snap && stacks.includes(snap.target)) {
+                joinStack(layers,snap);
+                return;
+              }
               const ball = makeStack(layers, x);
               stacks.push(ball);
               settle(ball);
@@ -27736,14 +27747,16 @@ body[data-dark="true"] #lounge-christmas-tree {
               const other = snowSites.get(h.querySelector(':scope > .xmas-snow-cap'));
               if (!other) continue;
               const rect = other.yard.getBoundingClientRect();
-              if (!rect.width || rect.bottom < 0 || rect.top > innerHeight) continue;
+              if (!rect.width || rect.bottom < 0) continue;
               const x = e.clientX - rect.left, y = rect.bottom - e.clientY;
               const margin = d.touch ? 14 : 6;
-              if (x < -margin || x > rect.width + margin || y < -margin || y > rect.height + margin) continue;
-              const distance = Math.abs(y - 12) + 2*Math.max(0,-x,x-rect.width);
+              if (x < -margin || x > rect.width + margin || y < -margin) continue;
+              const snap = other.supportAt(x,d.ball.layers[0],d.touch,null,y);
+              if (!snap && y > rect.height + margin) continue;
+              const distance = snap ? snap.score : 1000 + Math.abs(y - 12) + 2*Math.max(0,-x,x-rect.width);
               if (distance < score) {
                 score = distance;
-                best = {site:other, x:clamp(x,0,rect.width), y, rect};
+                best = {site:other, x:clamp(x,0,rect.width), y, rect, snap};
               }
             }
             return best;
@@ -27762,10 +27775,11 @@ body[data-dark="true"] #lounge-christmas-tree {
               d.previewKey = s.el.firstElementChild;
               d.preview.replaceChildren(d.previewKey.cloneNode(true));
             }
-            const scale = Math.min(zoom, 106/s.width, 128/s.height);
+            const snap = next?.snap;
+            const scale = snap ? snap.scale : Math.min(zoom, 106/s.width, 128/s.height);
             const w = s.width*scale, h = s.height*scale;
-            const cx = next ? next.rect.left + next.x : e.clientX;
-            const bottom = next ? next.rect.bottom : e.clientY - (d.touch ? 22 : 4);
+            const cx = next ? next.rect.left + (snap?.x ?? next.x) : e.clientX;
+            const bottom = next ? next.rect.bottom - (snap?.lift || 0) : e.clientY - (d.touch ? 22 : 4);
             Object.assign(d.preview.style, {
               width:w+'px',height:h+'px', left:clamp(cx-s.left*scale,0,innerWidth-w)+'px',
               top:Math.max(0,bottom-h)+'px'
@@ -27773,6 +27787,7 @@ body[data-dark="true"] #lounge-christmas-tree {
           }
 
           function clearCarry(d) {
+            d.over?.snap?.target.el.classList.remove('is-target');
             d.over = null;
             d.preview?.remove();
             d.preview = d.previewKey = null;
@@ -27782,6 +27797,10 @@ body[data-dark="true"] #lounge-christmas-tree {
           function carry(d, e) {
             const next = destination(e,d);
             const prev = d.over;
+            if (prev?.snap?.target !== next?.snap?.target) {
+              prev?.snap?.target.el.classList.remove('is-target');
+              next?.snap?.target.el.classList.add('is-target');
+            }
             d.over = next;
             const rect = yard.getBoundingClientRect();
             const far = e.clientY > rect.bottom + 38 || e.clientY < rect.top - d.room - 55 ||
@@ -27790,7 +27809,8 @@ body[data-dark="true"] #lounge-christmas-tree {
               if (d.preview) clearCarry(d);
               return false;
             }
-            if (next && next.site === prev?.site && Math.abs(next.y - prev.y) <= 12) {
+            if (next && !next.snap && !prev?.snap && next.site === prev?.site &&
+                next.y <= 22 && prev.y <= 22 && Math.abs(next.y - prev.y) <= 12) {
               grow(d.ball, next.site.collect(prev.x,next.x,d.ball.layers[0].r,d.journal));
             }
             d.target?.el.classList.remove('is-target');
@@ -27805,7 +27825,7 @@ body[data-dark="true"] #lounge-christmas-tree {
 
           function edgeScroll(d) {
             d.frame = 0;
-            if (drag !== d || !d.ball || !snowExposed()) return;
+            if (drag !== d || !d.ball || d.over?.snap || !snowExposed()) return;
             const e = d.lastPointer;
             const topEdge = Math.min(innerHeight*.32, (document.getElementById('study-header')?.getBoundingClientRect().bottom || 0) + 36);
             const step = e.clientY < topEdge ? -Math.min(10, (topEdge-e.clientY)*.2) :
@@ -27925,32 +27945,17 @@ body[data-dark="true"] #lounge-christmas-tree {
             d.wasAirborne = lift >= 10 || d.outside;
             d.x = x;
             d.target?.el.classList.remove('is-target');
-            d.target = null;
-            let nearest = Infinity;
-            for (const other of stacks) {
-              if (other === s || d.outside || lift < (d.touch ? 13 : 9)) continue;
-              const head = top(other);
-              const delta = x - (other.x + head.x * zoom);
-              const reach = Math.max(d.touch ? 23 : 18, (head.r + s.layers[0].r) * zoom * .85);
-              if (Math.abs(delta) < reach && Math.abs(delta) < nearest) {
-                nearest = Math.abs(delta);
-                d.target = other;
-                d.dx = delta / zoom;
-              }
-            }
+            d.snap = !d.outside && lift >= (d.touch ? 13 : 9)
+              ? supportAt(x,s.layers[0],d.touch,s) : null;
+            d.target = d.snap?.target;
             if ((!d.target || d.target === d.source) && d.baseLift - dy > high + 50) d.outside = true;
             landing.hidden = !d.target || d.outside;
             if (!landing.hidden) {
               d.target.el.classList.add('is-target');
-              const head = top(d.target), r = s.layers[0].r;
-              const limit = Math.min(head.r, r) * .72;
-              const offset = clamp(d.dx, -limit, limit);
-              const reach = head.r + r - .26 * Math.min(head.r,r);
-              const y = head.y + Math.sqrt(reach * reach - offset * offset) - r;
-              const size = Math.max(10, 2*r*zoom);
+              const size = Math.max(10, 2*s.layers[0].r*zoom);
               landing.style.width = landing.style.height = size + 'px';
-              landing.style.left = (d.target.x + (head.x + offset)*zoom - size/2) + 'px';
-              landing.style.bottom = y*zoom + 'px';
+              landing.style.left = (d.snap.x - size/2) + 'px';
+              landing.style.bottom = d.snap.lift + 'px';
             }
             s.el.classList.toggle('is-discarding', d.outside);
             const visibleX = clamp(x, s.left * zoom, width - (s.width - s.left) * zoom);
@@ -27999,7 +28004,7 @@ body[data-dark="true"] #lounge-christmas-tree {
               if (s === d.source) remove(s);
               else s.el.remove();
               fit();
-              transfer.site.receive(s.layers,transfer.x);
+              transfer.site.receive(s.layers,transfer.x,transfer.snap);
               return;
             }
             // Require a distinct lift and a brisk sideways release. Ordinary rolling,
@@ -28040,13 +28045,9 @@ body[data-dark="true"] #lounge-christmas-tree {
               return;
             }
             if (d.target) {
-              const base = s.layers[0];
-              const support = Math.min(base.r, top(d.target).r) * .72;
-              base.dx = clamp(d.dx, -support, support);
-              d.target.layers = d.target.layers.concat(s.layers);
               if (s === d.source) remove(s);
               else s.el.remove();
-              settle(d.target, d.lift - d.target.height * zoom, true);
+              joinStack(s.layers, d.snap, d.lift - d.target.height * zoom);
             } else {
               s.position = s.x / yard.clientWidth;
               if (s !== d.source) stacks.push(s);
@@ -28161,7 +28162,6 @@ body[data-dark="true"] #lounge-christmas-tree {
                 </radialGradient>
               </defs>
               <path class="sn-main" fill="url(#${gid}-g)" d=""/>
-              <path class="sn-hi" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="1.35" stroke-linecap="round" d=""/>
             </svg>`;
             el.prepend(cap);
             initHomeSnow(cap, isBtn, isBanner, gid);
