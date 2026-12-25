@@ -4318,6 +4318,29 @@
     }
     .snow-yard .snow-stack.is-rolling { z-index:2; cursor:grabbing; }
     .snow-yard .snow-stack.is-target { filter:drop-shadow(0 0 4px #6dbbff); }
+    .snow-yard .snow-stack.is-discarding { opacity:.48; transform:scale(.86); }
+    .snow-yard .snow-dismiss {
+      position:absolute; transform:translate(-50%,50%); z-index:6;
+      display:grid; place-items:center; width:36px; height:36px;
+      color:#fff; background:transparent; border:0; padding:0; border-radius:50%;
+      pointer-events:auto; touch-action:manipulation; cursor:pointer;
+      font:600 16px/1 system-ui; isolation:isolate;
+    }
+    .snow-yard .snow-dismiss::before {
+      content:""; position:absolute; inset:8px; border-radius:50%; z-index:-1;
+      background:#b93848; border:1.5px solid white; box-shadow:0 1px 5px #26364c55;
+    }
+    .snow-yard .snow-dismiss:is(:hover,:focus-visible)::before { background:#9f2438; }
+    .snow-yard .snow-puff {
+      position:absolute; pointer-events:none; width:4px; height:4px; border-radius:50%;
+      background:white; box-shadow:0 1px 2px #749bbb88; z-index:4;
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .snow-yard .snow-stack:not(.is-rolling) .snow-scarf {
+        animation:snow-scarf-in .24s ease-out both;
+      }
+      @keyframes snow-scarf-in { from {opacity:0} to {opacity:1} }
+    }
     /* The air expands with the host, without changing the yard's drag coordinates. */
     .snow-air {
       position:absolute; left:0; right:0; bottom:0;
@@ -27053,6 +27076,49 @@ body[data-dark="true"] #lounge-christmas-tree {
           return { speed, image:'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")' };
         });
 
+        // Use one dismiss button for all the banks. Keep it outside each draggable stack.
+        const snowClose = document.createElement('button');
+        snowClose.type = 'button';
+        snowClose.className = 'snow-dismiss';
+        snowClose.textContent = '×';
+        snowClose.setAttribute('aria-label', '선택한 눈사람 전체 지우기');
+        function dismissSnowClose() {
+          snowClose.remove();
+          snowClose.onclick = null;
+        }
+        document.addEventListener('pointerdown', e => {
+          if (snowClose.isConnected && !snowClose.contains(e.target)) dismissSnowClose();
+        }, true);
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && snowClose.isConnected) dismissSnowClose();
+        });
+
+        // Look toward the pointer, reading all head positions before changing the faces.
+        let gazeFrame = 0, gazeX, gazeY;
+        function updateGaze() {
+          gazeFrame = 0;
+          if (!homeExposed() || reduced.matches) return;
+          const faces = Array.from(document.querySelectorAll('.snow-yard .snow-face'), face =>
+            [face, face.closest('svg').querySelector('circle.snow-head').getBoundingClientRect()]);
+          for (const [face, box] of faces) {
+            if (!box.width || box.bottom < 0 || box.top > innerHeight) continue;
+            const dx = gazeX - box.left - box.width / 2, dy = gazeY - box.top - box.height / 2;
+            const distance = Math.max(44, Math.hypot(dx, dy));
+            const x = dx / distance, y = dy / distance;
+            face.setAttribute('transform', 'translate(' + (x*2.9) + ' ' + (y*2.2) + ')');
+            face.querySelector('path').setAttribute('transform',
+              'rotate(' + (y * (x < 0 ? -24 : 24)) + ') scale(' + (x < 0 ? -1 : 1) + ' 1)');
+          }
+        }
+        function lookAtSnow(e) {
+          if (!e.isPrimary || reduced.matches || !homeExposed()) return;
+          gazeX = e.clientX;
+          gazeY = e.clientY;
+          if (!gazeFrame) gazeFrame = requestAnimationFrame(updateGaze);
+        }
+        document.addEventListener('pointermove', lookAtSnow, {passive:true});
+        document.addEventListener('pointerdown', lookAtSnow, {passive:true});
+
         function initHomeSnow(cap, isBtn, isBanner, gid) {
           let model;
           const yard = document.createElement('span');
@@ -27104,7 +27170,7 @@ body[data-dark="true"] #lounge-christmas-tree {
               const reach = b.r * (i === n - 2 ? 1.58 : 1.07);
               left = Math.min(left, b.x - reach);
               right = Math.max(right, b.x + reach);
-              parts.push('<circle cx="' + b.x + '" cy="' + (-b.y) + '" r="' + b.r +
+              parts.push('<circle ' + (i === n - 1 ? 'class="snow-head" ' : '') + 'cx="' + b.x + '" cy="' + (-b.y) + '" r="' + b.r +
                 '" fill="url(#' + gid + '-powder)" stroke="#a6c8e8" stroke-opacity=".46" stroke-width=".65"/>');
             }
             const head = top(s);
@@ -27119,12 +27185,14 @@ body[data-dark="true"] #lounge-christmas-tree {
                 <g fill="#34455b"><circle cy="1" r="1"/><circle cy="6" r="1"/></g>
               </g>
               <g transform="translate(${head.x} ${-head.y}) scale(${head.r / 10})">
+                <g class="snow-face">
                 <g fill="#26364c"><circle cx="-3.2" cy="-1.7" r="1.2"/><circle cx="4" cy="-1.7" r="1.2"/></g>
                 <g fill="#ffb9ae"><ellipse cx="-5.5" cy="1.4" rx="2" ry="1.2"/><ellipse cx="6" cy="1.4" rx="2" ry="1.2"/></g>
-                <path d="M0 0Q0-1 10 1Q0 3 0 2Z" fill="#fa8a29"/>
+                <path d="M0 0Q0-1 8.5 1Q0 3 0 2Z" fill="#fa8a29"/>
                 <path d="M-2 3.5q2.4 2.5 5 0" stroke="#52657f" fill="none" stroke-linecap="round"/>
-              </g>
-              <g transform="translate(${scarfX} ${-scarfY}) rotate(${Math.atan2(head.dx, head.y-body.y)*180/Math.PI}) scale(${neck/10})" fill="none">
+                </g>
+              </g>`);
+              if (n >= 3) parts.push(`<g class="snow-scarf" transform="translate(${scarfX} ${-scarfY}) rotate(${Math.atan2(head.dx, head.y-body.y)*180/Math.PI}) scale(${neck/10})" fill="none">
                 <path d="M4 0q4 5 4 12" stroke="#d84523" stroke-width="4.5"/>
                 <path d="M-8-1q8 3 16 0" stroke="#ff6939" stroke-width="4.5" stroke-linecap="round"/>
                 <path d="M5.5 9l4.6-1" stroke="#ffca80" stroke-width="1.5"/>
@@ -27134,7 +27202,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             s.width = right - left;
             s.height = head.y + head.r;
             s.el.dataset.size = n;
-            s.el.title = n + '단 · 눌러서 쌓기 · 아래를 굴려 키우기 · 길게 눌러 한 단 빼기 또는 전체 지우기';
+            s.el.title = n + '단 · 눈덩이를 끌어 올려 쌓기 · 아래를 굴려 키우기 · 꾹 눌러 ×로 지우거나 밖으로 던지기';
             s.el.setAttribute('aria-label', s.el.title);
             s.el.innerHTML = '<svg aria-hidden="true" viewBox="' + [left, -s.height, s.width, s.height].join(' ') +
               '">' + parts.join('') + '</svg>';
@@ -27203,12 +27271,16 @@ body[data-dark="true"] #lounge-christmas-tree {
             s.el.remove();
           }
 
-          function settle(s) {
+          function settle(s, fall = 3) {
             draw(s);
             fit();
+            if (gazeX != null && !gazeFrame) gazeFrame = requestAnimationFrame(updateGaze);
             if (!reduced.matches && s.el.animate) {
-              s.el.animate([{transform:'translateY(-3px)'}, {transform:'translateY(0)'}],
-                {duration:170, easing:'ease-in'});
+              const distance = clamp(fall, 3, 360);
+              s.el.animate([{transform:'translateY(-' + distance + 'px)', easing:'ease-in'},
+                {transform:'translateY(0)', offset:.76},
+                {transform:'translateY(-' + Math.min(4,distance*.1) + 'px)', offset:.88},
+                {transform:'translateY(0)'}], {duration:clamp(29*Math.sqrt(distance),170,540)});
             }
           }
 
@@ -27223,25 +27295,24 @@ body[data-dark="true"] #lounge-christmas-tree {
             }
           }
 
-          function chooseSnowRemoval(s) {
-            const single = s.layers.length === 1;
-            openModal(single ? '눈덩이 지우기' : '눈사람 정리하기', `
-              <div class="space-y-3">
-                <p class="text-sm font-semibold text-slate-600">${single ? '이 눈덩이를 지울까요?' : '선택한 ' + s.layers.length + '단 눈사람을 어떻게 할까요?'}</p>
-                ${single ? '' : '<button type="button" id="snow-pop" class="w-full rounded-xl bg-slate-100 text-slate-800 py-3 text-sm font-bold">맨 위 한 단 빼기</button>'}
-                <button type="button" id="snow-clear" class="w-full rounded-xl bg-rose-600 text-white py-3 text-sm font-bold">${single ? '눈덩이 지우기' : '이 눈사람 전체 지우기'}</button>
-                <button type="button" id="snow-cancel" class="w-full rounded-xl border border-slate-300 py-3 text-sm font-bold">취소</button>
-              </div>`);
-            const erase = all => {
-              closeModal();
-              if (stacks.includes(s)) pop(s, all);
+          function showClose(d) {
+            if (drag !== d || d.ball || !homeExposed()) return;
+            const s = d.source, b = s.layers[d.index];
+            const center = s.x + b.x * zoom, gap = b.r * zoom + 14;
+            const x = center + gap <= yard.clientWidth - 11 ? center + gap : center - gap;
+            const y = yard.getBoundingClientRect().bottom - d.y0;
+            snowClose.style.left = clamp(x, 11, yard.clientWidth - 11) + 'px';
+            snowClose.style.bottom = clamp(y + 10, 14, s.height * zoom + 5) + 'px';
+            snowClose.onclick = e => {
+              e.stopPropagation();
+              dismissSnowClose();
+              if (stacks.includes(s)) pop(s, true);
             };
-            document.getElementById('snow-pop')?.addEventListener('click', () => erase(false));
-            document.getElementById('snow-clear').addEventListener('click', () => erase(true));
-            document.getElementById('snow-cancel').addEventListener('click', closeModal);
+            yard.appendChild(snowClose);
+            d.held = true;
           }
 
-          function tap(s, x, keyboard = false) {
+          function keyboardAdd(s) {
             if (s) {
               const head = top(s);
               const at = s.x + head.x * zoom;
@@ -27250,23 +27321,21 @@ body[data-dark="true"] #lounge-christmas-tree {
               settle(s);
               return;
             }
-            if (keyboard) {
-              x = 16;
-              for (const other of stacks) {
-                if (x + 15 < other.x - other.left * zoom) break;
-                x = other.x + (other.width - other.left) * zoom + 16;
-              }
-              if (x > yard.clientWidth - 14) x = yard.clientWidth / 2;
+            let x = 16;
+            for (const other of stacks) {
+              if (x + 15 < other.x - other.left * zoom) break;
+              x = other.x + (other.width - other.left) * zoom + 16;
             }
+            if (x > yard.clientWidth - 14) x = yard.clientWidth / 2;
             collect(x - 8, x + 8);
             const ball = makeStack([layer(seed)], x);
             stacks.push(ball);
             fit();
-            if (keyboard) ball.el.focus({preventScroll:true});
+            ball.el.focus({preventScroll:true});
           }
 
           function start(e) {
-            if (!model || drag || e.button !== 0 || !e.isPrimary || !homeExposed()) return;
+            if (e.target === snowClose || !model || drag || e.button !== 0 || !e.isPrimary || !homeExposed()) return;
             const r = yard.getBoundingClientRect();
             const source = stacks.find(s => s.el === e.target);
             let index = 0;
@@ -27279,8 +27348,10 @@ body[data-dark="true"] #lounge-christmas-tree {
             }
             const x = source ? source.x + source.layers[index].x * zoom : e.clientX - r.left;
             drag = { id:e.pointerId, source, index, x0:e.clientX, y0:e.clientY,
-              startX:x, x, startTime:performance.now(), turnX:x, direction:0,
-              slop:e.pointerType === 'touch' && source ? 9 : 4 };
+              startX:x, x, turnX:x, direction:0, sample:e,
+              slop:e.pointerType === 'touch' ? 9 : 5 };
+            const d = drag;
+            if (source) d.holdTimer = setTimeout(() => showClose(d), 500);
             yard.setPointerCapture(e.pointerId);
             e.preventDefault();
           }
@@ -27304,13 +27375,68 @@ body[data-dark="true"] #lounge-christmas-tree {
             return true;
           }
 
+          // Use recent motion only. A pause before release cancels a flick.
+          function trackThrow(d, e) {
+            const last = d.sample;
+            if (e.timeStamp - last.timeStamp >= 32) {
+              d.previous = last;
+              d.sample = e;
+            }
+            const a = d.previous || last;
+            const dt = e.timeStamp - a.timeStamp;
+            d.vx = dt > 0 && dt <= 110 ? (e.clientX - a.clientX) / dt : 0;
+            d.vy = dt > 0 && dt <= 110 ? (e.clientY - a.clientY) / dt : 0;
+          }
+
+          function scatter(d) {
+            const s = d.ball;
+            if (!reduced.matches && s.el.animate) {
+              const x = clamp(d.vx * 145, -200, 200);
+              const y = clamp(d.vy * 110, -155, 85);
+              const ghost = s.el.cloneNode(true);
+              ghost.removeAttribute('tabindex');
+              ghost.setAttribute('aria-hidden', 'true');
+              ghost.style.pointerEvents = 'none';
+              ghost.style.zIndex = '3';
+              yard.appendChild(ghost);
+              ghost.animate([0,.25,.5,.75,1].map(t => ({
+                transform:'translate(' + x*t + 'px,' + (y*t + 75*t*t) + 'px) rotate(' +
+                  x*t*.4 + 'deg) scale(' + (1 - .65*t*t) + ')', opacity:1-t*t
+              })), {duration:260}).finished.then(() => ghost.remove(), () => ghost.remove());
+              for (let i = 0; i < 12; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snow-puff';
+                flake.style.left = s.x + 'px';
+                flake.style.bottom = d.lift + s.layers[0].r * zoom + 'px';
+                yard.appendChild(flake);
+                const drift = rand(-44,44), rise = rand(10,40);
+                flake.animate([
+                  {transform:'translate(0,0)'},
+                  {transform:'translate(' + drift*.6 + 'px,' + -rise + 'px)', opacity:.95},
+                  {transform:'translate(' + drift + 'px,14px)', opacity:0}
+                ], {duration:rand(310,540)}).finished.then(() => flake.remove(), () => flake.remove());
+              }
+            }
+            if (s === d.source) remove(s);
+            else s.el.remove();
+            fit();
+          }
+
           function move(e) {
             const d = drag;
             if (!d || d.id !== e.pointerId) return;
             const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+            trackThrow(d, e);
             if (!d.ball) {
               if (!d.source && Math.abs(dy) > Math.abs(dx) && e.pointerType === 'touch') return;
-              if (Math.hypot(dx, dy) < d.slop) return;
+              if (Math.hypot(dx, dy) < (d.held ? 14 : d.slop)) return;
+              clearTimeout(d.holdTimer);
+              if (d.held) dismissSnowClose();
+              // Lift an upper section deliberately. Drag sideways or hold to carry the whole stack.
+              if (d.index && (d.held || dy >= -Math.abs(dx))) {
+                d.index = 0;
+                d.x = d.turnX = d.startX = d.source.x;
+              }
               if (d.index) {
                 // Lift the selected ball and everything balanced on it.
                 const lifted = d.source.layers.splice(d.index);
@@ -27331,9 +27457,14 @@ body[data-dark="true"] #lounge-christmas-tree {
             }
             const s = d.ball;
             const width = yard.clientWidth;
-            const x = clamp(d.startX + dx, 0, width);
-            const lift = clamp(d.baseLift - dy, 0, Math.max(yard.clientHeight, host.offsetTop, d.baseLift));
-            if (lift >= 10) {
+            const rawX = d.startX + dx;
+            const x = clamp(rawX, 0, width);
+            const high = Math.max(yard.clientHeight + d.room, d.baseLift);
+            const lift = clamp(d.baseLift - dy, 0, high + 56);
+            d.lift = lift;
+            const pointerX = e.clientX - yard.getBoundingClientRect().left;
+            d.outside = pointerX < -10 || pointerX > width + 10 || dy - d.baseLift > 42;
+            if (lift >= 10 || d.outside) {
               d.turnX = x;
               d.direction = 0;
             } else if (x !== d.x) {
@@ -27352,7 +27483,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             d.target = null;
             let nearest = Infinity;
             for (const other of stacks) {
-              if (other === s) continue;
+              if (other === s || d.outside) continue;
               const head = top(other);
               const delta = x - (other.x + head.x * zoom);
               const reach = Math.max(18, (head.r + s.layers[0].r) * zoom * .85);
@@ -27362,8 +27493,11 @@ body[data-dark="true"] #lounge-christmas-tree {
                 d.dx = delta / zoom;
               }
             }
-            d.target?.el.classList.add('is-target');
-            place(s, clamp(x, s.left * zoom, width - (s.width - s.left) * zoom), lift);
+            if ((!d.target || d.target === d.source) && d.baseLift - dy > high + 50) d.outside = true;
+            if (!d.outside) d.target?.el.classList.add('is-target');
+            s.el.classList.toggle('is-discarding', d.outside);
+            const visibleX = clamp(x, s.left * zoom, width - (s.width - s.left) * zoom);
+            place(s, d.outside ? clamp(rawX, 0, width) : visibleX, lift - clamp(dy - d.baseLift, 0, 48));
           }
 
           function finish(e) {
@@ -27373,14 +27507,13 @@ body[data-dark="true"] #lounge-christmas-tree {
             if (drop) move(e);
             drag = null;
             if (yard.hasPointerCapture(d.id)) yard.releasePointerCapture(d.id);
+            clearTimeout(d.holdTimer);
             if (!d.ball) {
-              if (!drop || Math.hypot(e.clientX - d.x0, e.clientY - d.y0) >= d.slop) return;
-              if (d.source && performance.now() - d.startTime >= 600) chooseSnowRemoval(d.source);
-              else tap(d.source, d.x);
+              if (!drop && d.held) dismissSnowClose();
               return;
             }
             const s = d.ball;
-            s.el.classList.remove('is-rolling');
+            s.el.classList.remove('is-rolling', 'is-discarding');
             d.target?.el.classList.remove('is-target');
             if (!drop) {
               s.layers[0].r = d.initialRadius;
@@ -27394,6 +27527,15 @@ body[data-dark="true"] #lounge-christmas-tree {
               fit();
               return;
             }
+            // Project only lifted throws, so fast strokes along the bank still grow the base.
+            const projectedX = d.x + d.vx * 150;
+            const thrown = (!d.target || d.target === d.source) && d.lift > 18 &&
+              ((Math.abs(d.vx) > .85 && (projectedX < 0 || projectedX > yard.clientWidth)) ||
+               (d.vy < -1 && d.lift > d.baseLift + 30));
+            if (d.outside || thrown) {
+              scatter(d);
+              return;
+            }
             if (d.target) {
               const base = s.layers[0];
               const support = Math.min(base.r, top(d.target).r) * .72;
@@ -27401,31 +27543,32 @@ body[data-dark="true"] #lounge-christmas-tree {
               d.target.layers = d.target.layers.concat(s.layers);
               if (s === d.source) remove(s);
               else s.el.remove();
-              settle(d.target);
+              settle(d.target, d.lift - d.target.height * zoom);
             } else {
               s.position = s.x / yard.clientWidth;
               if (s !== d.source) stacks.push(s);
-              settle(s);
+              settle(s, d.lift);
             }
           }
 
+          yard.addEventListener('click', e => e.stopPropagation());
           yard.addEventListener('pointerdown', start);
           yard.addEventListener('pointermove', move);
           for (const type of ['pointerup','pointercancel','lostpointercapture']) yard.addEventListener(type, finish);
           yard.addEventListener('contextmenu', e => e.preventDefault());
           yard.addEventListener('keydown', e => {
-            if (!model || !homeExposed() || drag || !['Enter',' ','Backspace','Delete'].includes(e.key)) return;
+            if (e.target === snowClose || !model || !homeExposed() || drag || !['Enter',' ','Backspace','Delete'].includes(e.key)) return;
             e.preventDefault();
             const s = stacks.find(s => s.el === e.target);
+            if (e.repeat) return;
+            dismissSnowClose();
             if (e.key === 'Backspace' || e.key === 'Delete') {
-              if (s && !e.repeat) {
-                if (e.key === 'Delete') chooseSnowRemoval(s);
-                else pop(s);
-              }
-            } else if (!e.repeat) tap(s, 0, true);
+              if (s) pop(s, e.key === 'Delete');
+            } else keyboardAdd(s);
           });
           function layout() {
             finish();
+            if (yard.contains(snowClose)) dismissSnowClose();
             const width = yard.clientWidth;
             if (!width) return;
             if (!model) {
