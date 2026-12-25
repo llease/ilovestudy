@@ -4373,20 +4373,29 @@
     #home-snow-toggle[aria-checked="true"] span { background:#197da9; }
     #home-snow-toggle[aria-checked="true"] span::after { transform:translateX(14px); }
     body[data-home-snow-off] #main-live-banner .winter-snow { display:none; }
-    .snow-yard.is-receiving::after {
-      content:""; position:absolute; inset:auto 0 0; height:32px; border-radius:14px;
-      border:1.5px dashed #278ac3; background:#8edaff2e; pointer-events:none;
+    .snow-yard .snow-tumble {
+      position:absolute; border-radius:50%; pointer-events:none; z-index:3;
+      background:radial-gradient(circle at 33% 25%,#fff,#f4faff 55%,#c3dcf2);
+      box-shadow:0 1px 3px #42679844;
+    }
+    .snow-hand { transform-box:fill-box; transform-origin:left bottom; }
+    @media (prefers-reduced-motion:no-preference) {
+      .snow-yard .snow-stack:not(.is-rolling) .snow-eyes {
+        transform-box:fill-box; transform-origin:center;
+        animation:snow-blink var(--blink-time,4.5s) linear infinite;
+      }
+      .snow-stack.is-rolling .snow-tail,.snow-carry .snow-tail {
+        transform-box:fill-box; transform-origin:top left;
+        animation:snow-flutter .42s ease-in-out infinite alternate;
+      }
+      @keyframes snow-blink { 0%,91%,96%,100% {transform:scaleY(1)} 93.5% {transform:scaleY(.08)} }
+      @keyframes snow-flutter { from {transform:rotate(-18deg)} to {transform:rotate(16deg)} }
     }
     .snow-carry {
       position:fixed; pointer-events:none; z-index:80; user-select:none;
       filter:drop-shadow(0 2px 4px #29538355);
     }
     .snow-carry svg { width:100%; height:100%; overflow:visible; display:block; }
-    .snow-carry::after {
-      content:attr(data-hint); position:absolute; left:50%; bottom:calc(100% + 6px);
-      transform:translateX(-50%); border-radius:12px; padding:4px 9px;
-      background:#14486a; color:#fff; font:600 11px/1.4 system-ui; white-space:nowrap;
-    }
     .snow-yard .snow-landing {
       position:absolute; z-index:1; border:1.5px dashed #348bc8; background:#d2f1ff70;
       border-radius:50%; pointer-events:none; box-shadow:0 0 0 1px #ffffffa6;
@@ -27183,11 +27192,18 @@ body[data-dark="true"] #lounge-christmas-tree {
             face, yard:face.closest('.snow-yard'),
             box:face.closest('svg').querySelector('circle.snow-head').getBoundingClientRect()
           })).filter(({box}) => box.width && box.bottom >= 0 && box.top <= innerHeight);
+          // Watch the ball while it rolls or flies, even when the finger is below it.
+          const moving = document.querySelector('.snow-yard .snow-flight, .snow-yard .is-rolling[data-size="1"]');
+          const ballBox = moving && moving.style.visibility !== 'hidden' ? moving.getBoundingClientRect() : null;
+          if (moving?.classList.contains('snow-flight') && faces.length) gazeFrame = requestAnimationFrame(updateGaze);
           if (gustX) stirSnow();
           for (const {face, box, yard} of faces) {
             const cx = box.left + box.width/2, cy = box.top + box.height/2;
             let dx = gazeX - cx, dy = gazeY - cy;
-            if (gazeX == null) {
+            if (ballBox && moving.closest('.snow-yard') === yard) {
+              dx = ballBox.left + ballBox.width/2 - cx;
+              dy = ballBox.top + ballBox.height/2 - cy;
+            } else if (gazeX == null) {
               dx = dy = 0;
               let nearest = Infinity;
               for (const other of faces) {
@@ -27199,7 +27215,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             const distance = Math.max(44, Math.hypot(dx, dy));
             const x = dx / distance, y = dy / distance;
             face.setAttribute('transform', 'translate(' + (x*2.9) + ' ' + (y*2.2) + ')');
-            face.querySelector('path').setAttribute('transform',
+            face.querySelector('.snow-carrot').setAttribute('transform',
               'rotate(' + (y * (x < 0 ? -24 : 24)) + ') scale(' + (x < 0 ? -1 : 1) + ' 1)');
           }
         }
@@ -27266,6 +27282,8 @@ body[data-dark="true"] #lounge-christmas-tree {
             let left = -13, right = 13;
             const n = s.layers.length;
             const parts = [];
+            const coal = '<circle r="1.24" cy=".26" fill="#7090b2" opacity=".46"/>' +
+              '<circle r="1.13" fill="#35465c"/><circle cx="-.32" cy="-.36" r=".31" fill="#cedde9"/>';
             for (let i = 0; i < n; i++) {
               const b = s.layers[i], prev = s.layers[i - 1];
               // Sink each ball a little into the one below, including off-centre drops.
@@ -27280,8 +27298,30 @@ body[data-dark="true"] #lounge-christmas-tree {
               const reach = b.r * (i === n - 2 ? 1.58 : 1.07);
               left = Math.min(left, b.x - reach);
               right = Math.max(right, b.x + reach);
+              if (prev) {
+                const seam = Math.min(b.r, prev.r);
+                const cx = prev.x + b.dx * prev.r / (prev.r + b.r);
+                const cy = prev.y + (b.y-prev.y) * prev.r / (prev.r + b.r);
+                const angle = Math.atan2(b.dx,b.y-prev.y) * 180 / Math.PI;
+                parts.push('<ellipse transform="translate(' + cx + ' ' + -cy + ') rotate(' + angle +
+                  ')" cy="' + seam*.15 + '" rx="' + seam*.59 + '" ry="' + seam*.19 +
+                  '" fill="#608bb2" opacity=".24"/>');
+              }
               parts.push('<circle ' + (i === n - 1 ? 'class="snow-head" ' : '') + 'cx="' + b.x + '" cy="' + (-b.y) + '" r="' + b.r +
                 '" fill="url(#' + gid + '-powder)" stroke="#a6c8e8" stroke-opacity=".46" stroke-width=".65"/>');
+              if (i < n - 1) {
+                // Continue the button line down the actual (possibly crooked) torso.
+                const lean = clamp(s.layers[i+1].dx / b.r, -.7, .7);
+                const dots = i === n-2 ? [0,4.7] : (b.r >= 15 ? [-2.7,2.7] : [0]);
+                parts.push('<g transform="translate(' + b.x + ' ' + -b.y + ') scale(' + b.r/10 + ')">' +
+                  '<path d="M-8.1 -1.8 Q-7 -5.9 -4.2 -6.8" stroke="white" stroke-width="1.25" stroke-linecap="round" opacity=".7" fill="none"/>' +
+                  dots.map(y => '<g transform="translate(' + lean*(3-y*.36) + ' ' + y + ')">' + coal + '</g>').join('') + '</g>');
+              } else if (n === 1) {
+                parts.push('<g class="snow-grain" transform="translate(0 ' + (-b.y) + ') scale(' + b.r/10 + ')">' +
+                  '<g class="snow-spin" transform="rotate(' + (b.turn || 0) + ')">' +
+                  '<path d="M-7 -3Q-6 -6 -3 -7" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.6"/>' +
+                  '<g fill="#88aeca" opacity=".48"><circle cx="5" cy="3" r=".9"/><circle cx="2" cy="5" r=".55"/><circle cx="-5" cy="1" r=".65"/></g></g></g>');
+              }
             }
             const head = top(s);
             if (n > 1) {
@@ -27290,22 +27330,25 @@ body[data-dark="true"] #lounge-christmas-tree {
               const scarfX = body.x + (head.x - body.x) * body.r / (head.r + body.r);
               const scarfY = body.y + (head.y - body.y) * body.r / (head.r + body.r);
               parts.push(`<g transform="translate(${body.x} ${-body.y}) scale(${body.r / 12})">
-                <path d="M-10 2l-5-4-2-5m2 5-3-1M10 2l5-5 1-5m-1 5 3-2" stroke="#8b573b"
-                  stroke-width="1.45" fill="none" stroke-linecap="round"/>
-                <g fill="#34455b"><circle cy="1" r="1"/><circle cy="6" r="1"/></g>
+                <g stroke="#78513b" stroke-width="1.38" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M-10 2l-5-4-2-5m2 5-3-1"/>
+                  <path class="snow-hand" d="M10 2l5-5 1-5m-1 5 3-2"/>
+                </g>
               </g>
               <g transform="translate(${head.x} ${-head.y}) scale(${head.r / 10})">
                 <g class="snow-face">
-                <g fill="#26364c"><circle cx="-3.2" cy="-1.7" r="1.2"/><circle cx="4" cy="-1.7" r="1.2"/></g>
+                <g class="snow-eyes" fill="#26364c"><circle cx="-3.2" cy="-1.7" r="1.2"/><circle cx="4" cy="-1.7" r="1.2"/></g>
                 <g fill="#ffb9ae"><ellipse cx="-5.5" cy="1.4" rx="2" ry="1.2"/><ellipse cx="6" cy="1.4" rx="2" ry="1.2"/></g>
-                <path d="M0 0Q0-1 8.5 1Q0 3 0 2Z" fill="#fa8a29"/>
+                <path class="snow-carrot" d="M0 0Q0-1 8.5 1Q0 3 0 2Z" fill="#fa8a29"/>
                 <path d="M-2 3.5q2.4 2.5 5 0" stroke="#52657f" fill="none" stroke-linecap="round"/>
                 </g>
               </g>`);
               if (n >= 3) parts.push(`<g class="snow-scarf" transform="translate(${scarfX} ${-scarfY}) rotate(${Math.atan2(head.dx, head.y-body.y)*180/Math.PI}) scale(${neck/10})" fill="none">
-                <path d="M4 0q4 5 4 12" stroke="#d84523" stroke-width="4.5"/>
+                <g class="snow-tail">
+                  <path d="M4 0q4 5 4 12" stroke="#d84523" stroke-width="4.5"/>
+                  <path d="M5.5 9l4.6-1" stroke="#ffca80" stroke-width="1.5"/>
+                </g>
                 <path d="M-8-1q8 3 16 0" stroke="#ff6939" stroke-width="4.5" stroke-linecap="round"/>
-                <path d="M5.5 9l4.6-1" stroke="#ffca80" stroke-width="1.5"/>
               </g>`);
             }
             s.left = -left;
@@ -27321,6 +27364,7 @@ body[data-dark="true"] #lounge-christmas-tree {
           function makeStack(layers, x) {
             const el = document.createElement('span');
             el.className = 'snow-stack';
+            el.style.setProperty('--blink-time',rand(3.3,5.8).toFixed(2)+'s');
             el.tabIndex = 0;
             el.setAttribute('role', 'button');
             yard.appendChild(el);
@@ -27419,21 +27463,49 @@ body[data-dark="true"] #lounge-christmas-tree {
             s.el.remove();
           }
 
-          function settle(s, fall = 3) {
+          function settle(s, fall = 3, stacked = false) {
             draw(s);
             fit();
-            if (gazeX != null && !gazeFrame) gazeFrame = requestAnimationFrame(updateGaze);
-            if (!reduced.matches && s.el.animate) {
-              const distance = clamp(fall, 3, 360);
-              s.el.animate([{transform:'translateY(-' + distance + 'px)', easing:'ease-in'},
-                {transform:'translateY(0)', offset:.76},
-                {transform:'translateY(-' + Math.min(4,distance*.1) + 'px)', offset:.88},
-                {transform:'translateY(0)'}], {duration:clamp(29*Math.sqrt(distance),170,540)});
+            if (!gazeFrame) gazeFrame = requestAnimationFrame(updateGaze);
+            if (reduced.matches || !s.el.animate) return;
+            const n = s.layers.length;
+            const distance = clamp(fall, 3, 360);
+            const tall = n > 3 && stacked;
+            const tilt = (top(s).dx < 0 ? -1 : 1) * Math.min(tall ? 8 : 2, 720/(s.height*zoom));
+            // Keep the feet planted as the new weight settles. Taller stacks sway more.
+            const duration = (tall ? 610 : 320) + Math.min(230, Math.sqrt(distance)*16);
+            const frames = [
+              {transform:'translateY(-' + (stacked ? 0 : distance) + 'px)', easing:'ease-in'},
+              {transform:'scale(1.035,.94)', offset:.28, easing:'ease-out'},
+              {transform:'rotate(' + tilt + 'deg) scale(.99,1.018)', offset:.48},
+              {transform:'rotate(' + -tilt*.57 + 'deg)', offset:.69},
+              {transform:'rotate(' + tilt*.21 + 'deg)', offset:.86},
+              {transform:'none'}
+            ];
+            s.el.animate(frames,{duration});
+            if (stacked) {
+              const hand = s.el.querySelector('.snow-hand');
+              hand?.animate([0,-32,8,-29,0].map(a => ({transform:'rotate('+a+'deg)'})),
+                {delay:duration*.5,duration:570,easing:'ease-in-out'});
             }
+          }
+
+          function melt(s) {
+            if (reduced.matches || !s.el.animate) return;
+            const copy = s.el.cloneNode(true);
+            copy.removeAttribute('tabindex');
+            copy.setAttribute('aria-hidden','true');
+            copy.style.pointerEvents = 'none';
+            yard.appendChild(copy);
+            copy.animate([{transform:'scale(1)',opacity:1},
+              {transform:'scale(1.2,.14)',opacity:.88,offset:.72},
+              {transform:'scale(1.35,.04)',opacity:0}],
+              {duration:380,easing:'ease-in'}).finished.then(() => copy.remove(), () => copy.remove());
           }
 
           function pop(s, all = false) {
             if (all || s.layers.length === 1) {
+              melt(s);
               if (s.el === document.activeElement) bank.focus({preventScroll:true});
               remove(s);
               fit();
@@ -27476,7 +27548,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             const b = layer(Math.sqrt(area*packing));
             if (s) {
               s.layers.push(b);
-              settle(s);
+              settle(s,3,true);
             } else {
               const ball = makeStack([b], x);
               stacks.push(ball);
@@ -27491,6 +27563,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             const source = stacks.find(s => s.el === e.target);
             let index = 0;
             if (source) {
+              source.el.getAnimations?.().forEach(anim => anim.cancel());
               const height = (r.bottom - e.clientY) / zoom;
               for (let i = 1; i < source.layers.length; i++) {
                 const below = source.layers[i - 1], b = source.layers[i];
@@ -27558,6 +27631,41 @@ body[data-dark="true"] #lounge-christmas-tree {
             renderSnowPaths(cap, model);
           }
 
+          function tumble(victim, d, delay) {
+            if (reduced.matches || !victim.el.animate) return;
+            const copy = victim.el.cloneNode(true);
+            copy.removeAttribute('tabindex');
+            copy.setAttribute('aria-hidden','true');
+            copy.style.pointerEvents = 'none';
+            yard.appendChild(copy);
+            const dir = Math.sign(d.vx) || 1;
+            copy.animate([{transform:'none',opacity:1},
+              {transform:'rotate(' + dir*10 + 'deg)',opacity:1,offset:.55},
+              {transform:'rotate(' + dir*16 + 'deg)',opacity:0}],
+              {delay,duration:125,fill:'both'}).finished.then(() => copy.remove(), () => copy.remove());
+            // Keep even extremely tall stacks inexpensive on mobile.
+            const stride = Math.max(1, Math.ceil(victim.layers.length/14));
+            for (let i = victim.layers.length-1; i >= 0; i -= stride) {
+              const b = victim.layers[i], chip = document.createElement('span');
+              const r = b.r*zoom, y = (b.y-b.r)*zoom;
+              chip.className = 'snow-tumble';
+              chip.style.left = (victim.x+b.x*zoom-r) + 'px';
+              chip.style.bottom = y + 'px';
+              chip.style.width = chip.style.height = 2*r+'px';
+              yard.appendChild(chip);
+              const v = rand(.07,.22), g = .005;
+              const duration = Math.min(760,(v+Math.sqrt(v*v+2*g*y))/g + 70);
+              const speed = dir*rand(.04,.17);
+              const frames = Array.from({length:13}, (_, k) => {
+                const t = duration*k/12;
+                return {transform:'translate('+speed*t+'px,'+Math.min(y,.5*g*t*t-v*t)+'px)',
+                  opacity:k===0 ? 0 : Math.min(1,(12-k)/4)};
+              });
+              chip.animate(frames,{delay:delay+40,duration,fill:'both'}).finished
+                .then(() => chip.remove(), () => chip.remove());
+            }
+          }
+
           function scatter(d, flight = null) {
             const s = d.ball;
             if (!reduced.matches && s.el.animate) {
@@ -27568,7 +27676,9 @@ body[data-dark="true"] #lounge-christmas-tree {
               ghost.setAttribute('aria-hidden', 'true');
               ghost.style.pointerEvents = 'none';
               ghost.style.zIndex = '3';
+              ghost.classList.add('snow-flight');
               yard.appendChild(ghost);
+              if (!gazeFrame) gazeFrame = requestAnimationFrame(updateGaze);
               if (flight) {
                 ghost.animate(flight.frames, {duration:flight.duration, fill:'forwards'})
                   .finished.then(() => ghost.remove(), () => ghost.remove());
@@ -27594,17 +27704,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             if (flight) {
               const victim = flight.hit;
               if (victim) {
-                if (!reduced.matches && victim.el.animate) {
-                  const copy = victim.el.cloneNode(true);
-                  copy.removeAttribute('tabindex');
-                  copy.setAttribute('aria-hidden','true');
-                  copy.style.pointerEvents = 'none';
-                  yard.appendChild(copy);
-                  copy.animate([{transform:'scale(1)', opacity:1},
-                    {transform:'rotate(' + Math.sign(d.vx)*18 + 'deg) scale(1.18,.25)',opacity:0}],
-                    {delay:flight.duration, duration:170, fill:'both', easing:'ease-in'})
-                    .finished.then(() => copy.remove(), () => copy.remove());
-                }
+                tumble(victim,d,flight.duration);
                 remove(victim);
               }
               deposit(flight.x, (victim || s).layers[0].r * zoom);
@@ -27670,11 +27770,9 @@ body[data-dark="true"] #lounge-christmas-tree {
               width:w+'px',height:h+'px', left:clamp(cx-s.left*scale,0,innerWidth-w)+'px',
               top:Math.max(0,bottom-h)+'px'
             });
-            d.preview.dataset.hint = next ? '여기에 놓기' : '눈밭으로 옮기기';
           }
 
           function clearCarry(d) {
-            d.over?.site.yard.classList.remove('is-receiving');
             d.over = null;
             d.preview?.remove();
             d.preview = d.previewKey = null;
@@ -27684,10 +27782,6 @@ body[data-dark="true"] #lounge-christmas-tree {
           function carry(d, e) {
             const next = destination(e,d);
             const prev = d.over;
-            if (prev?.site !== next?.site) {
-              prev?.site.yard.classList.remove('is-receiving');
-              next?.site.yard.classList.add('is-receiving');
-            }
             d.over = next;
             const rect = yard.getBoundingClientRect();
             const far = e.clientY > rect.bottom + 38 || e.clientY < rect.top - d.room - 55 ||
@@ -27703,6 +27797,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             d.target = null;
             landing.hidden = true;
             d.wasAirborne = true;
+            d.ride = null;
             d.ball.el.classList.remove('is-discarding');
             showCarry(d,e,next);
             return true;
@@ -27722,6 +27817,40 @@ body[data-dark="true"] #lounge-christmas-tree {
             d.scrolled = true;
             carry(d,e);
             d.frame = requestAnimationFrame(() => edgeScroll(d));
+          }
+
+          // Sample the same relief that is rendered above the card. A fast upward
+          // slope launches the ball briefly; while airborne it cannot scoop snow.
+          function terrain(x, width) {
+            const p = clamp((240*x/width - 4)*(model.N-1)/232,0,model.N-1);
+            const i = Math.floor(p), j = Math.min(i+1,model.N-1);
+            const depth = k => model.bins[k]*model.profile[k];
+            return (depth(i)*(1-p+i)+depth(j)*(p-i)) * cap.offsetHeight*.72;
+          }
+
+          function rideDrift(d,s,x,width,e) {
+            if (reduced.matches || s.layers.length !== 1 || d.outside || d.lift >= 10) {
+              d.ride = null;
+              return 0;
+            }
+            const b = s.layers[0], r = Math.max(2,b.r*zoom);
+            const level = terrain(x,width), old = d.ride;
+            let height = level, velocity = 0;
+            if (old) {
+              const dt = clamp(e.timeStamp-old.time,1,60);
+              const dx = x-d.x;
+              const next = old.height + old.velocity*dt - .003*dt*dt;
+              if (next > level && Math.abs(d.vx) > .28) {
+                height = next;
+                velocity = old.velocity - .006*dt;
+              } else if (dx) {
+                velocity = clamp((level-old.level)/dt,0,Math.min(.42,Math.abs(d.vx)*.46));
+              }
+              b.turn = ((b.turn || 0) + dx*180/(Math.PI*r)) % 360;
+              s.el.querySelector('.snow-spin')?.setAttribute('transform','rotate('+b.turn+')');
+            }
+            d.ride = {height,level,velocity,time:e.timeStamp};
+            return height;
           }
 
           function move(e) {
@@ -27760,6 +27889,7 @@ body[data-dark="true"] #lounge-christmas-tree {
                 d.baseLift = 0;
               }
               d.initialRadius = d.ball.layers[0].r;
+              d.initialTurn = d.ball.layers[0].turn || 0;
               d.room = parseFloat(host.style.getPropertyValue('--snow-rise')) || 0;
               d.ball.el.classList.add('is-rolling');
             }
@@ -27779,7 +27909,9 @@ body[data-dark="true"] #lounge-christmas-tree {
             const pointerX = e.clientX - yard.getBoundingClientRect().left;
             const sideMargin = d.touch ? 5 : 10;
             d.outside = pointerX < -sideMargin || pointerX > width + sideMargin || dy - d.baseLift > (d.touch ? 64 : 42);
-            if (lift < 10 && !d.outside && x !== d.x && !d.wasAirborne) {
+            const rise = rideDrift(d,s,x,width,e);
+            if (lift < 10 && !d.outside && x !== d.x && !d.wasAirborne &&
+                (!d.ride || rise <= d.ride.level + 1)) {
               const area = collect(d.x, x, s.layers[0].r, d.journal);
               if (area) {
                 grow(s, area);
@@ -27822,7 +27954,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             }
             s.el.classList.toggle('is-discarding', d.outside);
             const visibleX = clamp(x, s.left * zoom, width - (s.width - s.left) * zoom);
-            place(s, d.outside ? clamp(rawX, 0, width) : visibleX, lift - clamp(dy - d.baseLift, 0, 48));
+            place(s, d.outside ? clamp(rawX, 0, width) : visibleX, lift + rise - clamp(dy - d.baseLift, 0, 48));
           }
 
           function finish(e) {
@@ -27852,6 +27984,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             d.target?.el.classList.remove('is-target');
             if (!drop) {
               s.layers[0].r = d.initialRadius;
+              s.layers[0].turn = d.initialTurn;
               undoTracks(d);
               if (d.index) {
                 s.layers[0].dx = d.offset;
@@ -27913,11 +28046,11 @@ body[data-dark="true"] #lounge-christmas-tree {
               d.target.layers = d.target.layers.concat(s.layers);
               if (s === d.source) remove(s);
               else s.el.remove();
-              settle(d.target, d.lift - d.target.height * zoom);
+              settle(d.target, d.lift - d.target.height * zoom, true);
             } else {
               s.position = s.x / yard.clientWidth;
               if (s !== d.source) stacks.push(s);
-              settle(s, d.lift);
+              settle(s, d.lift + (d.ride?.height || 0));
             }
           }
 
