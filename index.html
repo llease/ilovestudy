@@ -27249,6 +27249,7 @@ body[data-dark="true"] #lounge-christmas-tree {
           let zoom = 1;
 
           function draw(s) {
+            stopTip(s);
             let left = -13, right = 13;
             const n = s.layers.length;
             const parts = [];
@@ -27265,6 +27266,7 @@ body[data-dark="true"] #lounge-christmas-tree {
                 b.x = 0;
                 b.y = b.r;
               }
+              parts.push('<g data-snow-part="'+i+'">');
               const reach = b.r * (i === n - 2 ? 1.58 : 1.07);
               left = Math.min(left, b.x - reach);
               right = Math.max(right, b.x + reach);
@@ -27292,6 +27294,7 @@ body[data-dark="true"] #lounge-christmas-tree {
                   '<path d="M-7 -3Q-6 -6 -3 -7" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.6"/>' +
                   '<g fill="#88aeca" opacity=".48"><circle cx="5" cy="3" r=".9"/><circle cx="2" cy="5" r=".55"/><circle cx="-5" cy="1" r=".65"/></g></g></g>');
               }
+              parts.push('</g>');
             }
             const head = top(s);
             if (n > 1) {
@@ -27299,13 +27302,13 @@ body[data-dark="true"] #lounge-christmas-tree {
               const neck = Math.min(body.r, head.r);
               const scarfX = body.x + (head.x - body.x) * body.r / (head.r + body.r);
               const scarfY = body.y + (head.y - body.y) * body.r / (head.r + body.r);
-              parts.push(`<g transform="translate(${body.x} ${-body.y}) scale(${body.r / 12})">
+              parts.push(`<g data-snow-part="${n-2}" transform="translate(${body.x} ${-body.y}) scale(${body.r / 12})">
                 <g stroke="#78513b" stroke-width="1.38" fill="none" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M-10 2l-5-4-2-5m2 5-3-1"/>
                   <path class="snow-hand" d="M10 2l5-5 1-5m-1 5 3-2"/>
                 </g>
               </g>
-              <g transform="translate(${head.x} ${-head.y}) scale(${head.r / 10})">
+              <g data-snow-part="${n-1}" transform="translate(${head.x} ${-head.y}) scale(${head.r / 10})">
                 <g class="snow-face">
                 <g class="snow-eyes" fill="#26364c"><circle cx="-3.2" cy="-1.7" r="1.2"/><circle cx="4" cy="-1.7" r="1.2"/></g>
                 <g fill="#ffb9ae"><ellipse cx="-5.5" cy="1.4" rx="2" ry="1.2"/><ellipse cx="6" cy="1.4" rx="2" ry="1.2"/></g>
@@ -27313,7 +27316,7 @@ body[data-dark="true"] #lounge-christmas-tree {
                 <path d="M-2 3.5q2.4 2.5 5 0" stroke="#52657f" fill="none" stroke-linecap="round"/>
                 </g>
               </g>`);
-              if (n >= 3) parts.push(`<g class="snow-scarf" transform="translate(${scarfX} ${-scarfY}) rotate(${Math.atan2(head.dx, head.y-body.y)*180/Math.PI}) scale(${neck/10})" fill="none">
+              if (n >= 3) parts.push(`<g data-snow-part="${n-1}" class="snow-scarf" transform="translate(${scarfX} ${-scarfY}) rotate(${Math.atan2(head.dx, head.y-body.y)*180/Math.PI}) scale(${neck/10})" fill="none">
                 <g class="snow-tail">
                   <path d="M4 0q4 5 4 12" stroke="#d84523" stroke-width="4.5"/>
                   <path d="M5.5 9l4.6-1" stroke="#ffca80" stroke-width="1.5"/>
@@ -27429,6 +27432,7 @@ body[data-dark="true"] #lounge-christmas-tree {
           }
 
           function remove(s) {
+            stopTip(s);
             const index = stacks.indexOf(s);
             if (index >= 0) stacks.splice(index,1);
             s.el.remove();
@@ -27455,7 +27459,8 @@ body[data-dark="true"] #lounge-christmas-tree {
 
           // Split at the lowest failed joint. Every detached layer becomes a
           // normal, reusable ball. Its initial position is the pre-impact centre.
-          function breakApart(s, cut, dir, kick) {
+          function breakApart(s, cut, dir, kick, tip = null) {
+            stopTip(s);
             const pivot = cut ? s.layers[cut-1].y : 0;
             const loose = s.layers.splice(cut);
             if (cut) draw(s);
@@ -27463,16 +27468,21 @@ body[data-dark="true"] #lounge-christmas-tree {
             const falls = [];
             let distance = 0;
             for (const b of loose) {
-              const x = s.x + b.x*zoom, y = Math.max(0,(b.y-b.r)*zoom);
-              const lever = Math.max(0,(b.y-pivot)*zoom);
+              // Start each free ball at its last position on the rotating section.
+              const pos = tip ? rotatedCentre(b,tip) : b;
+              const x = s.x + pos.x*zoom, y = Math.max(0,(pos.y-b.r)*zoom);
+              const lever = Math.max(0,(pos.y-pivot)*zoom);
+              const vx = tip ? (pos.y-tip.py+tip.roll)*tip.omega*zoom : 0;
+              const vy = tip ? -(pos.x-tip.px-tip.roll*tip.angle)*tip.omega*zoom : 0;
               distance += Math.max(9,b.r*zoom);
-              const travel = Math.max(distance,lever*.63 + kick*55);
+              const travel = tip ? Math.max(distance, dir*(pos.x*zoom + vx*120)) :
+                Math.max(distance,lever*.63 + kick*55);
               const dest = clamp(s.x + dir*travel,0,yard.clientWidth);
               const radius = b.r*zoom;
               b.dx = 0;
               const ball = makeStack([b],dest);
               stacks.push(ball);
-              falls.push({ball,x,y,radius,lever,dir,kick});
+              falls.push({ball,x,y,radius,lever,dir,kick,vx,vy,tipping:!!tip});
               distance += Math.max(9,b.r*zoom);
             }
             return falls;
@@ -27481,21 +27491,34 @@ body[data-dark="true"] #lounge-christmas-tree {
           function landPieces(falls, delay, oldBottom) {
             if (!falls.length || reduced.matches) return;
             const shift = yard.getBoundingClientRect().bottom - oldBottom;
-            for (const {ball,x,y,radius,lever,dir,kick} of falls) {
+            for (const {ball,x,y,radius,lever,dir,kick,vx,vy,tipping} of falls) {
               if (!ball.el.animate) continue;
-              const speed = Math.min(.34, .055 + kick*.16 + lever*.001);
-              const time = (speed+Math.sqrt(speed*speed+2*gravity*y))/gravity;
-              const duration = Math.max(170,time + 110);
+              const speed = tipping ? vy : Math.min(.34, .055 + kick*.16 + lever*.001);
+              const impactSpeed = Math.sqrt(speed*speed+2*gravity*y);
+              const time = (speed+impactSpeed)/gravity;
+              const rebound = Math.min(.19,impactSpeed*.17);
+              const duration = Math.max(180,time+2*rebound/gravity+115);
               const frames = [];
-              for (let k=0;k<=20;k++) {
-                const t = duration*k/20, u = t/duration;
-                const bounce = Math.min(6, y*.07+kick*3);
+              const travel = ball.x-x;
+              const initial = tipping ? clamp(vx*duration, Math.min(0,3*travel),Math.max(0,3*travel)) : 2*travel;
+              for (let k=0;k<=30;k++) {
+                const t = duration*k/30, u = k/30;
+                const after = Math.max(0,t-time);
                 const above = t < time ? y + speed*t - gravity*t*t/2 :
-                  bounce*Math.sin(Math.PI*(t-time)/(duration-time));
-                const dx = (x-ball.x)*(1-u)**2;
+                  Math.max(0,rebound*after-gravity*after*after/2);
+                const dx = -travel*(1+2*u)*(1-u)**2 + initial*u*(1-u)**2;
                 const dy = -above - shift*(1-u);
-                const angle = dir*180*(u-1)*Math.min(1,Math.abs(x-ball.x)/(Math.PI*Math.max(2,radius)));
-                frames.push({transform:'translate('+dx+'px,'+dy+'px) rotate('+angle+'deg)'});
+                const scale = 1+(radius/(ball.layers[0].r*zoom)-1)*(1-u);
+                frames.push({transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'});
+              }
+              const grain = ball.el.querySelector('.snow-spin');
+              if (grain?.animate) {
+                const from = ball.layers[0].turn || 0;
+                const to = from+travel/Math.max(2,radius)*180/Math.PI;
+                ball.layers[0].turn = to%360;
+                grain.setAttribute('transform','rotate('+to+')');
+                grain.animate([{transform:'rotate('+from+'deg)'},{transform:'rotate('+to+'deg)'}],
+                  {delay,duration,fill:'backwards',easing:'ease-out'});
               }
               if (delay) {
                 frames[0].opacity = 0;
@@ -27505,22 +27528,110 @@ body[data-dark="true"] #lounge-christmas-tree {
             }
           }
 
-          function settle(s, stacked = false) {
-            draw(s);
+          function stopTip(s) {
+            const tip = s.tip;
+            if (!tip) return;
+            cancelAnimationFrame(tip.frame);
+            tip.group.replaceWith(...Array.from(tip.group.children));
+            s.tip = null;
+          }
+
+          function rotatedCentre(b,tip) {
+            const x = b.x-tip.px, y = b.y-tip.py;
+            const c = Math.cos(tip.angle), sn = Math.sin(tip.angle);
+            return {x:tip.px+x*c+y*sn+tip.roll*tip.angle, y:tip.py+y*c-x*sn};
+          }
+
+          function beginTip(s, wait = 0) {
             const failure = imbalance(s);
-            if (failure) {
-              const bottom = yard.getBoundingClientRect().bottom;
-              const kick = Math.min(.85, Math.sqrt(2*gravity*failure.excess*zoom)+.16);
-              const falls = breakApart(s,failure.cut,failure.dir,kick);
+            if (!failure || s.tip || !stacks.includes(s)) return;
+            const {cut,dir,excess} = failure;
+            const support = s.layers[Math.max(0,cut-1)];
+            const svg = s.el.firstElementChild;
+            const group = document.createElementNS('http://www.w3.org/2000/svg','g');
+            // Keep all details, including the face and scarf, on the assembled
+            // section until the packed snow loses contact with its support.
+            for (const part of Array.from(svg.children)) {
+              if (Number(part.dataset.snowPart) >= cut) group.appendChild(part);
+            }
+            svg.appendChild(group);
+            const tip = s.tip = {group, angle:0, omega:0, px:support.x, py:support.y,
+              roll:cut ? 0 : support.r, frame:0};
+            let total=0, centre=0, inertia=0;
+            for (let i=cut;i<s.layers.length;i++) {
+              const b=s.layers[i], m=mass(b);
+              const x=b.x-tip.px, y=b.y-tip.py+tip.roll;
+              total += m;
+              centre += m*y;
+              inertia += m*(x*x+y*y+.4*b.r*b.r);
+            }
+            centre /= total;
+            inertia /= total;
+            const bias = excess / Math.max(1,support.r);
+            const hold = wait + clamp(420-285*bias,280,420);
+            const separation = cut ? .65 : .87;
+            let elapsed=0, last=0;
+            function frame(now) {
+              if (s.tip !== tip) return;
+              if (!s.el.isConnected || !stacks.includes(s)) { stopTip(s); return; }
+              const dt = last ? clamp(now-last,0,36) : 0;
+              last=now;
+              if (!snowExposed() || !yard.clientWidth) {
+                stopTip(s);
+                s.resumeTip = true;
+                if (model) model.resumeTips = resumeTips;
+                return;
+              }
+              if (drag || s.el.classList.contains('is-target')) {
+                tip.frame=requestAnimationFrame(frame);
+                return;
+              }
+              elapsed += dt;
+              if (elapsed < hold) {
+                tip.frame=requestAnimationFrame(frame);
+                return;
+              }
+              // Gravitational torque increases as the centre of mass moves out.
+              // The snow resists initial motion, then yields as the joint opens.
+              let contact = false;
+              if (!reduced.matches) {
+                const a = Math.abs(tip.angle);
+                const arm = excess*Math.cos(a)+centre*Math.sin(a);
+                const accel = gravity*arm / Math.max(1,inertia*zoom);
+                const resistance = .12+.63*Math.min(1,a/separation);
+                const alpha = clamp(accel*resistance, .0000016, .000004 + .000012*a);
+                tip.omega += dir*alpha*dt;
+                tip.angle += tip.omega*dt;
+                const degrees=tip.angle*180/Math.PI;
+                group.setAttribute('transform','translate('+(tip.roll*tip.angle)+' 0) rotate('+
+                  degrees+' '+tip.px+' '+(-tip.py)+')');
+                for (let i=Math.max(1,cut);i<s.layers.length;i++) {
+                  const b=s.layers[i];
+                  if (rotatedCentre(b,tip).y <= b.r) { contact=true; break; }
+                }
+                if (!contact && Math.abs(tip.angle)<separation) {
+                  tip.frame=requestAnimationFrame(frame);
+                  return;
+                }
+              }
+              const bottom=yard.getBoundingClientRect().bottom;
+              const falls=breakApart(s,cut,dir,0,tip);
               fit();
               landPieces(falls,0,bottom);
-            } else {
-              fit();
-              if (!reduced.matches && stacked && s.el.animate) {
-                s.el.querySelector('.snow-hand')?.animate([0,-32,8,-29,0].map(a => ({
-                  transform:'rotate('+a+'deg)'
-                })), {duration:570,easing:'ease-in-out'});
-              }
+              if (cut) beginTip(s);
+              if (!gazeFrame) gazeFrame=requestAnimationFrame(updateGaze);
+            }
+            tip.frame=requestAnimationFrame(frame);
+          }
+
+          function settle(s, stacked = false) {
+            draw(s);
+            fit();
+            beginTip(s);
+            if (!s.tip && !reduced.matches && stacked && s.el.animate) {
+              s.el.querySelector('.snow-hand')?.animate([0,-32,8,-29,0].map(a => ({
+                transform:'rotate('+a+'deg)'
+              })), {duration:570,easing:'ease-in-out'});
             }
             if (!gazeFrame) gazeFrame = requestAnimationFrame(updateGaze);
           }
@@ -27745,6 +27856,8 @@ body[data-dark="true"] #lounge-christmas-tree {
             if (!stacks.includes(s)) stacks.push(s);
             fit();
             landPieces(falls,f.t,bottom);
+            beginTip(s, reduced.matches ? 0 : f.t);
+            if (f.target && stacks.includes(f.target)) beginTip(f.target, reduced.matches ? 0 : f.t);
             if (reduced.matches || !s.el.animate) return;
             const shift = yard.getBoundingClientRect().bottom-bottom;
             const tail = f.target ? Math.sqrt(2*f.y/gravity)+115 : 0;
@@ -28010,6 +28123,7 @@ body[data-dark="true"] #lounge-christmas-tree {
                 lifted[0].dx = 0;
                 draw(d.source);
                 place(d.source, d.source.x);
+                beginTip(d.source);
                 d.ball = makeStack(lifted, d.x);
               } else {
                 if (d.source) d.ball = d.source;
@@ -28022,6 +28136,7 @@ body[data-dark="true"] #lounge-christmas-tree {
                 }
                 d.baseLift = 0;
               }
+              stopTip(d.ball);
               d.initialRadius = d.ball.layers[0].r;
               d.initialTurn = d.ball.layers[0].turn || 0;
               d.room = parseFloat(host.style.getPropertyValue('--snow-rise')) || 0;
@@ -28109,8 +28224,8 @@ body[data-dark="true"] #lounge-christmas-tree {
                 d.source.layers = d.source.layers.concat(s.layers);
               }
               if (s !== d.source) s.el.remove();
-              if (d.source) draw(d.source);
-              fit();
+              if (d.source) settle(d.source);
+              else fit();
               return;
             }
             if (transfer) {
@@ -28165,10 +28280,22 @@ body[data-dark="true"] #lounge-christmas-tree {
               renderSnowPaths(cap, model);
             }
             fit();
+            resumeTips();
+          }
+          function resumeTips() {
+            if (!snowExposed() || !yard.clientWidth) return;
+            if (model) model.resumeTips = null;
+            for (const s of stacks) if (s.resumeTip) {
+              s.resumeTip = false;
+              beginTip(s);
+            }
           }
           layout();
           new ResizeObserver(layout).observe(yard);
-          document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); });
+          document.addEventListener('visibilitychange', () => {
+            if (document.hidden) finish();
+            else resumeTips();
+          });
         }
 
         // Physical shaking affects the focus timer only.
@@ -28209,6 +28336,7 @@ body[data-dark="true"] #lounge-christmas-tree {
             if (!host.isConnected) { snowHosts.delete(host); return; }
             const cap = host.querySelector(':scope > .xmas-snow-cap');
             const m = cap && snowState.get(cap);
+            m?.resumeTips?.();
             if (!m || m.full || !cap.offsetWidth) return;
             if (advanceHomeSnow(m,wall)) renderSnowPaths(cap,m);
           });
